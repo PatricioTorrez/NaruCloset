@@ -59,8 +59,9 @@ export default async function Page() {
                   </Link>
                 )}
               </div>
+              {/* Los rangos comparten límites ($300, $600): una prenda puede salir dos veces, sin transición compartida. */}
               {items.length > 0 ? (
-                <ProductGrid products={items} />
+                <ProductGrid products={items} sharedTransition={false} />
               ) : (
                 <p className="text-muted">Por ahora no hay prendas en este rango.</p>
               )}

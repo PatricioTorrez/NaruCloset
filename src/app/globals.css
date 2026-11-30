@@ -35,6 +35,8 @@
   --animate-sheet-in: sheet-in 240ms var(--ease-out-soft) both;
   --animate-side-in: side-in 300ms var(--ease-out-soft) both;
   --animate-pop: pop 350ms var(--ease-out-soft);
+  --animate-rise: rise 600ms var(--ease-out-soft) both;
+  --animate-settle: settle 900ms var(--ease-out-soft) both;
 
   @keyframes fade-in {
     from { opacity: 0; transform: translateY(6px); }
@@ -50,6 +52,16 @@
   }
   @keyframes pop {
     40% { transform: scale(1.3); }
+  }
+  /* Entrada de la portada: sube y aparece. */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  /* Foto de la portada: se asienta desde un acercamiento leve. */
+  @keyframes settle {
+    from { transform: scale(1.04); }
+    to { opacity: 1; transform: none; }
   }
 }
 
@@ -107,7 +119,61 @@
   }
 }
 
+/* Entrada al hacer scroll (componente Reveal): solo se oculta si hay JavaScript. Hijos con data-stagger
+   entran escalonados según --i. */
+@media (scripting: enabled) {
+  [data-reveal]:not([data-shown]),
+  [data-reveal]:not([data-shown]) [data-stagger] > * {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  [data-reveal],
+  [data-reveal] [data-stagger] > * {
+    transition:
+      opacity 500ms var(--ease-out-soft),
+      transform 500ms var(--ease-out-soft);
+  }
+  [data-reveal] [data-stagger] > * {
+    transition-delay: calc(min(var(--i, 0), 5) * 60ms);
+  }
+}
+
+/* Transición tarjeta → producto (ViewTransition con share="morph"). */
+::view-transition-group(.morph) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  30% { filter: blur(2px); }
+}
+
+/* Carga del producto: el esqueleto sale rápido; el contenido entra después, subiendo. */
+::view-transition-old(.slide-down) {
+  animation: 150ms cubic-bezier(0.22, 1, 0.36, 1) both vt-out;
+}
+::view-transition-new(.slide-up) {
+  animation: 300ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both vt-in;
+}
+@keyframes vt-out {
+  to { opacity: 0; transform: translateY(8px); }
+}
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  [data-reveal],
+  [data-reveal] [data-stagger] > * {
+    transform: none !important;
+  }
   *, *::before, *::after {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;

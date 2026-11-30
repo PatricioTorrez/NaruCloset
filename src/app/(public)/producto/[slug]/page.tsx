@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
+import { Suspense, ViewTransition } from 'react';
 import { ProductPurchase } from '@/components/public/product-purchase';
 import { ProductGrid } from '@/components/public/product-card';
 import { RecentlyViewed } from '@/components/public/recently-viewed';
@@ -28,8 +28,17 @@ export async function generateMetadata(props: PageProps<'/producto/[slug]'>): Pr
 export default function ProductPage(props: PageProps<'/producto/[slug]'>) {
   return (
     <div className="container-page pt-6 md:pt-10">
-      <Suspense fallback={<ProductSkeleton />}>
-        <ProductContent params={props.params} />
+      {/* El esqueleto sale hacia abajo y el producto entra subiendo (si el navegador soporta View Transitions). */}
+      <Suspense
+        fallback={
+          <ViewTransition exit="slide-down" default="none">
+            <ProductSkeleton />
+          </ViewTransition>
+        }
+      >
+        <ViewTransition enter="slide-up" default="none">
+          <ProductContent params={props.params} />
+        </ViewTransition>
       </Suspense>
     </div>
   );

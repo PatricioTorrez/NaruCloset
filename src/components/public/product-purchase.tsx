@@ -125,6 +125,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
       <div>
         <ProductGallery
           key={colorId ?? 'todas'}
+          sharedName={`producto-${product.id}`}
           images={images}
           alt={`${product.name}${selectedColor ? `, color ${selectedColor.name}` : ''}`}
         />

@@ -1,11 +1,26 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { publicImageUrl } from '@/lib/env';
 import { cn } from '@/lib/cn';
-import { ImagePlaceholder } from './product-card';
+import { ImagePlaceholder, MaybeShared } from './product-card';
+
+const DESKTOP = '(min-width: 768px)';
+
+/** true/false según el ancho; null en el servidor y al hidratar (sin nombre de transición). */
+function useIsDesktop(): boolean | null {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(DESKTOP);
+      mq.addEventListener('change', cb);
+      return () => mq.removeEventListener('change', cb);
+    },
+    () => window.matchMedia(DESKTOP).matches,
+    () => null,
+  );
+}
 
 export type GalleryImage = { id: string; storage_path: string; thumb_path: string; alt_text: string | null };
 
@@ -14,7 +29,17 @@ export type GalleryImage = { id: string; storage_path: string; thumb_path: strin
  * Escritorio: fotos apiladas. Tocar una foto abre la vista de pantalla completa en alta resolución,
  * donde se amplía con el botón de lupa o pellizcando.
  */
-export function ProductGallery({ images, alt }: { images: GalleryImage[]; alt: string }) {
+export function ProductGallery({
+  images,
+  alt,
+  sharedName = null,
+}: {
+  images: GalleryImage[];
+  alt: string;
+  /** Nombre de la transición compartida con la tarjeta; solo lo lleva la primera foto visible. */
+  sharedName?: string | null;
+}) {
+  const isDesktop = useIsDesktop();
   const [index, setIndex] = useState(0);
   const [viewer, setViewer] = useState<number | null>(null);
   const track = useRef<HTMLUListElement>(null);
@@ -47,6 +72,7 @@ export function ProductGallery({ images, alt }: { images: GalleryImage[]; alt: s
         >
           {images.map((img, i) => (
             <li key={img.id} className="w-full shrink-0 snap-center">
+              <MaybeShared name={i === 0 && isDesktop === false ? sharedName : null}>
               <button
                 type="button"
                 onClick={() => setViewer(i)}
@@ -62,6 +88,7 @@ export function ProductGallery({ images, alt }: { images: GalleryImage[]; alt: s
                   className="object-cover"
                 />
               </button>
+              </MaybeShared>
             </li>
           ))}
         </ul>
@@ -80,8 +107,8 @@ export function ProductGallery({ images, alt }: { images: GalleryImage[]; alt: s
       {/* Escritorio */}
       <div className="hidden grid-cols-2 gap-2 md:grid">
         {images.map((img, i) => (
+          <MaybeShared key={img.id} name={i === 0 && isDesktop === true ? sharedName : null}>
           <button
-            key={img.id}
             type="button"
             onClick={() => setViewer(i)}
             className={cn('relative aspect-[4/5] cursor-zoom-in overflow-hidden rounded-md bg-subtle', i === 0 && 'col-span-2')}
@@ -95,6 +122,7 @@ export function ProductGallery({ images, alt }: { images: GalleryImage[]; alt: s
               className="animate-fade-in object-cover"
             />
           </button>
+          </MaybeShared>
         ))}
       </div>
 

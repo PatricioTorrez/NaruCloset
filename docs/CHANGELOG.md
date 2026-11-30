@@ -4,6 +4,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). F
 
 ## [No publicado]
 
+### Añadido — 2026-11-30 · Movimiento, carruseles y tarjetas
+- Carruseles deslizables con flechas en el inicio (Recién llegado, Ideas para regalar hasta $600, Vistos recientemente).
+- Tarjetas sin borde, con tallas que aparecen al pasar el mouse y corazón que «salta» al guardar.
+- Entrada animada de la portada y secciones del inicio que aparecen suavemente al hacer scroll (una sola vez, respeta «reducir movimiento»).
+- Transiciones de página: la ficha del producto entra subiendo; si la página ya está en memoria, la foto viaja de la tarjeta a la ficha.
+
 ### Cambiado — 2026-11-30 · Diseño editorial (maqueta aprobada)
 - Encabezado de escritorio en tres zonas: logo, secciones al centro y a la derecha solo Buscar (barra desplegable) y Mi lista. Instagram pasa al pie.
 - Portada editorial dividida (texto + foto de la prenda más reciente) con «Ver novedades» y «Joyería y regalos»; los círculos de categorías quedan debajo, en una sola fila.

@@ -5,7 +5,8 @@ import { ButtonLink } from '@/components/ui/button';
 import { RecentlyViewed } from '@/components/public/recently-viewed';
 import { Suspense } from 'react';
 import { EmptyState, Skeleton } from '@/components/ui/misc';
-import { ProductGrid } from '@/components/public/product-card';
+import { ProductCarousel } from '@/components/public/product-carousel';
+import { Reveal } from '@/components/public/reveal';
 import { getFilterOptions, getSettings, searchCatalog } from '@/lib/queries/catalog';
 import { publicImageUrl } from '@/lib/env';
 import { AUDIENCES, CategoryIcon } from '@/lib/icons';
@@ -32,9 +33,10 @@ function HomeSkeleton() {
 }
 
 async function HomeContent() {
-  const [settings, latest, { categories }] = await Promise.all([
+  const [settings, latest, gifts, { categories }] = await Promise.all([
     getSettings(),
     searchCatalog({ sort: 'new', pageSize: 12 }),
+    searchCatalog({ priceMax: 600, onlyAvailable: true, sort: 'price_asc', pageSize: 10 }),
     getFilterOptions(),
   ]);
 
@@ -48,9 +50,10 @@ async function HomeContent() {
     <>
       {/* Portada editorial: texto a la izquierda, foto a la derecha */}
       <section className="border-b border-line md:grid md:min-h-[min(calc(100dvh-68px),600px)] md:grid-cols-[1.1fr_0.9fr]">
-        <div className="relative aspect-[4/3] bg-subtle md:order-2 md:aspect-auto">
+        <div className="relative aspect-[4/3] overflow-hidden bg-subtle md:order-2 md:aspect-auto">
           {heroSrc && hero ? (
-            <Link href={`/producto/${hero.slug}`} aria-label={`Ver ${hero.name}`}>
+            // La escala vive dentro del contenedor recortado: no desborda la página.
+            <Link href={`/producto/${hero.slug}`} aria-label={`Ver ${hero.name}`} className="absolute inset-0 block motion-safe:animate-settle">
               <Image src={heroSrc} alt={hero.primary_image_alt || hero.name} fill priority sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
             </Link>
           ) : (
@@ -60,15 +63,15 @@ async function HomeContent() {
           )}
         </div>
         <div className="flex flex-col justify-center px-4 py-10 md:order-1 md:py-16 md:pr-12 md:pl-[max(1.5rem,calc((100vw-80rem)/2+2rem))]">
-          <p className="flex items-center gap-2.5 text-xs font-medium tracking-[0.18em] text-muted uppercase">
+          <p className="flex items-center gap-2.5 text-xs font-medium tracking-[0.18em] text-muted uppercase motion-safe:animate-rise">
             <span className="h-px w-6 bg-gold" aria-hidden />
             {newArrivals.length > 0 ? 'Recién llegado' : settings.store_name}
           </p>
-          <h1 className="font-display mt-4 max-w-[14ch] text-[clamp(2.5rem,5vw,4rem)] leading-[1.04] tracking-[-0.03em] text-balance">
+          <h1 className="font-display mt-4 max-w-[14ch] motion-safe:animate-rise motion-safe:[animation-delay:70ms] text-[clamp(2.5rem,5vw,4rem)] leading-[1.04] tracking-[-0.03em] text-balance">
             {settings.slogan || settings.store_name}
           </h1>
-          {settings.description && <p className="mt-4 max-w-[40ch] text-base text-muted">{settings.description}</p>}
-          <div className="mt-8 flex flex-wrap gap-3">
+          {settings.description && <p className="mt-4 max-w-[40ch] text-base text-muted motion-safe:animate-rise motion-safe:[animation-delay:130ms]">{settings.description}</p>}
+          <div className="mt-8 flex flex-wrap gap-3 motion-safe:animate-rise motion-safe:[animation-delay:180ms]">
             <ButtonLink href="/novedades" className="rounded-full!">
               Ver novedades
             </ButtonLink>
@@ -108,23 +111,25 @@ async function HomeContent() {
           description="Muy pronto encontrarás aquí las prendas de la temporada."
         />
       ) : (
-        <section className="container-page mt-12 md:mt-16">
+        <Reveal as="section" className="container-page mt-12 md:mt-16">
           <SectionHeading title={newArrivals.length > 0 ? 'Recién llegado' : 'Lo más reciente'} href="/novedades" linkLabel="Ver todo" />
-          <ProductGrid products={latest.items.slice(0, 8)} priorityCount={2} />
-        </section>
+          <ProductCarousel products={latest.items} label="Recién llegado" priorityCount={2} />
+        </Reveal>
       )}
 
       {/* Colecciones */}
-      <section aria-label="Colecciones" className="container-page mt-12 grid gap-3 md:mt-16 md:grid-cols-3">
-        {(['women', 'men', 'unisex'] as const).map((key) => {
+      <Reveal className="container-page mt-12 md:mt-16">
+      <section aria-label="Colecciones" className="grid gap-3 md:grid-cols-3" data-stagger="">
+        {(['women', 'men', 'unisex'] as const).map((key, i) => {
           const a = AUDIENCES[key];
           return (
             <Link
               key={key}
+              style={{ '--i': i } as React.CSSProperties}
               href={key === 'women' ? '/mujer' : key === 'men' ? '/hombre' : '/catalogo'}
-              className="flex items-center gap-4 rounded-xl border border-line bg-white px-5 py-4 transition-colors duration-200 hover:border-stone"
+              className="group flex items-center gap-4 rounded-xl border border-line bg-white px-5 py-4 transition-colors duration-200 hover:border-stone"
             >
-              <span className="flex size-12 items-center justify-center rounded-full bg-subtle/70">
+              <span className="flex size-12 items-center justify-center rounded-full bg-subtle/70 transition-transform duration-200 ease-[var(--ease-out-soft)] group-hover:scale-105">
                 <a.Icon className="size-6" aria-hidden strokeWidth={1.5} />
               </span>
               <span>
@@ -135,9 +140,10 @@ async function HomeContent() {
           );
         })}
       </section>
+      </Reveal>
 
       {/* Regalos por precio */}
-      <section className="container-page mt-12 md:mt-16">
+      <Reveal as="section" className="container-page mt-12 md:mt-16">
         <Link
           href="/regalos"
           className="group flex flex-col gap-4 rounded-2xl border border-gold bg-gold-soft px-6 py-8 transition-colors duration-200 hover:border-gold-hover md:flex-row md:items-center md:justify-between md:px-10"
@@ -152,11 +158,17 @@ async function HomeContent() {
             <span className="rounded-full border border-gold bg-white px-3 py-1.5">Más de $600</span>
           </span>
         </Link>
-      </section>
+        {gifts.items.length > 0 && (
+          <div className="mt-6">
+            {/* Puede repetir prendas de «Recién llegado»: sin transición compartida. */}
+            <ProductCarousel products={gifts.items} label="Ideas para regalar hasta $600" sharedTransition={false} />
+          </div>
+        )}
+      </Reveal>
 
       <RecentlyViewed className="container-page mt-12 md:mt-16" />
 
-      <section className="container-page mt-12 md:mt-16">
+      <Reveal as="section" className="container-page mt-12 md:mt-16">
         <div className="grid gap-6 rounded-2xl bg-subtle px-6 py-10 md:grid-cols-[1fr_1fr] md:px-12 md:py-14">
           <h2 className="font-display text-3xl leading-tight md:text-[2.5rem]">Ropa para el día a día, con personalidad propia.</h2>
           <div className="flex flex-col items-start gap-5 text-muted">
@@ -176,7 +188,7 @@ async function HomeContent() {
             )}
           </div>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

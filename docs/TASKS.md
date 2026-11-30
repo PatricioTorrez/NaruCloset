@@ -24,6 +24,8 @@ _(ninguna)_
 
 ## Finalizadas
 
+- [x] UI-03 — Animaciones, tarjetas mejoradas y carruseles (D-039). Unit 46/46, check OK, E2E 61 ok (3 de QA-01) contra build de producción; revisado en Chrome escritorio (carrusel, tallas al pasar el mouse, transiciones de página) (2026-11-30)
+
 - [x] UI-02 — Diseño editorial (D-038): encabezado, portada dividida, Mi lista lateral, avisos, pastillas, «Quedan N», pie y tarjetas del Resumen. Unit 46/46, typecheck/lint/build OK, E2E 61 ok (3 de QA-01); revisado en Chrome escritorio (inicio, producto, aviso, panel lateral, catálogo). Pendiente ver el Resumen del panel con sesión del dueño y el teléfono real (2026-11-30)
 
 - [x] UX-02 — Mi lista (corazón, página, envío en un solo WhatsApp), Vistos recientemente, galería deslizable con pantalla completa y zoom, Material y Cuidado, tallas y «−%» en la tarjeta, compartir, Regalos por precio. Unit 44/44, pgTAP 88/88, E2E 61 ok (3 de QA-01), build OK; capturas de escritorio y teléfono (2026-11-29)

@@ -1,6 +1,7 @@
 'use client';
 
-import { ProductGrid } from './product-card';
+import { ProductCarousel } from './product-carousel';
+import { Reveal } from './reveal';
 import { useListProducts } from './use-list-products';
 import { useRecentIds } from './use-saved-lists';
 
@@ -10,15 +11,16 @@ export function RecentlyViewed({ excludeId, className }: { excludeId?: string; c
   const wanted = ids.filter((id) => id !== excludeId).slice(0, 8);
   const { items, status } = useListProducts(wanted);
   // Los agotados no se recomiendan aquí.
-  const visible = items.filter((p) => p.total_available > 0).slice(0, 4);
+  const visible = items.filter((p) => p.total_available > 0);
   if (status !== 'ready' || visible.length === 0) return null;
 
   return (
-    <section className={className} aria-labelledby="vistos">
+    <Reveal as="section" className={className}>
       <h2 id="vistos" className="font-display mb-6 text-3xl">
         Vistos recientemente
       </h2>
-      <ProductGrid products={visible} />
-    </section>
+      {/* Repite prendas de otras filas: sin transición compartida. */}
+      <ProductCarousel products={visible} label="Vistos recientemente" sharedTransition={false} />
+    </Reveal>
   );
 }

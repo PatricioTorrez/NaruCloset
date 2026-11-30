@@ -54,7 +54,9 @@ export function SaveButton({
       )}
     >
       <Heart
-        className={cn('size-5 transition-colors duration-150', saved ? 'fill-gold text-gold' : 'text-ink')}
+        // La clave nueva reinicia el «pop» solo al guardar.
+        key={saved ? 'on' : 'off'}
+        className={cn('size-5 transition-colors duration-150', saved ? 'fill-gold text-gold motion-safe:animate-pop' : 'text-ink')}
         strokeWidth={1.75}
         aria-hidden
       />
