@@ -17,7 +17,11 @@
 **Hecho (2.ª parte)**
 - D-039: `ProductCarousel` (scroll-snap + flechas que avanzan tarjetas completas), `Reveal` (entrada al hacer scroll, `@media (scripting: enabled)`), tarjeta sin borde con tallas al pasar el mouse (`pointer-fine`), pop del corazón, entrada de la portada, `<ViewTransition>` tarjeta → galería (`MaybeShared`) y esqueleto → contenido en la ficha.
 
+**Hecho (3.ª parte)**
+- `HeroSlideshow` (rotación guiada por la barra de progreso: `onAnimationEnd`), `Marquee`, foto del siguiente color en la tarjeta.
+
 **Notas**
+- Tailwind 4 solo emite `@keyframes` de `@theme` si alguna variable `--animate-*` los usa. Y el servidor de desarrollo puede quedarse con CSS viejo tras agregar una utilidad nueva: confirmar contra `npm run build` antes de depurar.
 - El morph tarjeta → producto solo ocurre si la ficha ya está en caché del cliente (la ficha suspende por el slug dinámico); en la primera visita se ve la entrada «slide-up». Para tenerlo siempre haría falta `generateStaticParams` (no se hizo).
 - Nunca escalar un contenedor que llegue al borde de la ventana: la prueba E2E de desbordamiento lo detecta (pasó con la portada).
 - `cn()` no resuelve conflictos de clases: para sobrescribir estilos de `Button` usar el modificador `!` de Tailwind 4 (`rounded-full!`).

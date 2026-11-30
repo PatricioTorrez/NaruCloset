@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { LogoStacked } from '@/components/brand/logo';
 import { ButtonLink } from '@/components/ui/button';
@@ -6,6 +5,9 @@ import { RecentlyViewed } from '@/components/public/recently-viewed';
 import { Suspense } from 'react';
 import { EmptyState, Skeleton } from '@/components/ui/misc';
 import { ProductCarousel } from '@/components/public/product-carousel';
+import { HeroSlideshow, type HeroSlide } from '@/components/public/hero-slideshow';
+import { Marquee } from '@/components/public/marquee';
+import { formatPrice } from '@/lib/format';
 import { Reveal } from '@/components/public/reveal';
 import { getFilterOptions, getSettings, searchCatalog } from '@/lib/queries/catalog';
 import { publicImageUrl } from '@/lib/env';
@@ -40,9 +42,19 @@ async function HomeContent() {
     getFilterOptions(),
   ]);
 
-  // La portada usa la prenda más reciente con foto.
-  const hero = latest.items.find((p) => p.primary_image);
-  const heroSrc = publicImageUrl(hero?.primary_image);
+  // La portada rota entre las 5 prendas más recientes con foto.
+  const slides: HeroSlide[] = latest.items
+    .filter((p) => p.primary_image)
+    .slice(0, 5)
+    .map((p) => ({
+      id: p.id,
+      href: `/producto/${p.slug}`,
+      src: publicImageUrl(p.primary_image)!,
+      alt: p.primary_image_alt || p.name,
+      name: p.name,
+      // Mismo precio que muestra la tarjeta (primer color, con su precio propio o la promoción).
+      price: formatPrice(p.colors[0]?.price ?? p.sale_price ?? p.price),
+    }));
   const newArrivals = latest.items.filter((p) => p.is_new);
   const isEmpty = latest.total === 0;
 
@@ -51,11 +63,11 @@ async function HomeContent() {
       {/* Portada editorial: texto a la izquierda, foto a la derecha */}
       <section className="border-b border-line md:grid md:min-h-[min(calc(100dvh-68px),600px)] md:grid-cols-[1.1fr_0.9fr]">
         <div className="relative aspect-[4/3] overflow-hidden bg-subtle md:order-2 md:aspect-auto">
-          {heroSrc && hero ? (
+          {slides.length > 0 ? (
             // La escala vive dentro del contenedor recortado: no desborda la página.
-            <Link href={`/producto/${hero.slug}`} aria-label={`Ver ${hero.name}`} className="absolute inset-0 block motion-safe:animate-settle">
-              <Image src={heroSrc} alt={hero.primary_image_alt || hero.name} fill priority sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
-            </Link>
+            <div className="absolute inset-0 motion-safe:animate-settle">
+              <HeroSlideshow slides={slides} />
+            </div>
           ) : (
             <div className="flex size-full items-center justify-center">
               <LogoStacked className="scale-150 text-ink/40" />
@@ -81,6 +93,8 @@ async function HomeContent() {
           </div>
         </div>
       </section>
+
+      <Marquee items={['Recién llegado', ...categories.map((c) => c.name), 'Aparta por mensaje']} className="text-[0.8125rem] tracking-[0.14em] text-muted uppercase" />
 
       {categories.length > 0 && (
         <nav aria-label="Categorías" className="container-page pt-8">

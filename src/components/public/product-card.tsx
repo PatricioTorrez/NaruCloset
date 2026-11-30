@@ -61,6 +61,9 @@ export function ProductCard({
   const onSale = sale !== null && colorPrice === sale;
   const pct = onSale ? discountPercent(regular, sale) : null;
   const shownSizes = product.sizes.slice(0, 6);
+  // Al pasar el mouse se asoma la foto del siguiente color (si tiene una distinta).
+  const nextColor = product.colors.length > 1 ? product.colors[(colorIndex + 1) % product.colors.length] : null;
+  const hoverSrc = nextColor?.thumb ? publicImageUrl(nextColor.thumb) : null;
 
   return (
     <article className="group relative flex h-full flex-col">
@@ -83,6 +86,17 @@ export function ProductCard({
           <ImagePlaceholder />
         )}
         </MaybeShared>
+        {hoverSrc && hoverSrc !== src && !soldOut && (
+          <Image
+            key={hoverSrc}
+            src={hoverSrc}
+            alt=""
+            aria-hidden
+            fill
+            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+            className="hidden object-cover opacity-0 transition-opacity duration-300 ease-[var(--ease-out-soft)] pointer-fine:block group-hover:opacity-100"
+          />
+        )}
         {/* Tallas al pasar el mouse (solo con puntero fino; en pantallas táctiles van debajo del nombre). */}
         {shownSizes.length > 0 && !soldOut && (
           <div

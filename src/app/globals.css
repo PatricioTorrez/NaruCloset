@@ -37,6 +37,10 @@
   --animate-pop: pop 350ms var(--ease-out-soft);
   --animate-rise: rise 600ms var(--ease-out-soft) both;
   --animate-settle: settle 900ms var(--ease-out-soft) both;
+  --animate-kenburns: kenburns 7s linear both;
+  --animate-marquee: marquee 40s linear infinite;
+  /* La duración real la fija el componente (style animationDuration). */
+  --animate-progress: progress 5s linear both;
 
   @keyframes fade-in {
     from { opacity: 0; transform: translateY(6px); }
@@ -57,6 +61,20 @@
   @keyframes rise {
     from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: none; }
+  }
+  /* Portada en rotación: acercamiento lento de la foto visible. */
+  @keyframes kenburns {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
+  /* Barra de progreso de la portada. */
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  /* Franja de texto continua (marquesina). */
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
   }
   /* Foto de la portada: se asienta desde un acercamiento leve. */
   @keyframes settle {
