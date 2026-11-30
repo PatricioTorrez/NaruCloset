@@ -1,4 +1,5 @@
 import type { Audience, CatalogQuery } from '@/lib/queries/catalog';
+import { formatPrice } from '@/lib/format';
 
 export type RawSearchParams = Record<string, string | string[] | undefined>;
 
@@ -93,4 +94,13 @@ export function activeFilterCount(q: CatalogQuery): number {
     (q.priceMin !== undefined || q.priceMax !== undefined ? 1 : 0) +
     (q.onlyAvailable ? 1 : 0)
   );
+}
+
+/** Texto del rango de precio: «$200 – $800», «Desde $200», «Hasta $800». */
+export function priceRangeLabel(q: Pick<CatalogQuery, 'priceMin' | 'priceMax'>): string | null {
+  const fmt = (n: number) => formatPrice(n).replace(/\.00$/, '');
+  if (q.priceMin !== undefined && q.priceMax !== undefined) return `${fmt(q.priceMin)} – ${fmt(q.priceMax)}`;
+  if (q.priceMin !== undefined) return `Desde ${fmt(q.priceMin)}`;
+  if (q.priceMax !== undefined) return `Hasta ${fmt(q.priceMax)}`;
+  return null;
 }

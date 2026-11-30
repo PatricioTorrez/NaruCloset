@@ -3,10 +3,11 @@
 import Form from 'next/form';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
-import { SlidersHorizontal } from 'lucide-react';
+import { Check, ChevronDown, SlidersHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { cn } from '@/lib/cn';
+import { activeFilterCount, catalogHref, priceRangeLabel } from '@/lib/catalog-params';
 import type { CatalogQuery, CategoryOption, ColorOption, SizeOption } from '@/lib/queries/catalog';
 
 type Props = {
@@ -18,13 +19,10 @@ type Props = {
   total: number;
 };
 
-function activeCount(q: CatalogQuery) {
-  return (q.category ? 1 : 0) + (q.sizeIds?.length ?? 0) + (q.colorIds?.length ?? 0) + (q.onlyAvailable ? 1 : 0);
-}
 
 export function CatalogFilters(props: Props) {
   const [open, setOpen] = useState(false);
-  const count = activeCount(props.query);
+  const count = activeFilterCount(props.query);
 
   return (
     <>
@@ -55,6 +53,8 @@ function HiddenCarry({ query, except }: { query: CatalogQuery; except: Array<'q'
           {query.category && <input type="hidden" name="categoria" value={query.category} />}
           {query.sizeIds?.map((id) => <input key={id} type="hidden" name="talla" value={id} />)}
           {query.colorIds?.map((id) => <input key={id} type="hidden" name="color" value={id} />)}
+          {query.priceMin !== undefined && <input type="hidden" name="min" value={query.priceMin} />}
+          {query.priceMax !== undefined && <input type="hidden" name="max" value={query.priceMax} />}
           {query.onlyAvailable && <input type="hidden" name="disponible" value="1" />}
         </>
       )}
@@ -102,6 +102,40 @@ function Toolbar({
           <SortSelect basePath={basePath} query={query} />
         </div>
       </div>
+
+      <QuickFilters basePath={basePath} query={query} onOpenFilters={onOpenFilters} />
+    </div>
+  );
+}
+
+/** Filtros rápidos en teléfono y tableta: Talla y Precio abren la hoja; Disponible se alterna con un toque. */
+function QuickFilters({ basePath, query, onOpenFilters }: { basePath: string; query: CatalogQuery; onOpenFilters: () => void }) {
+  const sizeCount = query.sizeIds?.length ?? 0;
+  const price = priceRangeLabel(query);
+  const pill = (active: boolean) =>
+    cn(
+      'inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm transition-colors duration-150',
+      active ? 'border-espresso bg-espresso text-white' : 'border-line bg-white text-espresso',
+    );
+  return (
+    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:hidden" aria-label="Filtros rápidos" role="group">
+      <button type="button" className={pill(sizeCount > 0)} onClick={onOpenFilters}>
+        {sizeCount > 0 ? `Talla (${sizeCount})` : 'Talla'}
+        <ChevronDown className="size-4" aria-hidden />
+      </button>
+      <button type="button" className={pill(price !== null)} onClick={onOpenFilters}>
+        {price ?? 'Precio'}
+        <ChevronDown className="size-4" aria-hidden />
+      </button>
+      <Link
+        href={catalogHref(basePath, { ...query, onlyAvailable: !query.onlyAvailable }, 1)}
+        className={pill(Boolean(query.onlyAvailable))}
+        aria-pressed={Boolean(query.onlyAvailable)}
+        scroll={false}
+      >
+        {query.onlyAvailable && <Check className="size-4" aria-hidden />}
+        Disponible
+      </Link>
     </div>
   );
 }
@@ -220,6 +254,17 @@ function FilterForm({
         </fieldset>
       )}
 
+      <fieldset>
+        <legend className="mb-3 text-sm font-medium">Precio</legend>
+        <div className="flex items-center gap-2">
+          <PriceInput name="min" label="Desde" defaultValue={query.priceMin} onCommit={submit} />
+          <span className="text-muted" aria-hidden>
+            –
+          </span>
+          <PriceInput name="max" label="Hasta" defaultValue={query.priceMax} onCommit={submit} />
+        </div>
+      </fieldset>
+
       <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[0.9375rem]">
         <input
           type="checkbox"
@@ -252,6 +297,42 @@ function FilterForm({
         </noscript>
       )}
     </Form>
+  );
+}
+
+function PriceInput({
+  name,
+  label,
+  defaultValue,
+  onCommit,
+}: {
+  name: 'min' | 'max';
+  label: string;
+  defaultValue?: number;
+  onCommit: () => void;
+}) {
+  return (
+    <label className="flex h-11 min-w-0 flex-1 items-center gap-1 rounded-md border border-line bg-white px-3 focus-within:border-espresso">
+      <span className="sr-only">{label} (pesos)</span>
+      <span className="text-muted" aria-hidden>
+        $
+      </span>
+      <input
+        type="number"
+        name={name}
+        inputMode="numeric"
+        min={0}
+        max={100000}
+        step={1}
+        placeholder={label}
+        defaultValue={defaultValue}
+        // En escritorio se aplica al salir del campo si cambió (Enter también envía el formulario).
+        onBlur={(e) => {
+          if (e.currentTarget.value !== e.currentTarget.defaultValue) onCommit();
+        }}
+        className="w-full min-w-0 bg-transparent text-[0.9375rem] tabular-nums placeholder:text-muted/70 focus:outline-none"
+      />
+    </label>
   );
 }
 

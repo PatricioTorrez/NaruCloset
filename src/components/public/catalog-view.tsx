@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { CatalogFilters } from './catalog-filters';
+import { AppliedFilters } from './applied-filters';
 import { ProductGrid } from './product-card';
 import { EmptyState, Skeleton } from '@/components/ui/misc';
 import { ButtonLink } from '@/components/ui/button';
 import { getFilterOptions, searchCatalog } from '@/lib/queries/catalog';
-import { catalogHref, parseCatalogParams, type CatalogPreset, type RawSearchParams } from '@/lib/catalog-params';
+import { activeFilterCount, catalogHref, parseCatalogParams, type CatalogPreset, type RawSearchParams } from '@/lib/catalog-params';
 
 type Props = {
   title: string;
@@ -39,20 +40,18 @@ async function CatalogResults({
   const [{ items, total }, options] = await Promise.all([searchCatalog(query), getFilterOptions()]);
   const page = query.page ?? 1;
   const pages = Math.max(1, Math.ceil(total / (query.pageSize ?? 24)));
-  const filtered =
-    Boolean(query.search || query.category || query.onlyAvailable) ||
-    (query.sizeIds?.length ?? 0) > 0 ||
-    (query.colorIds?.length ?? 0) > 0;
+  const filtered = Boolean(query.search) || activeFilterCount(query) > 0;
 
   return (
     <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[220px_1fr]">
       <CatalogFilters basePath={basePath} query={query} total={total} {...options} />
       <section aria-label="Resultados" className="min-w-0">
+        <AppliedFilters basePath={basePath} query={query} {...options} />
         {items.length === 0 ? (
           filtered ? (
             <EmptyState
               title="Sin resultados"
-              description="Ningún producto coincide con estos filtros. Prueba con otra talla, color o categoría."
+              description="Ningún producto coincide con estos filtros. Prueba con otra talla, color, precio o categoría."
               action={
                 <ButtonLink href={basePath} variant="secondary">
                   Quitar filtros
