@@ -20,7 +20,7 @@
 - Verificado: unit 31/31, pgTAP 78/78, build OK, E2E 46 ok contra el build de producción. En Chrome se guardó una guía de prueba en Blusas, se vio en el sitio y se quitó (0 guías en la base).
 
 **Pendiente**
-- Push a `main` (pedir autorización: Vercel despliega desde `main`).
+- ~~Push a `main`~~ Hecho con autorización (6610bdd). Los productos de prueba siguen en la base y se ven en el sitio en vivo hasta el reseteo.
 - QA-01: E2E de «producto inexistente» ve 2 metas noindex en el navegador (no es de este cambio).
 - Borrarlos antes de operar en serio: el historial de movimientos es inmutable, así que habrá que hacer un reseteo autorizado (ver la conversación sobre los niveles de reseteo).
 
