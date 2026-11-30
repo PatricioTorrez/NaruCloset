@@ -12,7 +12,7 @@
 - Verificado: unit 46/46, typecheck, lint, build, E2E 61 ok (3 de QA-01); Chrome escritorio.
 
 **Pendiente**
-- Ver el Resumen del panel con sesión del dueño (no se inició sesión). Revisar en teléfono real. Push a `main` cuando el dueño lo autorice.
+- Ver el Resumen del panel con sesión del dueño (no se inició sesión). Revisar en teléfono real. ~~Push~~ hecho con autorización (23a0e45, 2026-11-30).
 
 **Hecho (2.ª parte)**
 - D-039: `ProductCarousel` (scroll-snap + flechas que avanzan tarjetas completas), `Reveal` (entrada al hacer scroll, `@media (scripting: enabled)`), tarjeta sin borde con tallas al pasar el mouse (`pointer-fine`), pop del corazón, entrada de la portada, `<ViewTransition>` tarjeta → galería (`MaybeShared`) y esqueleto → contenido en la ficha.
@@ -21,7 +21,7 @@
 - `HeroSlideshow` (rotación guiada por la barra de progreso: `onAnimationEnd`) y foto del siguiente color en la tarjeta. La franja de texto (`Marquee`) se probó y el dueño pidió quitarla.
 
 **Hecho (4.ª parte)**
-- Se quitó la franja de texto a pedido del dueño. Logotipo oficial (D-040): copias recortadas en `public/brand`, `icon.svg`, `apple-icon.tsx`, OG con el logo completo; se borró `favicon.ico`.
+- Se quitó la franja de texto a pedido del dueño. Logotipo oficial (D-040): copias recortadas en `public/brand`, `icon.svg`, `apple-icon.tsx`, OG con el logo completo; `favicon.ico` regenerado con la N de la marca (PNG incrustado), porque algunos navegadores y Google lo piden directamente. Verificado en vivo tras el push: íconos, logo e imagen para redes responden 200.
 
 **Notas**
 - Tailwind 4 solo emite `@keyframes` de `@theme` si alguna variable `--animate-*` los usa. Y el servidor de desarrollo puede quedarse con CSS viejo tras agregar una utilidad nueva: confirmar contra `npm run build` antes de depurar.

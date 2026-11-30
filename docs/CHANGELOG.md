@@ -5,7 +5,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). F
 ## [No publicado]
 
 ### Cambiado — 2026-11-30 · Logotipo oficial
-- El logotipo de la marca (gato + «Naru») reemplaza al provisional en el encabezado, el pie, el panel, la página 404, el ícono de la pestaña, el ícono del iPhone y la imagen para compartir en redes.
+- El logotipo de la marca (gato + «Naru») reemplaza al provisional en el encabezado, el pie, el panel, la página 404, el ícono de la pestaña (también `favicon.ico`), el ícono del iPhone y la imagen para compartir en redes.
 
 ### Añadido — 2026-11-30 · Portada en movimiento
 - La foto de la portada rota entre las 5 prendas más recientes: fundido cruzado, acercamiento lento, barras de progreso (también sirven para elegir) y etiqueta con nombre y precio. Se pausa con el mouse encima o con la pestaña oculta.
