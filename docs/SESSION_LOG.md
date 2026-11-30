@@ -14,7 +14,7 @@
 - Verificado: unit 44/44, pgTAP 88/88, build OK, E2E 61 ok contra el build de producción (3 de QA-01); capturas de escritorio y teléfono.
 
 **Pendiente**
-- Autorizar push. DEMO-01 (reseteo). QA-01. Configurar WhatsApp en Configuración.
+- ~~Autorizar push~~ Hecho con autorización (5ea8f54, 2026-11-30). DEMO-01 (reseteo). QA-01. Configurar WhatsApp en Configuración.
 
 **Notas**
 - Un servidor de producción viejo en :3001 dejó páginas en `.next/server/route-cache` y provocó un error de hidratación falso en el catálogo. Si las E2E fallan con React #418 solo en páginas del catálogo, borrar esa carpeta y reiniciar `next start`.
