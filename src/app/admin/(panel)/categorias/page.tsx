@@ -10,9 +10,10 @@ export const metadata: Metadata = { title: 'Categorías' };
 
 export default async function CategoriesPage() {
   const supabase = await createClient();
-  const [{ data: categories, error }, { data: counts }] = await Promise.all([
+  const [{ data: categories, error }, { data: counts }, { data: sizes }] = await Promise.all([
     supabase.from('categories').select('*').order('sort_order').order('name'),
     supabase.from('products').select('category_id').is('archived_at', null),
+    supabase.from('sizes').select('id, name').eq('is_active', true).order('sort_order'),
   ]);
   if (error) throw new Error(error.message);
 
@@ -27,6 +28,7 @@ export default async function CategoriesPage() {
       />
       <CategoryManager
         categories={categories.map((c) => ({ ...c, product_count: productCount.get(c.id) ?? 0 }))}
+        sizes={sizes ?? []}
       />
     </>
   );

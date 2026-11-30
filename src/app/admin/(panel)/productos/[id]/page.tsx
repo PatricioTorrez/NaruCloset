@@ -5,6 +5,7 @@ import { PageHeader, Panel } from '@/components/admin/page-header';
 import { ProductForm } from '@/components/admin/product-form';
 import { ProductColorsManager } from '@/components/admin/product-colors-manager';
 import { ProductDangerZone } from '@/components/admin/product-danger-zone';
+import { ProductSizeGuide } from '@/components/admin/product-size-guide';
 import { ButtonLink } from '@/components/ui/button';
 import { FormMessage } from '@/components/ui/form';
 import { Badge } from '@/components/ui/misc';
@@ -23,7 +24,7 @@ export default async function EditProductPage(props: PageProps<'/admin/productos
   if (!parsedId.success) notFound();
 
   const supabase = await createClient();
-  const [product, categories, colors] = await Promise.all([
+  const [product, categories, colors, sizes] = await Promise.all([
     supabase
       .from('products')
       .select(
@@ -33,8 +34,9 @@ export default async function EditProductPage(props: PageProps<'/admin/productos
       )
       .eq('id', parsedId.data)
       .maybeSingle(),
-    supabase.from('categories').select('id, name, icon').order('sort_order').order('name'),
+    supabase.from('categories').select('id, name, icon, size_guide').order('sort_order').order('name'),
     supabase.from('colors').select('id, name, hex').eq('is_active', true).order('sort_order').order('name'),
+    supabase.from('sizes').select('id, name').eq('is_active', true).order('sort_order'),
   ]);
   if (product.error) throw new Error(product.error.message);
   if (!product.data) notFound();
@@ -50,6 +52,7 @@ export default async function EditProductPage(props: PageProps<'/admin/productos
       stockSizes: p.variants.filter((v) => v.color_id === c.color!.id).length,
     }));
   const totalOnHand = p.variants.reduce((n, v) => n + v.stock_on_hand, 0);
+  const category = categories.data?.find((c) => c.id === p.category_id);
 
   return (
     <>
@@ -100,6 +103,16 @@ export default async function EditProductPage(props: PageProps<'/admin/productos
             productColors={productColors}
             images={images}
             allColors={colors.data ?? []}
+          />
+        </Panel>
+
+        <Panel title="Guía de tallas">
+          <ProductSizeGuide
+            productId={p.id}
+            own={p.size_guide}
+            categoryName={category?.name ?? 'su categoría'}
+            categoryGuide={category?.size_guide ?? null}
+            sizes={sizes.data ?? []}
           />
         </Panel>
 

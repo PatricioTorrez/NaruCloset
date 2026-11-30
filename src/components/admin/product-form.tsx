@@ -4,7 +4,8 @@ import { useEffect, useState, useTransition, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { saveProduct, saveProductColors } from '@/lib/actions/catalog';
 import { Button } from '@/components/ui/button';
-import { Checkbox, Field, FormMessage, Input, Textarea } from '@/components/ui/form';
+import { Checkbox, Field, FormMessage, Input, Select, Textarea } from '@/components/ui/form';
+import { FIT_LABEL, type ProductFit } from '@/lib/size-guide';
 import { ColorRowsEditor, emptyColorRow, type ColorRow } from '@/components/admin/color-rows-editor';
 import { AUDIENCES, CategoryIcon, type AudienceKey } from '@/lib/icons';
 import { uploadProductImage } from '@/lib/images/upload';
@@ -21,6 +22,7 @@ type Product = {
   price: number;
   sale_price: number | null;
   is_new: boolean;
+  fit?: ProductFit | null;
 };
 
 type FieldErrors = Record<string, string[] | undefined>;
@@ -191,6 +193,16 @@ export function ProductForm({
         </Field>
         <Field label="Precio promocional (MXN)" htmlFor="sale_price" optional error={err('sale_price')} hint="Si lo llena, el precio regular aparece tachado.">
           <Input id="sale_price" name="sale_price" type="number" inputMode="decimal" step="0.01" min="0" defaultValue={product?.sale_price ?? ''} aria-invalid={Boolean(err('sale_price'))} aria-describedby={described('sale_price') ?? 'sale_price-hint'} />
+        </Field>
+        <Field label="Ajuste" htmlFor="fit" optional error={err('fit')} hint="Cómo le queda la prenda; se muestra junto a la talla.">
+          <Select id="fit" name="fit" defaultValue={product?.fit ?? ''}>
+            <option value="">Sin especificar</option>
+            {(Object.keys(FIT_LABEL) as ProductFit[]).map((k) => (
+              <option key={k} value={k}>
+                {FIT_LABEL[k]}
+              </option>
+            ))}
+          </Select>
         </Field>
         <Field label="Descripción" htmlFor="description" optional error={err('description')} className="md:col-span-2">
           <Textarea id="description" name="description" defaultValue={product?.description ?? ''} maxLength={5000} rows={5} />
