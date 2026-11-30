@@ -2,6 +2,7 @@ import 'server-only';
 import { cacheLife, cacheTag } from 'next/cache';
 import { createPublicClient } from '@/lib/supabase/public';
 import type { Database } from '@/types/database';
+import { resolveSizeGuide, type ProductFit, type SizeGuide } from '@/lib/size-guide';
 
 /**
  * Lecturas del catálogo público. Todas usan el cliente anónimo (RLS) y caché etiquetada:
@@ -79,6 +80,9 @@ export type CatalogQuery = {
   sizeIds?: string[];
   colorIds?: string[];
   onlyAvailable?: boolean;
+  /** Rango de precio vigente en pesos (incluye precio por color y promoción). */
+  priceMin?: number;
+  priceMax?: number;
   onlyNew?: boolean;
   onlyFeatured?: boolean;
   sort?: 'new' | 'price_asc' | 'price_desc';
@@ -108,6 +112,8 @@ export async function searchCatalog(query: CatalogQuery): Promise<{ items: Catal
     p_size_ids: query.sizeIds?.length ? query.sizeIds : undefined,
     p_color_ids: query.colorIds?.length ? query.colorIds : undefined,
     p_only_available: query.onlyAvailable ?? false,
+    p_price_min: query.priceMin,
+    p_price_max: query.priceMax,
     p_only_new: query.onlyNew ?? false,
     p_only_featured: query.onlyFeatured ?? false,
     p_sort: query.sort ?? 'new',
@@ -131,6 +137,9 @@ export type ProductDetail = {
   price: number;
   sale_price: number | null;
   is_new: boolean;
+  fit: ProductFit | null;
+  /** Guía de tallas vigente: la del producto o, si no tiene, la de su categoría. */
+  sizeGuide: SizeGuide | null;
   category: CategoryOption;
   /** Colores del producto en orden, con su precio vigente (propio, promoción o regular). */
   colors: (ColorOption & { price: number; hasOwnPrice: boolean })[];
@@ -151,8 +160,8 @@ export async function getProductBySlug(slug: string): Promise<ProductDetail | nu
   const { data, error } = await createPublicClient()
     .from('products')
     .select(
-      `id, slug, name, description, audience, price, sale_price, is_new,
-       category:categories!inner(id, name, slug, icon),
+      `id, slug, name, description, audience, price, sale_price, is_new, fit, size_guide,
+       category:categories!inner(id, name, slug, icon, size_guide),
        colors:product_colors(price, sort_order, color:colors!inner(id, name, hex, sort_order)),
        images:product_images(id, storage_path, thumb_path, alt_text, color_id, width, height, sort_order, is_primary),
        variants:product_variants(id, stock_available, is_active,
@@ -194,7 +203,9 @@ export async function getProductBySlug(slug: string): Promise<ProductDetail | nu
     price: Number(data.price),
     sale_price: data.sale_price === null ? null : Number(data.sale_price),
     is_new: data.is_new,
-    category: data.category,
+    fit: data.fit,
+    sizeGuide: resolveSizeGuide(data.size_guide, data.category.size_guide),
+    category: { id: data.category.id, name: data.category.name, slug: data.category.slug, icon: data.category.icon },
     images,
     variants,
   };

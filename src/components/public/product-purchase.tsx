@@ -9,6 +9,8 @@ import { publicImageUrl } from '@/lib/env';
 import { formatPrice, whatsappLink } from '@/lib/format';
 import { ImagePlaceholder, ProductPrice } from './product-card';
 import type { ProductDetail } from '@/lib/queries/catalog';
+import { FIT_LABEL } from '@/lib/size-guide';
+import { SizeGuideDialog } from './size-guide-dialog';
 
 type Props = {
   product: ProductDetail;
@@ -221,9 +223,16 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
         )}
 
         {sizes.length > 0 && (
-          <fieldset>
-            <legend className="mb-3 text-sm">Talla</legend>
-            <div className="flex flex-wrap gap-2">
+          <fieldset id="talla">
+            <legend className="float-left mb-3 flex min-h-11 items-center text-sm">
+              Talla{selectedSize && <span className="text-muted">: {selectedSize.name}</span>}
+            </legend>
+            {product.sizeGuide && (
+              <div className="float-right mb-3">
+                <SizeGuideDialog guide={product.sizeGuide} highlight={selectedSize?.name ?? null} />
+              </div>
+            )}
+            <div className="clear-both flex flex-wrap gap-2">
               {sizes.map((s) => {
                 const exists = product.variants.some((v) => v.size.id === s.id && v.color.id === colorId);
                 const stock = stockOf(colorId, s.id);
@@ -255,6 +264,11 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
                 );
               })}
             </div>
+            {product.fit && (
+              <p className="mt-3 text-sm text-muted">
+                Ajuste: <span className="text-espresso">{FIT_LABEL[product.fit].toLowerCase()}</span>
+              </p>
+            )}
           </fieldset>
         )}
 
