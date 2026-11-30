@@ -18,7 +18,7 @@
 - D-039: `ProductCarousel` (scroll-snap + flechas que avanzan tarjetas completas), `Reveal` (entrada al hacer scroll, `@media (scripting: enabled)`), tarjeta sin borde con tallas al pasar el mouse (`pointer-fine`), pop del corazón, entrada de la portada, `<ViewTransition>` tarjeta → galería (`MaybeShared`) y esqueleto → contenido en la ficha.
 
 **Hecho (3.ª parte)**
-- `HeroSlideshow` (rotación guiada por la barra de progreso: `onAnimationEnd`), `Marquee`, foto del siguiente color en la tarjeta.
+- `HeroSlideshow` (rotación guiada por la barra de progreso: `onAnimationEnd`) y foto del siguiente color en la tarjeta. La franja de texto (`Marquee`) se probó y el dueño pidió quitarla.
 
 **Notas**
 - Tailwind 4 solo emite `@keyframes` de `@theme` si alguna variable `--animate-*` los usa. Y el servidor de desarrollo puede quedarse con CSS viejo tras agregar una utilidad nueva: confirmar contra `npm run build` antes de depurar.

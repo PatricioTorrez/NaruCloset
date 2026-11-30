@@ -6,7 +6,6 @@ import { Suspense } from 'react';
 import { EmptyState, Skeleton } from '@/components/ui/misc';
 import { ProductCarousel } from '@/components/public/product-carousel';
 import { HeroSlideshow, type HeroSlide } from '@/components/public/hero-slideshow';
-import { Marquee } from '@/components/public/marquee';
 import { formatPrice } from '@/lib/format';
 import { Reveal } from '@/components/public/reveal';
 import { getFilterOptions, getSettings, searchCatalog } from '@/lib/queries/catalog';
@@ -93,8 +92,6 @@ async function HomeContent() {
           </div>
         </div>
       </section>
-
-      <Marquee items={['Recién llegado', ...categories.map((c) => c.name), 'Aparta por mensaje']} className="text-[0.8125rem] tracking-[0.14em] text-muted uppercase" />
 
       {categories.length > 0 && (
         <nav aria-label="Categorías" className="container-page pt-8">
