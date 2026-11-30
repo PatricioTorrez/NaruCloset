@@ -31,7 +31,7 @@ export function MobileTabBar() {
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'flex h-14 flex-col items-center justify-center gap-0.5 text-[0.6875rem] transition-colors duration-150',
-                  active ? 'text-espresso' : 'text-muted',
+                  active ? 'text-ink' : 'text-muted',
                 )}
               >
                 <Icon className="size-5" aria-hidden strokeWidth={active ? 2 : 1.5} />

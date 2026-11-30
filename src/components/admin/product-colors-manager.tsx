@@ -140,7 +140,7 @@ export function ProductColorsManager({
       {msg && <FormMessage tone={msg.tone}>{msg.text}</FormMessage>}
 
       {adding ? (
-        <div className="flex flex-col gap-3 rounded-md border border-dashed border-mocha/60 p-4">
+        <div className="flex flex-col gap-3 rounded-md border border-dashed border-stone/60 p-4">
           <ColorRowsEditor
             rows={adding}
             onChange={(next) => setAdding((prev) => (typeof next === 'function' ? next(prev ?? []) : next))}

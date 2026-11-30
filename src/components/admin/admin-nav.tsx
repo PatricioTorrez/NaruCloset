@@ -69,7 +69,7 @@ export function AdminNav({ fullName, role }: { fullName: string; role: 'owner' |
                   aria-current={isActive(item.href, item.exact) ? 'page' : undefined}
                   className={cn(
                     'flex h-10 items-center gap-3 rounded-md px-3 text-[0.9375rem] transition-colors duration-150',
-                    isActive(item.href, item.exact) ? 'bg-espresso text-white' : 'hover:bg-sand/50',
+                    isActive(item.href, item.exact) ? 'bg-olive-soft font-medium text-ink shadow-[inset_3px_0_0_var(--color-olive)] [&_svg]:text-olive' : 'hover:bg-subtle',
                   )}
                 >
                   <item.icon className="size-[18px]" aria-hidden />
@@ -88,11 +88,11 @@ export function AdminNav({ fullName, role }: { fullName: string; role: 'owner' |
       <p className="truncate px-3 text-sm">{fullName}</p>
       <p className="px-3 text-xs text-muted">{role === 'owner' ? 'Owner' : 'Staff'}</p>
       <div className="flex flex-col">
-        <Link href="/" className="flex h-10 items-center rounded-md px-3 text-sm hover:bg-sand/50" target="_blank">
+        <Link href="/" className="flex h-10 items-center rounded-md px-3 text-sm hover:bg-subtle/50" target="_blank">
           Ver sitio público
         </Link>
         <form action={signOut}>
-          <button type="submit" className="flex h-10 w-full items-center gap-2 rounded-md px-3 text-sm hover:bg-sand/50">
+          <button type="submit" className="flex h-10 w-full items-center gap-2 rounded-md px-3 text-sm hover:bg-subtle/50">
             <LogOut className="size-4" aria-hidden />
             Cerrar sesión
           </button>

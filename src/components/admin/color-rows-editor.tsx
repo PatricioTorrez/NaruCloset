@@ -21,7 +21,7 @@ export const emptyColorRow = (): ColorRow => ({
   mode: 'existing',
   colorId: '',
   newName: '',
-  newHex: '#302B28',
+  newHex: '#0A0A0A',
   price: '',
   files: [],
 });
@@ -46,7 +46,7 @@ export function ColorRowsEditor({
       {rows.map((row, index) => {
         const hex = row.mode === 'existing' ? colors.find((c) => c.id === row.colorId)?.hex : row.newHex;
         return (
-          <div key={row.key} className="flex flex-col gap-3 rounded-md border border-line bg-ivory/50 p-3 md:p-4">
+          <div key={row.key} className="flex flex-col gap-3 rounded-md border border-line bg-canvas/50 p-3 md:p-4">
             <div className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-2 text-sm font-medium">
                 <span className="size-5 rounded-full border border-line" style={{ backgroundColor: hex ?? 'transparent' }} aria-hidden />
@@ -60,7 +60,7 @@ export function ColorRowsEditor({
                     onChange((prev) => prev.filter((r) => r.key !== row.key));
                   }}
                   disabled={disabled}
-                  className="inline-flex size-9 items-center justify-center rounded-md text-muted hover:bg-sand/50 hover:text-espresso"
+                  className="inline-flex size-9 items-center justify-center rounded-md text-muted hover:bg-subtle/50 hover:text-ink"
                   aria-label={`Quitar color ${index + 1}`}
                 >
                   <Trash2 className="size-4" />
@@ -137,7 +137,7 @@ export function ColorRowsEditor({
 
             <div className="flex flex-wrap items-center gap-2">
               {row.files.map((f, i) => (
-                <div key={f.preview} className="relative aspect-[4/5] w-20 overflow-hidden rounded-sm bg-sand/40">
+                <div key={f.preview} className="relative aspect-[4/5] w-20 overflow-hidden rounded-sm bg-subtle/40">
                   <img src={f.preview} alt="" className="size-full object-cover" />
                   <button
                     type="button"
@@ -145,7 +145,7 @@ export function ColorRowsEditor({
                       URL.revokeObjectURL(f.preview);
                       onChange((prev) => prev.map((r) => (r.key === row.key ? { ...r, files: r.files.filter((_, j) => j !== i) } : r)));
                     }}
-                    className="absolute top-1 right-1 inline-flex size-6 items-center justify-center rounded-full bg-white/90 text-espresso"
+                    className="absolute top-1 right-1 inline-flex size-6 items-center justify-center rounded-full bg-white/90 text-ink"
                     aria-label="Quitar foto"
                     disabled={disabled}
                   >
@@ -154,7 +154,7 @@ export function ColorRowsEditor({
                 </div>
               ))}
               <label
-                className="inline-flex aspect-[4/5] w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-mocha/60 text-xs text-muted hover:border-espresso hover:text-espresso has-[:disabled]:opacity-50"
+                className="inline-flex aspect-[4/5] w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-stone/60 text-xs text-muted hover:border-ink hover:text-ink has-[:disabled]:opacity-50"
               >
                 <ImagePlus className="size-5" aria-hidden />
                 Fotos

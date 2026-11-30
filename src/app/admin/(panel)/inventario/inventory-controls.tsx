@@ -46,7 +46,7 @@ export function VisibilityToggle({
           'inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-sm transition-colors duration-150',
           visible
             ? 'border-success/30 bg-success/10 text-success hover:bg-success/15'
-            : 'border-line bg-ivory text-muted hover:border-mocha hover:text-espresso',
+            : 'border-line bg-canvas text-muted hover:border-stone hover:text-ink',
         )}
       >
         <Icon className="size-[18px]" aria-hidden />
@@ -55,7 +55,7 @@ export function VisibilityToggle({
       <Dialog open={open} onClose={() => { setOpen(false); setError(null); }} title={visible ? '¿Ocultar de la tienda?' : '¿Mostrar en la tienda?'}>
         <div className="flex flex-col gap-4">
           <div className="flex items-start gap-3 text-[0.9375rem]">
-            <span className={cn('flex size-11 shrink-0 items-center justify-center rounded-full', visible ? 'bg-ivory text-muted' : 'bg-success/10 text-success')}>
+            <span className={cn('flex size-11 shrink-0 items-center justify-center rounded-full', visible ? 'bg-canvas text-muted' : 'bg-success/10 text-success')}>
               {visible ? <EyeOff className="size-5" aria-hidden /> : <Eye className="size-5" aria-hidden />}
             </span>
             <p>
@@ -173,7 +173,7 @@ export function AddStockButton({
           ) : (
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
               {sizes.map((s) => (
-                <label key={s.id} className="flex flex-col gap-1 rounded-md border border-line p-2 text-center has-[input:focus]:border-espresso">
+                <label key={s.id} className="flex flex-col gap-1 rounded-md border border-line p-2 text-center has-[input:focus]:border-ink">
                   <span className="text-sm font-medium">{s.name}</span>
                   <Input
                     type="number"
@@ -274,7 +274,7 @@ export function EditStockButton({
               const n = Number.parseInt(valueOf(v) || '0', 10);
               const delta = valueOf(v) === '' ? 0 : n - v.onHand;
               return (
-                <label key={v.id} className="flex flex-col gap-1 rounded-md border border-line p-2 text-center has-[input:focus]:border-espresso">
+                <label key={v.id} className="flex flex-col gap-1 rounded-md border border-line p-2 text-center has-[input:focus]:border-ink">
                   <span className="text-sm font-medium">{v.size}</span>
                   <Input
                     type="number"
@@ -312,7 +312,7 @@ export function EditStockButton({
                   }}
                   className={cn(
                     'h-8 rounded-full border px-3 text-sm transition-colors duration-150',
-                    reason === r ? 'border-espresso bg-espresso text-white' : 'border-line hover:border-mocha',
+                    reason === r ? 'border-olive bg-olive text-white' : 'border-line hover:border-stone',
                   )}
                 >
                   {r}

@@ -39,7 +39,7 @@ export function SalesChart({ series, days }: { series: Day[]; days: number }) {
               tabIndex={-1}
             >
               <div
-                className="w-full rounded-t-[4px] bg-rose transition-opacity duration-150"
+                className="w-full rounded-t-[4px] bg-gold transition-opacity duration-150"
                 style={{
                   height: d.revenue > 0 ? `max(${(d.revenue / max) * 100}%, 3px)` : '0px',
                   opacity: hover === null || hover === i ? 1 : 0.45,

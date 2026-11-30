@@ -35,7 +35,7 @@ Gestor de paquetes: **npm**.
 - Ventas y productos con historial no se borran: se cancelan, se registra la devolución o se archivan.
 - La clave `service_role`/secret nunca llega al frontend. Los permisos se validan en el servidor y con RLS.
 - El sitio público nunca muestra costos, márgenes ni historial de ventas.
-- Identidad visual: Warm Minimalism, la paleta y tipografías de `docs/PROJECT_BRIEF.md` §3. No modificarla sin autorización.
+- Identidad visual: blanco + negro con verde oliva (acción) y dorado (detalle), D-034; tokens y reglas en `docs/DESIGN_SYSTEM.md`. El dorado nunca como texto pequeño sobre blanco. No modificarla sin autorización.
 - No agregar dependencias ni servicios de pago sin aprobación. No usar datos ficticios como si fueran reales.
 - No desplegar a producción ni hacer operaciones destructivas en la base de datos sin autorización.
 - Ninguna tarea se considera terminada sin verificar TypeScript, lint, build y pruebas.

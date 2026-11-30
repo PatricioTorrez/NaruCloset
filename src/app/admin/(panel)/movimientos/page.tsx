@@ -70,7 +70,7 @@ export default async function MovementsPage(props: PageProps<'/admin/movimientos
             <option key={k} value={k}>{l}</option>
           ))}
         </select>
-        <button type="submit" className="h-11 rounded-md border border-espresso px-4 text-sm">Filtrar</button>
+        <button type="submit" className="h-11 rounded-md border border-ink px-4 text-sm">Filtrar</button>
         {(variantId || saleId || type) && (
           <Link href="/admin/movimientos" className="text-sm underline underline-offset-4">Quitar filtros</Link>
         )}

@@ -47,7 +47,7 @@ export default async function ReservationsPage(props: PageProps<'/admin/apartado
             key={f}
             href={`/admin/apartados?estado=${f}`}
             aria-current={filter === f ? 'page' : undefined}
-            className={'inline-flex h-9 items-center rounded-md px-3 text-sm capitalize ' + (filter === f ? 'bg-espresso text-white' : 'hover:bg-sand/50')}
+            className={'inline-flex h-9 items-center rounded-md px-3 text-sm capitalize ' + (filter === f ? 'bg-olive text-white' : 'hover:bg-subtle')}
           >
             {f}
           </Link>

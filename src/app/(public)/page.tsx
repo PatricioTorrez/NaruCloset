@@ -60,8 +60,8 @@ async function HomeContent() {
                   href={`/catalogo?categoria=${c.slug}`}
                   className="group flex w-[76px] flex-col items-center gap-2 text-center text-xs md:w-[84px] md:text-[0.8125rem]"
                 >
-                  <span className="rounded-full bg-[conic-gradient(var(--color-rose),var(--color-mocha),var(--color-sand),var(--color-rose))] p-[2.5px] transition-transform duration-200 group-hover:scale-105">
-                    <span className="flex size-[62px] items-center justify-center rounded-full border-2 border-ivory bg-white md:size-[68px]">
+                  <span className="rounded-full bg-[conic-gradient(var(--color-olive),var(--color-gold),var(--color-olive-soft),var(--color-olive))] p-[2.5px] transition-transform duration-200 group-hover:scale-105">
+                    <span className="flex size-[62px] items-center justify-center rounded-full border-2 border-canvas bg-white md:size-[68px]">
                       <CategoryIcon icon={c.icon} className="size-7" />
                     </span>
                   </span>
@@ -85,7 +85,7 @@ async function HomeContent() {
       >
         <div
           className={cn(
-            'relative col-span-2 aspect-[4/3] overflow-hidden rounded-2xl bg-sand/60 md:col-span-1 md:aspect-auto md:min-h-[min(calc(100dvh-220px),620px)]',
+            'relative col-span-2 aspect-[4/3] overflow-hidden rounded-2xl bg-subtle/60 md:col-span-1 md:aspect-auto md:min-h-[min(calc(100dvh-220px),620px)]',
             tiles.length > 1 && 'md:row-span-2',
           )}
         >
@@ -95,7 +95,7 @@ async function HomeContent() {
             </Link>
           ) : (
             <div className="flex size-full items-center justify-center">
-              <LogoStacked className="scale-150 text-espresso/40" />
+              <LogoStacked className="scale-150 text-ink/40" />
             </div>
           )}
           <div className="absolute inset-x-3 bottom-3 flex flex-col gap-3 rounded-xl bg-white/92 p-4 backdrop-blur-sm md:inset-x-5 md:bottom-5 md:max-w-md md:p-6">
@@ -117,7 +117,7 @@ async function HomeContent() {
           <Link
             key={p.id}
             href={`/catalogo?categoria=${p.category_slug}`}
-            className={cn('group relative aspect-square overflow-hidden rounded-2xl bg-sand/50 md:aspect-auto', tiles.length % 2 === 1 && 'max-md:last:col-span-2 max-md:last:aspect-[2/1]')}
+            className={cn('group relative aspect-square overflow-hidden rounded-2xl bg-subtle/50 md:aspect-auto', tiles.length % 2 === 1 && 'max-md:last:col-span-2 max-md:last:aspect-[2/1]')}
           >
             <Image
               src={publicImageUrl(p.primary_thumb ?? p.primary_image)!}
@@ -155,9 +155,9 @@ async function HomeContent() {
             <Link
               key={key}
               href={key === 'women' ? '/mujer' : key === 'men' ? '/hombre' : '/catalogo'}
-              className="flex items-center gap-4 rounded-xl border border-line bg-white px-5 py-4 transition-colors duration-200 hover:border-mocha"
+              className="flex items-center gap-4 rounded-xl border border-line bg-white px-5 py-4 transition-colors duration-200 hover:border-stone"
             >
-              <span className="flex size-12 items-center justify-center rounded-full bg-sand/70">
+              <span className="flex size-12 items-center justify-center rounded-full bg-subtle/70">
                 <a.Icon className="size-6" aria-hidden strokeWidth={1.5} />
               </span>
               <span>
@@ -198,7 +198,7 @@ function SectionHeading({ title, href, linkLabel }: { title: string; href: strin
   return (
     <div className="mb-5 flex items-end justify-between gap-4">
       <h2 className="font-display text-[1.75rem] md:text-4xl">{title}</h2>
-      <Link href={href} className="shrink-0 py-2 text-[0.9375rem] text-muted hover:text-espresso">
+      <Link href={href} className="shrink-0 py-2 text-[0.9375rem] text-muted hover:text-ink">
         {linkLabel}
       </Link>
     </div>

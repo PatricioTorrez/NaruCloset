@@ -28,8 +28,8 @@ export function ProductPrice({ price, salePrice }: { price: number; salePrice: n
 /** Espacio neutro para productos sin fotografía. */
 export function ImagePlaceholder() {
   return (
-    <div className="flex size-full items-center justify-center bg-sand/60">
-      <Logo className="text-xl text-espresso/40" />
+    <div className="flex size-full items-center justify-center bg-subtle/60">
+      <Logo className="text-xl text-ink/40" />
     </div>
   );
 }
@@ -51,7 +51,7 @@ export function ProductCard({ product, priority = false }: { product: CatalogIte
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white">
-      <div className="relative aspect-[4/5] overflow-hidden bg-sand/40">
+      <div className="relative aspect-[4/5] overflow-hidden bg-subtle/40">
         {src ? (
           <Image
             key={src}
@@ -102,8 +102,8 @@ export function ProductCard({ product, priority = false }: { product: CatalogIte
                 >
                   <span
                     className={cn(
-                      'size-4 rounded-full border border-espresso/15 ring-offset-2 transition-shadow duration-150',
-                      i === colorIndex && 'ring-[1.5px] ring-espresso',
+                      'size-4 rounded-full border border-ink/15 ring-offset-2 transition-shadow duration-150',
+                      i === colorIndex && 'ring-[1.5px] ring-ink',
                     )}
                     style={{ backgroundColor: c.hex }}
                   />

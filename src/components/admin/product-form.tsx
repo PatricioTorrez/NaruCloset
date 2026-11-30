@@ -272,9 +272,9 @@ function Tile({
   children: React.ReactNode;
 }) {
   return (
-    <label className="group relative flex min-h-14 cursor-pointer items-center gap-3 rounded-md border border-line bg-white px-3 py-2.5 transition-colors duration-150 hover:border-mocha has-[:checked]:border-espresso has-[:checked]:bg-espresso has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-espresso">
+    <label className="group relative flex min-h-14 cursor-pointer items-center gap-3 rounded-md border border-line bg-white px-3 py-2.5 transition-colors duration-150 hover:border-stone has-[:checked]:border-olive has-[:checked]:bg-olive has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink">
       <input type="radio" name={name} value={value} defaultChecked={defaultChecked} required className="sr-only" />
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ivory text-espresso group-has-[:checked]:bg-white/15 group-has-[:checked]:text-white">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-canvas text-ink group-has-[:checked]:bg-white/15 group-has-[:checked]:text-white">
         {children}
       </span>
       <span className="flex flex-col text-[0.9375rem] leading-tight">

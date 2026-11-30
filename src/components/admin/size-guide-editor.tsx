@@ -107,7 +107,7 @@ export function SizeGuideEditor({
               onClick={() => toggleSize(name)}
               className={cn(
                 'inline-flex h-10 min-w-11 items-center justify-center rounded-md border px-3 text-sm transition-colors duration-150',
-                selected.includes(name) ? 'border-espresso bg-espresso text-white' : 'border-line hover:border-mocha',
+                selected.includes(name) ? 'border-olive bg-olive text-white' : 'border-line hover:border-stone',
               )}
             >
               {name}
@@ -159,7 +159,7 @@ export function SizeGuideEditor({
                       onClick={() => setRows((rs) => (rs.length > 1 ? rs.filter((x) => x.key !== r.key) : rs))}
                       disabled={rows.length === 1}
                       aria-label={`Quitar la medida ${r.label || i + 1}`}
-                      className="inline-flex size-11 items-center justify-center rounded-md text-muted hover:bg-ivory disabled:opacity-30"
+                      className="inline-flex size-11 items-center justify-center rounded-md text-muted hover:bg-canvas disabled:opacity-30"
                     >
                       <X className="size-4" />
                     </button>

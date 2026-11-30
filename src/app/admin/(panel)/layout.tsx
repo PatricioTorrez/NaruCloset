@@ -24,7 +24,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
 async function AuthorizedPanel({ children }: { children: React.ReactNode }) {
   const admin = await requireAdmin();
   return (
-    <div className="flex min-h-dvh flex-col bg-ivory lg:flex-row">
+    <div className="flex min-h-dvh flex-col bg-subtle lg:flex-row">
       <AdminNav fullName={admin.fullName} role={admin.role} />
       <main id="contenido" className="min-w-0 flex-1 px-4 py-6 md:px-8 md:py-10">
         <div className="mx-auto max-w-6xl">{children}</div>
@@ -35,7 +35,7 @@ async function AuthorizedPanel({ children }: { children: React.ReactNode }) {
 
 function PanelSkeleton() {
   return (
-    <div className="flex min-h-dvh bg-ivory">
+    <div className="flex min-h-dvh bg-subtle">
       <div className="hidden w-60 border-r border-line bg-white lg:block" />
       <div className="flex-1 p-8">
         <Skeleton className="h-9 w-48" />

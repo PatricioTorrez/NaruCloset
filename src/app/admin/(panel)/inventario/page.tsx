@@ -99,9 +99,9 @@ export default async function InventoryPage(props: PageProps<'/admin/inventario'
       )}
       <form className="mb-5 flex flex-wrap items-center gap-3" role="search">
         <label htmlFor="q" className="sr-only">Buscar</label>
-        <input id="q" name="q" defaultValue={q} placeholder="Producto, categoría o color" className="h-11 w-full max-w-xs rounded-md border border-line bg-white px-3.5 focus:border-espresso focus:outline-none" />
+        <input id="q" name="q" defaultValue={q} placeholder="Producto, categoría o color" className="h-11 w-full max-w-xs rounded-md border border-line bg-white px-3.5 focus:border-ink focus:outline-none" />
         {onlyLow && <input type="hidden" name="filtro" value="bajo" />}
-        <Link href={onlyLow ? '/admin/inventario' : '/admin/inventario?filtro=bajo'} className={'inline-flex h-9 items-center rounded-md px-3 text-sm ' + (onlyLow ? 'bg-espresso text-white' : 'border border-line bg-white hover:border-mocha')}>
+        <Link href={onlyLow ? '/admin/inventario' : '/admin/inventario?filtro=bajo'} className={'inline-flex h-9 items-center rounded-md px-3 text-sm ' + (onlyLow ? 'bg-olive text-white' : 'border border-line bg-white hover:border-stone')}>
           Pocas existencias (≤ {threshold})
         </Link>
       </form>
@@ -119,10 +119,10 @@ export default async function InventoryPage(props: PageProps<'/admin/inventario'
               <li
                 key={p.id}
                 id={`p-${p.id}`}
-                className={cn('overflow-hidden rounded-lg border bg-white', p.id === focusId ? 'border-espresso' : 'border-line')}
+                className={cn('overflow-hidden rounded-lg border bg-white', p.id === focusId ? 'border-ink' : 'border-line')}
               >
                 <div className="flex flex-wrap items-center gap-4 border-b border-line p-4">
-                  <div className="relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-sm bg-sand/50">
+                  <div className="relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-sm bg-subtle/50">
                     {p.thumb && <Image src={p.thumb} alt="" fill sizes="56px" className="object-cover" />}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -179,9 +179,9 @@ export default async function InventoryPage(props: PageProps<'/admin/inventario'
                                   !v.is_active
                                     ? 'border-dashed border-line text-muted'
                                     : avail === 0
-                                      ? 'border-line bg-ivory text-muted'
+                                      ? 'border-line bg-canvas text-muted'
                                       : avail <= threshold
-                                        ? 'border-[#e3cfae] bg-[#f8efe1]'
+                                        ? 'border-gold bg-gold-soft'
                                         : 'border-line',
                                 )}
                                 title={!v.is_active ? 'Talla inactiva' : undefined}

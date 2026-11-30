@@ -17,7 +17,7 @@ export function PageHeader({
     <header className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div className="min-w-0">
         {back && (
-          <Link href={back.href} className="-ml-1 mb-2 inline-flex items-center gap-1 py-1 text-sm text-muted hover:text-espresso">
+          <Link href={back.href} className="-ml-1 mb-2 inline-flex items-center gap-1 py-1 text-sm text-muted hover:text-ink">
             <ChevronLeft className="size-4" aria-hidden />
             {back.label}
           </Link>
@@ -52,7 +52,7 @@ export function DataTable({ head, children, empty }: { head: string[]; children:
   return (
     <div className="overflow-hidden rounded-lg border border-line bg-white">
       <table className="w-full border-collapse text-[0.9375rem] max-md:block">
-        <thead className="border-b border-line bg-ivory/60 text-left text-sm text-muted max-md:hidden">
+        <thead className="border-b border-line bg-canvas/60 text-left text-sm text-muted max-md:hidden">
           <tr>
             {head.map((h) => (
               <th key={h} scope="col" className="px-4 py-3 font-normal">

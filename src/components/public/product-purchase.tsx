@@ -119,7 +119,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
       {/* Galería: en teléfono foto + miniaturas; en pantallas anchas, fotos apiladas */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-col gap-3 md:hidden">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-sand/40">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-subtle/40">
             {current ? (
               <Image
                 key={current.id}
@@ -145,7 +145,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
                     aria-current={img.id === current?.id}
                     className={cn(
                       'relative block aspect-[4/5] w-16 overflow-hidden rounded-sm border-2 transition-colors duration-150',
-                      img.id === current?.id ? 'border-espresso' : 'border-transparent',
+                      img.id === current?.id ? 'border-ink' : 'border-transparent',
                     )}
                   >
                     <Image src={publicImageUrl(img.thumb_path)!} alt="" fill sizes="64px" className="object-cover" />
@@ -162,7 +162,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
             </div>
           )}
           {images.map((img, i) => (
-            <div key={img.id} className={cn('relative aspect-[4/5] overflow-hidden rounded-md bg-sand/40', i === 0 && 'col-span-2')}>
+            <div key={img.id} className={cn('relative aspect-[4/5] overflow-hidden rounded-md bg-subtle/40', i === 0 && 'col-span-2')}>
               <Image
                 src={publicImageUrl(img.storage_path)!}
                 alt={img.alt_text || `${product.name}${selectedColor ? `, color ${selectedColor.name}` : ''}`}
@@ -214,8 +214,8 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
                     <span
                       className={cn(
                         'flex h-full flex-col overflow-hidden rounded-md border border-line bg-white transition-shadow duration-150',
-                        'peer-checked:border-espresso peer-checked:shadow-[0_0_0_1px_var(--color-espresso)]',
-                        'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-espresso',
+                        'peer-checked:border-ink peer-checked:shadow-[0_0_0_1px_var(--color-ink)]',
+                        'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink',
                       )}
                     >
                       <span className="relative block aspect-square" style={{ backgroundColor: c.hex }}>
@@ -231,7 +231,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
                       </span>
                       <span className="flex flex-col px-2 py-1.5 text-xs leading-snug">
                         <span className="flex items-center gap-1.5">
-                          <span className="size-2.5 shrink-0 rounded-full border border-espresso/15" style={{ backgroundColor: c.hex }} aria-hidden />
+                          <span className="size-2.5 shrink-0 rounded-full border border-ink/15" style={{ backgroundColor: c.hex }} aria-hidden />
                           <span className="truncate">{c.name}</span>
                         </span>
                         <span className={cn('text-muted tabular-nums', out && 'line-through')}>{formatPrice(c.price)}</span>
@@ -274,8 +274,8 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
                     <span
                       className={cn(
                         'inline-flex h-11 min-w-12 items-center justify-center rounded-md border px-3 text-sm transition-colors duration-150',
-                        'peer-checked:border-espresso peer-checked:bg-espresso peer-checked:text-white',
-                        'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-espresso',
+                        'peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white',
+                        'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink',
                         out ? 'border-line bg-transparent text-muted line-through' : 'border-line bg-white',
                         !exists && 'cursor-not-allowed opacity-40',
                       )}
@@ -288,7 +288,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
             </div>
             {product.fit && (
               <p className="mt-3 text-sm text-muted">
-                Ajuste: <span className="text-espresso">{FIT_LABEL[product.fit].toLowerCase()}</span>
+                Ajuste: <span className="text-ink">{FIT_LABEL[product.fit].toLowerCase()}</span>
               </p>
             )}
           </fieldset>
@@ -298,7 +298,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
           aria-live="polite"
           className={cn(
             'flex items-center gap-2 text-[0.9375rem]',
-            status.tone === 'out' && 'text-espresso',
+            status.tone === 'out' && 'text-ink',
             status.tone === 'idle' && 'text-muted',
           )}
         >
@@ -307,8 +307,8 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
             className={cn(
               'size-2 rounded-full',
               status.tone === 'ok' && 'bg-success',
-              status.tone === 'low' && 'bg-mocha',
-              status.tone === 'out' && 'bg-espresso',
+              status.tone === 'low' && 'bg-gold',
+              status.tone === 'out' && 'bg-danger',
               status.tone === 'idle' && 'bg-line',
             )}
           />
@@ -321,7 +321,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
               href={whatsappLink(whatsapp, message)}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-12 items-center justify-center gap-2 rounded-md bg-espresso px-6 font-medium text-white transition-colors duration-200 hover:bg-[#433c38] active:scale-[0.98] md:inline-flex"
+              className="hidden h-12 items-center justify-center gap-2 rounded-md bg-olive px-6 font-medium text-white transition-colors duration-200 hover:bg-olive-hover active:scale-[0.98] md:inline-flex"
             >
               <MessageCircle className="size-5" />
               Pedir por WhatsApp
@@ -330,7 +330,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
             <button
               type="button"
               disabled
-              className="hidden h-12 items-center justify-center rounded-md bg-espresso/40 px-6 font-medium text-white md:inline-flex"
+              className="hidden h-12 items-center justify-center rounded-md bg-subtle px-6 font-medium text-muted md:inline-flex"
             >
               {totalAvailable === 0 || (variant && available === 0) ? 'Sin existencias' : 'Elige color y talla'}
             </button>

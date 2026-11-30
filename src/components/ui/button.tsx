@@ -11,10 +11,10 @@ const base =
   'active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-espresso text-white hover:bg-[#433c38]',
-  secondary: 'border border-espresso text-espresso hover:bg-espresso hover:text-white',
-  ghost: 'text-espresso hover:bg-sand/50',
-  danger: 'bg-danger text-white hover:bg-[#82312a]',
+  primary: 'bg-olive text-white hover:bg-olive-hover',
+  secondary: 'border border-ink bg-white text-ink hover:bg-subtle',
+  ghost: 'text-ink hover:bg-subtle',
+  danger: 'bg-danger text-white hover:bg-[#912018]',
 };
 
 const sizes: Record<Size, string> = {

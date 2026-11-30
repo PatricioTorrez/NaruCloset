@@ -59,7 +59,7 @@ export default async function ProductsPage(props: PageProps<'/admin/productos'>)
           name="q"
           defaultValue={q}
           placeholder="Buscar por nombre"
-          className="h-11 w-full max-w-xs rounded-md border border-line bg-white px-3.5 focus:border-espresso focus:outline-none"
+          className="h-11 w-full max-w-xs rounded-md border border-line bg-white px-3.5 focus:border-ink focus:outline-none"
         />
         <input type="hidden" name="estado" value={status} />
         <div className="flex flex-wrap gap-1" role="group" aria-label="Estado">
@@ -70,7 +70,7 @@ export default async function ProductsPage(props: PageProps<'/admin/productos'>)
               aria-current={status === s ? 'page' : undefined}
               className={
                 'inline-flex h-9 items-center rounded-md px-3 text-sm capitalize ' +
-                (status === s ? 'bg-espresso text-white' : 'hover:bg-sand/50')
+                (status === s ? 'bg-olive text-white' : 'hover:bg-subtle')
               }
             >
               {s}
@@ -97,7 +97,7 @@ export default async function ProductsPage(props: PageProps<'/admin/productos'>)
           return (
             <Row key={p.id}>
               <Cell label="" className="w-16 max-md:hidden">
-                <div className="relative aspect-[4/5] w-12 overflow-hidden rounded-sm bg-sand/50">
+                <div className="relative aspect-[4/5] w-12 overflow-hidden rounded-sm bg-subtle/50">
                   {src && <Image src={src} alt="" fill sizes="48px" className="object-cover" />}
                 </div>
               </Cell>

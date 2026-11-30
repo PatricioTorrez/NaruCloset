@@ -16,15 +16,15 @@ export default function OpengraphImage() {
           flexDirection: 'column',
           justifyContent: 'flex-end',
           padding: 80,
-          background: '#f5f1eb',
-          color: '#302b28',
+          background: '#ffffff',
+          color: '#0a0a0a',
           fontFamily: 'serif',
         }}
       >
         <div style={{ display: 'flex', fontSize: 132, letterSpacing: -4, lineHeight: 1 }}>
-          naru closet<span style={{ color: '#b98280' }}>.</span>
+          naru closet<span style={{ color: '#c5a059' }}>.</span>
         </div>
-        <div style={{ fontSize: 40, marginTop: 28, color: '#70645b', fontStyle: 'italic' }}>Tu estilo, a tu manera.</div>
+        <div style={{ fontSize: 40, marginTop: 28, color: '#5c5c57', fontStyle: 'italic' }}>Tu estilo, a tu manera.</div>
       </div>
     ),
     size,

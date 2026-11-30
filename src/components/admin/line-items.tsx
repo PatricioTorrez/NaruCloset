@@ -77,7 +77,7 @@ export function LineItems({
                 <li key={v.id}>
                   <button
                     type="button"
-                    className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-[0.9375rem] hover:bg-ivory"
+                    className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-[0.9375rem] hover:bg-canvas"
                     onClick={() => {
                       onChange([...lines, { variantId: v.id, quantity: 1, unitPrice: v.price, unitCost: '' }]);
                       setQuery('');
@@ -157,7 +157,7 @@ export function LineItems({
                   <button
                     type="button"
                     onClick={() => onChange(lines.filter((_, idx) => idx !== i))}
-                    className="inline-flex size-11 items-center justify-center rounded-md hover:bg-sand/50"
+                    className="inline-flex size-11 items-center justify-center rounded-md hover:bg-subtle/50"
                     aria-label={`Quitar ${v.productName} ${v.colorName} ${v.sizeName}`}
                   >
                     <Trash2 className="size-4" />

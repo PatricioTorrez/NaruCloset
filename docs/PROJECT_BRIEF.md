@@ -85,27 +85,19 @@ Debe sentirse como una boutique contemporánea, no como una plantilla genérica 
 
 ### Paleta de colores
 
-Utiliza esta paleta como referencia oficial inicial:
+> Actualizada el 2026-11-29 a petición del dueño (D-034). La paleta original (Warm Ivory, Deep Espresso, Soft Sand, Muted Mocha, Dusty Rose) quedó reemplazada. Detalle y reglas de contraste: `docs/DESIGN_SYSTEM.md` §1.
 
 | Color | Código | Uso |
 |---|---|---|
-| Warm Ivory | #F5F1EB | Fondo principal |
-| Deep Espresso | #302B28 | Textos principales y botones |
-| Soft Sand | #DCCFC0 | Fondos secundarios |
-| Muted Mocha | #A68D7B | Elementos complementarios |
-| Dusty Rose | #B98280 | Acentos discretos |
-| White | #FFFFFF | Superficies y tarjetas |
-| Border | #E8E1D8 | Bordes y separadores |
-| Muted Text | #70645B | Textos secundarios |
+| Blanco puro | #FFFFFF | Fondo principal, fichas, modales |
+| Negro profundo | #0A0A0A | Texto principal, encabezados, bordes de alto contraste |
+| Superficie suave | #F6F6F4 | Superficies secundarias, lienzo del panel |
+| Borde suave | #E5E5E0 | Divisores |
+| Verde oliva | #4A6B53 (hover #3A5541, fondo #EEF3EF) | Acción principal, estados activos, disponibilidad |
+| Dorado | #C5A059 (hover #AE8B46, fondo #FAF6EE) | Detalle editorial: promociones, destacados, cápsulas |
+| Error | #B42318 sobre #FEF3F2 | Error, agotado, cancelado |
 
-Distribución visual orientativa:
-- 55 % tonos ivory.
-- 20 % blanco.
-- 10 % arena.
-- 10 % espresso.
-- 5 % acentos complementarios.
-
-No utilices el rosa como color dominante.
+Distribución: ~75–80 % blanco y negro; el oliva marca acción y estado; el dorado solo como detalle.
 
 ### Tipografías
 

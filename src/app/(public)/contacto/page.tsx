@@ -45,7 +45,7 @@ export default async function ContactPage() {
               <a
                 href={c.href}
                 {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="flex items-center gap-4 rounded-lg border border-line bg-white p-5 transition-colors duration-200 hover:border-mocha"
+                className="flex items-center gap-4 rounded-lg border border-line bg-white p-5 transition-colors duration-200 hover:border-stone"
               >
                 <c.icon className="size-6 shrink-0" aria-hidden />
                 <span className="flex min-w-0 flex-col">

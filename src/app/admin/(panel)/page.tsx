@@ -158,7 +158,7 @@ function Stat({ label, value, sub, href }: { label: string; value: string | numb
   return (
     <div className="bg-white">
       {href ? (
-        <Link href={href} className="block h-full p-4 transition-colors duration-150 hover:bg-ivory md:p-5">
+        <Link href={href} className="block h-full p-4 transition-colors duration-150 hover:bg-canvas md:p-5">
           {content}
         </Link>
       ) : (

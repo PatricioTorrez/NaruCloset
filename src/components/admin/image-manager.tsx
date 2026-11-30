@@ -102,7 +102,7 @@ export function ImageManager({
         />
         <label
           htmlFor={inputId}
-          className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-md bg-espresso px-5 text-[0.9375rem] font-medium text-white hover:bg-[#433c38]"
+          className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-md bg-olive px-5 text-[0.9375rem] font-medium text-white hover:bg-olive-hover"
         >
           <ImagePlus className="size-4" aria-hidden />
           {uploadLabel}
@@ -118,7 +118,7 @@ export function ImageManager({
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {images.map((img, i) => (
             <li key={img.id} className="flex flex-col gap-2">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-sand/40">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-subtle/40">
                 <Image src={publicImageUrl(img.thumb_path)!} alt={img.alt_text ?? ''} fill sizes="200px" className="object-cover" />
                 {img.is_primary && (
                   <Badge tone="soldout" className="absolute top-2 left-2">
@@ -156,7 +156,7 @@ export function ImageManager({
                   <select
                     defaultValue={img.color_id ?? ''}
                     onChange={(e) => run(() => updateProductImage(img.id, { color_id: e.target.value || null }))}
-                    className="h-9 rounded-md border border-line bg-white px-2 text-sm text-espresso"
+                    className="h-9 rounded-md border border-line bg-white px-2 text-sm text-ink"
                   >
                     <option value="">Todos los colores</option>
                     {colors.map((c) => (
@@ -183,7 +183,7 @@ function IconBtn({ label, onClick, disabled, children }: { label: string; onClic
       disabled={disabled}
       aria-label={label}
       title={label}
-      className="inline-flex size-9 items-center justify-center rounded-md hover:bg-sand/50 disabled:opacity-30"
+      className="inline-flex size-9 items-center justify-center rounded-md hover:bg-subtle/50 disabled:opacity-30"
     >
       {children}
     </button>

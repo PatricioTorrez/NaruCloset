@@ -5,7 +5,7 @@ export function Logo({ className, name = 'naru closet' }: { className?: string; 
   return (
     <span className={cn('font-display text-[1.375rem] leading-none tracking-[-0.02em] lowercase', className)}>
       {name.toLowerCase()}
-      <span className="text-rose">.</span>
+      <span className="text-gold">.</span>
     </span>
   );
 }

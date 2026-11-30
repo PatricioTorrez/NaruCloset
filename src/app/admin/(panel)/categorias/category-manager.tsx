@@ -46,7 +46,7 @@ export function CategoryManager({ categories, sizes }: { categories: Category[];
           <Row key={c.id}>
             <Cell label="Nombre" className="font-medium">
               <span className="inline-flex items-center gap-2.5">
-                <span className="flex size-9 items-center justify-center rounded-full bg-ivory">
+                <span className="flex size-9 items-center justify-center rounded-full bg-canvas">
                   <CategoryIcon icon={c.icon} className="size-5" />
                 </span>
                 {c.name}
@@ -194,7 +194,7 @@ function CategoryForm({
               }}
               className={cn(
                 'flex aspect-square items-center justify-center rounded-md border transition-colors duration-150',
-                icon === key ? 'border-espresso bg-espresso text-white' : 'border-line hover:border-mocha',
+                icon === key ? 'border-olive bg-olive text-white' : 'border-line hover:border-stone',
               )}
             >
               <CategoryIcon icon={key} className="size-5" />

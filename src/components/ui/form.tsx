@@ -2,9 +2,9 @@ import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 const control =
-  'w-full rounded-md border border-line bg-white px-3.5 text-espresso placeholder:text-muted/70 ' +
-  'transition-colors duration-150 hover:border-mocha focus:border-espresso focus:outline-none ' +
-  'aria-[invalid=true]:border-danger disabled:bg-ivory disabled:text-muted';
+  'w-full rounded-md border border-line bg-white px-3.5 text-ink placeholder:text-muted/70 ' +
+  'transition-colors duration-150 hover:border-stone focus:border-ink focus:outline-none ' +
+  'aria-[invalid=true]:border-danger disabled:bg-canvas disabled:text-muted';
 
 export function Input({ className, ...props }: ComponentProps<'input'>) {
   return <input className={cn(control, 'h-11', className)} {...props} />;
@@ -21,7 +21,7 @@ export function Select({ className, ...props }: ComponentProps<'select'>) {
 export function Checkbox({ label, className, ...props }: ComponentProps<'input'> & { label: ReactNode }) {
   return (
     <label className={cn('inline-flex min-h-11 cursor-pointer items-center gap-3 text-[0.9375rem]', className)}>
-      <input type="checkbox" className="size-[18px] accent-espresso" {...props} />
+      <input type="checkbox" className="size-[18px] accent-olive" {...props} />
       <span>{label}</span>
     </label>
   );

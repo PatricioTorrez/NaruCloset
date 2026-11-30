@@ -83,7 +83,7 @@ function Toolbar({
           defaultValue={query.search}
           placeholder="Buscar por nombre"
           maxLength={80}
-          className="h-11 w-full rounded-md border border-line bg-white px-3.5 placeholder:text-muted/70 focus:border-espresso focus:outline-none"
+          className="h-11 w-full rounded-md border border-line bg-white px-3.5 placeholder:text-muted/70 focus:border-ink focus:outline-none"
         />
         <Button type="submit" variant="secondary" className="h-11 shrink-0">
           Buscar
@@ -115,7 +115,7 @@ function QuickFilters({ basePath, query, onOpenFilters }: { basePath: string; qu
   const pill = (active: boolean) =>
     cn(
       'inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm transition-colors duration-150',
-      active ? 'border-espresso bg-espresso text-white' : 'border-line bg-white text-espresso',
+      active ? 'border-olive bg-olive text-white' : 'border-line bg-white text-ink',
     );
   return (
     <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:hidden" aria-label="Filtros rápidos" role="group">
@@ -153,7 +153,7 @@ function SortSelect({ basePath, query }: { basePath: string; query: CatalogQuery
         name="orden"
         defaultValue={query.sort ?? 'new'}
         onChange={() => ref.current?.requestSubmit()}
-        className="h-11 rounded-md border border-line bg-white pr-8 pl-3 text-sm focus:border-espresso focus:outline-none"
+        className="h-11 rounded-md border border-line bg-white pr-8 pl-3 text-sm focus:border-ink focus:outline-none"
       >
         <option value="new">Más recientes</option>
         <option value="price_asc">Precio: menor a mayor</option>
@@ -220,8 +220,8 @@ function FilterForm({
                 <span
                   className={cn(
                     'inline-flex h-11 min-w-11 items-center justify-center rounded-md border border-line bg-white px-3 text-sm',
-                    'transition-colors duration-150 peer-checked:border-espresso peer-checked:bg-espresso peer-checked:text-white',
-                    'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-espresso',
+                    'transition-colors duration-150 peer-checked:border-olive peer-checked:bg-olive peer-checked:text-white',
+                    'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink',
                   )}
                 >
                   {s.name}
@@ -244,7 +244,7 @@ function FilterForm({
                   value={c.id}
                   defaultChecked={query.colorIds?.includes(c.id)}
                   onChange={submit}
-                  className="size-[18px] accent-espresso"
+                  className="size-[18px] accent-olive"
                 />
                 <span className="size-5 rounded-full border border-line" style={{ backgroundColor: c.hex }} aria-hidden />
                 {c.name}
@@ -272,7 +272,7 @@ function FilterForm({
           value="1"
           defaultChecked={query.onlyAvailable}
           onChange={submit}
-          className="size-[18px] accent-espresso"
+          className="size-[18px] accent-olive"
         />
         Solo disponibles
       </label>
@@ -312,7 +312,7 @@ function PriceInput({
   onCommit: () => void;
 }) {
   return (
-    <label className="flex h-11 min-w-0 flex-1 items-center gap-1 rounded-md border border-line bg-white px-3 focus-within:border-espresso">
+    <label className="flex h-11 min-w-0 flex-1 items-center gap-1 rounded-md border border-line bg-white px-3 focus-within:border-ink">
       <span className="sr-only">{label} (pesos)</span>
       <span className="text-muted" aria-hidden>
         $
@@ -351,7 +351,7 @@ function RadioRow({
 }) {
   return (
     <label className="flex min-h-10 cursor-pointer items-center gap-3 text-[0.9375rem]">
-      <input type="radio" name={name} value={value} defaultChecked={defaultChecked} onChange={onChange} className="size-[18px] accent-espresso" />
+      <input type="radio" name={name} value={value} defaultChecked={defaultChecked} onChange={onChange} className="size-[18px] accent-olive" />
       {label}
     </label>
   );

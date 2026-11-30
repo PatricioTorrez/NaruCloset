@@ -14,7 +14,7 @@ export function SizeGuideDialog({ guide, highlight }: { guide: SizeGuide; highli
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex min-h-11 items-center gap-1.5 text-sm text-espresso underline underline-offset-4 hover:text-mocha"
+        className="inline-flex min-h-11 items-center gap-1.5 text-sm text-ink underline underline-offset-4 hover:text-stone"
       >
         <Ruler className="size-4" aria-hidden />
         Guía de tallas

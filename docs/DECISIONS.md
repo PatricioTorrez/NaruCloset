@@ -7,7 +7,7 @@
 
 | ID | Tema | Recomendación | Estado |
 |---|---|---|---|
-| D-014 | Tono de rosa más oscuro (≈ #8E5F5D) para texto pequeño, porque Dusty Rose no alcanza contraste AA (ver `DESIGN_SYSTEM.md` §1) | Solo si se necesita rosa en texto; por ahora el rosa se limita a acentos no textuales | Pendiente |
+| — | Sin pendientes | — | — |
 
 ## Aprobadas
 
@@ -47,6 +47,8 @@ El dueño aprobó el 2026-11-26 todas las recomendaciones de la auditoría ("Tú
 | D-031 | Naru Closet revende ropa, pero el sitio no lo dice ni la presenta como «marca»: se quitó «Conoce la marca» del inicio y el texto por defecto de Nosotros dice «tienda de ropa» | 2026-11-29 |
 | D-032 | Guía de tallas como JSONB en `categories.size_guide` y `products.size_guide` (la del producto reemplaza a la de la categoría); ajuste por producto (holgado/regular/ajustado). Sin guía, no hay enlace: nunca medidas inventadas | 2026-11-29 |
 | D-033 | En teléfono, la página de producto muestra una barra fija con precio y «Pedir por WhatsApp» (o «Contáctanos») en lugar de la barra de pestañas | 2026-11-29 |
+| D-014 | ~~Rosa más oscuro para texto~~ **Obsoleta por D-034** (ya no hay rosa en la paleta) | 2026-11-29 |
+| D-034 | Nueva identidad de color pedida por el dueño: blanco #FFFFFF + negro #0A0A0A como base (~80 %), verde oliva #4A6B53 como acento de acción y estado activo, dorado #C5A059 como detalle editorial; tokens semánticos (`canvas`, `ink`, `subtle`, `olive`, `gold`…). El dorado nunca va como texto pequeño sobre blanco (2.5:1). Se descartó ese mismo día una paleta menta. Reemplaza la paleta de `PROJECT_BRIEF.md` §3 | 2026-11-29 |
 | D-013 | Mantener los archivos MD de contexto (`PROJECT_CONTEXT`, `TASKS`, `DECISIONS`, `SESSION_LOG`) actualizados en cada sesión | 2026-11-26 |
 
 ## Decisiones técnicas de arquitectura

@@ -1,40 +1,65 @@
 # Sistema de diseño — Naru Closet
 
-> Concepto: **Warm Minimalism (minimalismo cálido)**. Boutique contemporánea con estética editorial, sin género dominante.
-> La identidad (paleta, tipografías, logotipo) no se modifica sin autorización del dueño.
+> Identidad (D-034, 2026-11-29): base estricta **blanco + negro** (~75–80 % del área), **verde oliva** como acento principal (acción, estado activo, disponibilidad) y **dorado** como detalle editorial (promociones, destacados, cápsulas). Reemplaza al «Warm Minimalism» original.
+> La identidad no se modifica sin autorización del dueño. Tokens en `src/app/globals.css`.
 
-## 1. Color
+## 1. Sistema de color y tokens
 
-| Token | Hex | Uso |
+| Token (Tailwind) | Hex | Uso |
 |---|---|---|
-| `ivory` | #F5F1EB | Fondo principal (~55 %) |
-| `white` | #FFFFFF | Superficies, tarjetas (~20 %) |
-| `sand` | #DCCFC0 | Fondos secundarios, bloques (~10 %) |
-| `espresso` | #302B28 | Texto principal, botones primarios (~10 %) |
-| `mocha` | #A68D7B | Elementos complementarios |
-| `rose` | #B98280 | Acentos discretos; **nunca dominante** |
-| `border` | #E8E1D8 | Bordes y separadores |
-| `muted` | #70645B | Texto secundario |
+| `canvas` | #FFFFFF | Fondo de páginas públicas, fichas, modales |
+| `white` | #FFFFFF | Tarjetas y superficies |
+| `subtle` | #F6F6F4 | Superficies secundarias, filas, barras, lienzo del panel, marcador de foto |
+| `ink` | #0A0A0A | Texto principal, encabezados, bordes de alto contraste, selección de talla/color |
+| `muted` | #5C5C57 | Texto secundario |
+| `line` | #E5E5E0 | Divisores y bordes |
+| `stone` | #A3A39C | Bordes en hover y punteados |
+| `olive` / `olive-hover` / `olive-soft` | #4A6B53 / #3A5541 / #EEF3EF | CTA principal (WhatsApp, Guardar), filtros y pestañas activas, «Novedad», disponible |
+| `gold` / `gold-hover` / `gold-soft` | #C5A059 / #AE8B46 / #FAF6EE | Bordes, íconos y fondos de promoción/destacado; punto del logotipo; «Últimas piezas» |
+| `gold-ink` | #7A5C1E | Texto dorado legible (sobre `gold-soft` o blanco) |
+| `danger` / `danger-soft` | #B42318 / #FEF3F2 | Error, agotado, cancelado |
+| `success` | #4A6B53 | Igual a oliva |
 
-### Contraste medido (WCAG 2.x)
+### Contraste (WCAG 2.x, calculado)
 
-| Texto \ Fondo | Ivory | White | Sand | Espresso |
-|---|---|---|---|---|
-| Espresso | **12.4** | **14.0** | **9.1** | — |
-| Muted | **5.1** | **5.7** | 3.75 ⚠ | 2.4 ✗ |
-| Mocha | 2.8 ✗ | 3.1 ⚠ | 2.0 ✗ | 4.5 |
-| Rose | 2.8 ✗ | 3.2 ⚠ | 2.1 ✗ | 4.4 ⚠ |
-| White | — | — | 1.5 ✗ | **14.0** |
+| Combinación | Razón | Uso permitido |
+|---|---|---|
+| ink sobre blanco | 19.8 | Todo |
+| muted sobre blanco / subtle | 6.6 / 6.1 | Texto secundario |
+| blanco sobre olive | 6.0 | Botones |
+| olive sobre olive-soft | 5.3 | Etiquetas |
+| gold-ink sobre gold-soft | 5.7 | Etiquetas de promoción |
+| ink sobre gold | 8.1 | Texto sobre dorado sólido |
+| **gold sobre blanco** | **2.5 ✗** | **Nunca texto**: solo bordes, íconos ≥ 24 px y fondos |
+| danger sobre danger-soft | 6.2 | Errores, agotado |
 
-AA exige 4.5 para texto normal y 3.0 para texto grande (≥ 24 px, o ≥ 18.66 px en negrita) y componentes de interfaz.
+## 2. Tienda (cliente)
 
-**Reglas que se derivan:**
-- **Mocha y Rose no se usan para texto normal ni para información crítica** (precios, disponibilidad). Sirven para líneas, puntos, fondos de etiqueta con texto espresso, iconos decorativos y titulares grandes sobre blanco (≥ 3.0).
-- Sobre `sand`, el texto secundario va en `espresso`, no en `muted`.
-- La etiqueta "Agotado" y los indicadores de disponibilidad usan texto `espresso` o `muted` sobre ivory o blanco, nunca solo color: siempre van acompañados de texto.
-- *Propuesta pendiente de autorización:* si se necesita rosa para texto pequeño, definir un tono más oscuro (≈ #8E5F5D). No se aplica sin aprobación.
+- **Encabezado y navegación:** fondo blanco, texto e íconos en ink; la sección activa se marca con subrayado oliva de 2 px.
+- **Categorías y filtros:** pastillas blancas con borde `line`; seleccionado = relleno oliva con texto blanco. Radios y casillas en oliva.
+- **Tarjeta de producto:** foto sobre fondo claro; nombre y precio en ink (Playfair para títulos editoriales, DM Sans para precio, tallas y SKU). Etiquetas: «Novedad» olive-soft + olive; «Promoción» gold-soft + borde gold + texto gold-ink; «Agotado» danger-soft + danger. Favorito: trazo ink en reposo, relleno dorado al guardar.
+- **Botones:** principal (Pedir por WhatsApp, Enviar mi lista) sólido oliva con hover más oscuro; secundario (Guía de tallas, Filtrar, Limpiar) blanco con borde ink; especial (Regalos) borde dorado con texto ink.
+- **Mi lista** (equivalente al carrito, sin pagos): prendas con miniatura, talla, color y precio en ink sobre blanco; total y botón oliva; avisos especiales en gold-soft con borde gold.
+- **Disponibilidad:** punto oliva (disponible), dorado (últimas piezas), rojo (agotado), siempre con texto.
 
-## 2. Tipografía
+## 3. Panel de administración
+
+- Lienzo `subtle` (#F6F6F4); barra lateral blanca con borde `line`; encabezados en ink.
+- Ítem activo del menú: fondo olive-soft, texto ink, barra izquierda e ícono oliva.
+- KPIs: tarjetas blancas con borde `line`, cifra grande en ink con `tabular-nums`; tendencia positiva oliva; meta o destacado dorado.
+- Tablas: filas de 48–56 px, números a la derecha; estados con etiquetas: publicado/en existencia (olive-soft + olive), destacado/pendiente (gold-soft + gold-ink), borrador/oculto (subtle + ink), error/cancelado (danger-soft + danger).
+- Formularios: campos blancos con borde `line`, foco ink, etiquetas arriba y ayuda breve. Selecciones de opción (motivos, íconos, tallas de la guía) en oliva.
+
+## 4. Lista de coherencia visual
+
+- [ ] ¿El blanco y el negro dominan (~80 %)? El oliva marca acción/estado; el dorado, solo detalle.
+- [ ] ¿Ningún texto pequeño en dorado sobre blanco?
+- [ ] ¿Cada estado de color va acompañado de texto (nunca solo color)?
+- [ ] ¿Hover, focus-visible (anillo ink 2 px), disabled, carga (esqueleto) y vacío definidos?
+- [ ] ¿Objetivos táctiles ≥ 44 × 44 px y filtros que no tapan el catálogo?
+- [ ] ¿Un solo botón principal oliva por vista?
+
+## 5. Tipografía
 
 Fuentes autoalojadas con `next/font/google`: **Playfair Display** (titulares editoriales) y **DM Sans** (interfaz, productos, precios, botones).
 
@@ -49,24 +74,24 @@ Fuentes autoalojadas con `next/font/google`: **Playfair Display** (titulares edi
 | Etiqueta / overline | DM Sans | 12 px, mayúsculas, tracking 0.12em | 500 | 1.4 |
 | Precio | DM Sans | 16 → 18 px, `tabular-nums` | 500 | — |
 
-## 3. Espaciado, rejilla y forma
+## 6. Espaciado, rejilla y forma
 
 - Escala de 8 px (más 4 px para ajustes finos): 4, 8, 16, 24, 32, 48, 64, 96, 128.
 - Contenedor máximo de 1280 px; márgenes laterales de 16 px (móvil), 24 px (tablet) y 32 px (escritorio).
 - Rejilla de productos: 2 columnas en móvil, 3 en tablet y 4 en escritorio; separación de 16 a 24 px.
-- Fotos de producto en **4:5** (`aspect-[4/5]`, `object-cover`). Las fotos originales no se deforman; si no hay foto, se muestra un marcador sand con el logotipo.
+- Fotos de producto en **4:5** (`aspect-[4/5]`, `object-cover`). Las fotos originales no se deforman; si no hay foto, se muestra un marcador `subtle` con el logotipo.
 - Radios: 8 px (inputs, botones), 12 px (tarjetas, diálogos). Las fotos de producto de la rejilla llevan un radio mínimo o ninguno, por estética editorial.
-- Sombras: casi ninguna. Bordes `border` de 1 px; los elementos flotantes (menús, diálogos) usan como máximo `0 8px 24px rgb(48 43 40 / 0.08)`.
+- Sombras: casi ninguna. Bordes `border` de 1 px; los elementos flotantes (menús, diálogos) usan como máximo `0 8px 24px rgb(10 10 10 / 0.08)`.
 
-## 4. Componentes base
+## 7. Componentes base
 
 | Componente | Notas |
 |---|---|
-| Botón primario | Fondo espresso, texto blanco, alto 48 px en móvil (objetivo táctil) |
-| Botón secundario | Borde espresso, fondo transparente |
+| Botón primario | Fondo oliva, texto blanco, alto 48 px en móvil (objetivo táctil) |
+| Botón secundario | Borde ink, fondo blanco |
 | Botón de texto | Subrayado al pasar el cursor |
 | Tarjeta de producto | Foto 4:5, nombre, precio (y precio anterior tachado en muted), etiquetas "Nuevo" o "Agotado" |
-| Selector de color | Círculos de 32 px con el hex, anillo espresso cuando está seleccionado y nombre accesible; tachados si no hay existencias |
+| Selector de color | Círculos de 32 px con el hex, anillo ink cuando está seleccionado y nombre accesible; tachados si no hay existencias |
 | Selector de talla | Botones con borde; deshabilitados y tachados si la combinación no tiene existencias |
 | Indicador de disponibilidad | Texto: "Disponible", "Últimas piezas" (≤ `low_stock_threshold`) o "Agotado" |
 | Filtros | Hoja inferior en móvil; barra lateral en escritorio |
@@ -75,14 +100,14 @@ Fuentes autoalojadas con `next/font/google`: **Playfair Display** (titulares edi
 | Notificaciones | Toasts discretos abajo al centro (móvil) o abajo a la derecha (escritorio) |
 | Estados | Esqueleto de carga, estado vacío con mensaje y acción real, y error con opción de reintentar |
 
-## 5. Logotipo
+## 8. Logotipo
 
 Provisional y solo tipográfico mientras no existan archivos oficiales:
-- Principal: `naru closet.` en Playfair Display, minúsculas, con el punto final.
+- Principal: `naru closet.` en Playfair Display, minúsculas, con el punto final en dorado.
 - Secundario: `NARU` / `C L O S E T` en DM Sans, mayúsculas con tracking amplio.
 - Sin iconos de perchas, vestidos ni bolsas.
 
-## 6. Movimiento
+## 9. Movimiento
 
 - Duración de 180 a 250 ms. Curva de salida `cubic-bezier(0.22, 1, 0.36, 1)` para entradas; `ease-out` para cambios de estado.
 - Solo se animan `transform` y `opacity`.
@@ -91,10 +116,10 @@ Provisional y solo tipográfico mientras no existan archivos oficiales:
 - Nada de animaciones en bucle, parallax ni animaciones que muevan el contenido ya cargado.
 - Las skills de `.claude/skills/` (animate, review-animations, mobile-native, break-ui) se usan como criterio de revisión.
 
-## 7. Accesibilidad
+## 10. Accesibilidad
 
 - Contraste AA según la tabla del §1.
-- Foco visible: anillo de 2 px espresso con 2 px de separación.
+- Foco visible: anillo de 2 px ink con 2 px de separación.
 - Objetivos táctiles de al menos 44 × 44 px.
 - `alt` en todas las fotos de producto (nombre + color).
 - Formularios con `label` visibles y errores asociados con `aria-describedby`.

@@ -31,7 +31,7 @@ function HeaderView({ storeName, instagram, pathname }: { storeName: string; ins
     pathname !== null && (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ivory/92 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas/92 backdrop-blur-md">
       <div className="container-page">
         <div className="flex h-16 items-center gap-3 md:h-[68px] md:gap-6">
           <Link href="/" className="mr-auto py-2" aria-label={`${storeName}, inicio`}>
@@ -42,21 +42,21 @@ function HeaderView({ storeName, instagram, pathname }: { storeName: string; ins
             <label htmlFor="header-search" className="sr-only">
               Buscar prendas
             </label>
-            <div className="flex h-10 items-center gap-2 rounded-full border border-line bg-white px-4 text-muted focus-within:border-espresso">
+            <div className="flex h-10 items-center gap-2 rounded-full border border-line bg-white px-4 text-muted focus-within:border-ink">
               <Search className="size-4 shrink-0" aria-hidden />
               <input
                 id="header-search"
                 name="q"
                 type="search"
                 placeholder="Buscar prendas…"
-                className="w-full bg-transparent text-[0.9375rem] text-espresso placeholder:text-muted focus:outline-none"
+                className="w-full bg-transparent text-[0.9375rem] text-ink placeholder:text-muted focus:outline-none"
               />
             </div>
           </form>
 
           <Link
             href="/catalogo#buscar"
-            className="inline-flex size-11 items-center justify-center rounded-full hover:bg-sand/40 md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full hover:bg-subtle/40 md:hidden"
             aria-label="Buscar productos"
           >
             <Search className="size-5" />
@@ -66,7 +66,7 @@ function HeaderView({ storeName, instagram, pathname }: { storeName: string; ins
               href={`https://instagram.com/${instagram}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="-mr-2 inline-flex size-11 items-center justify-center rounded-full hover:bg-sand/40"
+              className="-mr-2 inline-flex size-11 items-center justify-center rounded-full hover:bg-subtle/40"
               aria-label="Instagram"
             >
               <InstagramIcon className="size-5" />
@@ -85,7 +85,7 @@ function HeaderView({ storeName, instagram, pathname }: { storeName: string; ins
                     aria-current={active ? 'page' : undefined}
                     className={cn(
                       'inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[0.9375rem] transition-colors duration-200',
-                      active ? 'bg-espresso text-white' : 'text-muted hover:bg-sand/40 hover:text-espresso',
+                      active ? 'font-medium text-ink underline decoration-olive decoration-2 underline-offset-[10px]' : 'text-muted hover:bg-subtle hover:text-ink',
                     )}
                   >
                     {Icon && <Icon className="size-4" aria-hidden strokeWidth={1.5} />}

@@ -38,7 +38,7 @@ export function Dialog({ open, onClose, title, children, className, variant = 'c
       }}
       aria-labelledby="dialog-title"
       className={cn(
-        'm-0 max-h-[100dvh] max-w-none bg-transparent p-0 text-espresso backdrop:bg-espresso/40',
+        'm-0 max-h-[100dvh] max-w-none bg-transparent p-0 text-ink backdrop:bg-ink/40',
         variant === 'sheet'
           ? 'mt-auto w-full md:m-auto md:w-[min(560px,calc(100%-32px))]'
           : 'm-auto w-[min(520px,calc(100%-32px))]',
@@ -59,7 +59,7 @@ export function Dialog({ open, onClose, title, children, className, variant = 'c
             <button
               type="button"
               onClick={onClose}
-              className="-mr-2 inline-flex size-11 items-center justify-center rounded-md hover:bg-ivory"
+              className="-mr-2 inline-flex size-11 items-center justify-center rounded-md hover:bg-canvas"
               aria-label="Cerrar"
             >
               <X className="size-5" />

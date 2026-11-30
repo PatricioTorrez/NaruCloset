@@ -4,13 +4,13 @@ import { cn } from '@/lib/cn';
 type BadgeTone = 'neutral' | 'new' | 'soldout' | 'sale' | 'warning' | 'success' | 'danger';
 
 const tones: Record<BadgeTone, string> = {
-  neutral: 'bg-sand/60 text-espresso',
-  new: 'bg-white text-espresso',
-  soldout: 'bg-espresso text-white',
-  sale: 'bg-rose/20 text-espresso',
-  warning: 'bg-[#f1e4cf] text-espresso',
-  success: 'bg-success/10 text-success',
-  danger: 'bg-danger/10 text-danger',
+  neutral: 'bg-subtle text-ink',
+  new: 'bg-olive-soft text-olive',
+  soldout: 'bg-danger-soft text-danger',
+  sale: 'border border-gold bg-gold-soft text-gold-ink',
+  warning: 'bg-gold-soft text-gold-ink',
+  success: 'bg-olive-soft text-olive',
+  danger: 'bg-danger-soft text-danger',
 };
 
 export function Badge({ tone = 'neutral', children, className }: { tone?: BadgeTone; children: ReactNode; className?: string }) {
@@ -48,5 +48,5 @@ export function EmptyState({
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn('animate-pulse rounded-md bg-sand/50', className)} aria-hidden />;
+  return <div className={cn('animate-pulse rounded-md bg-subtle/50', className)} aria-hidden />;
 }

@@ -45,10 +45,10 @@ export function AppliedFilters({
             href={removeFilterHref(basePath, query, chip.key)}
             scroll={false}
             aria-label={`Quitar filtro: ${chip.label}`}
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-white pr-2.5 pl-3.5 text-sm transition-colors duration-150 hover:border-mocha"
+            className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-white pr-2.5 pl-3.5 text-sm transition-colors duration-150 hover:border-stone"
           >
             {chip.hex && (
-              <span className="size-3 rounded-full border border-espresso/15" style={{ backgroundColor: chip.hex }} aria-hidden />
+              <span className="size-3 rounded-full border border-ink/15" style={{ backgroundColor: chip.hex }} aria-hidden />
             )}
             {chip.label}
             <X className="size-3.5 text-muted" aria-hidden />
