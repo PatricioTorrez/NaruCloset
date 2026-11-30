@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, ViewTransition } from 'react';
-import { Logo } from '@/components/brand/logo';
+import { LogoMark } from '@/components/brand/logo';
 import { Badge } from '@/components/ui/misc';
 import { formatPrice } from '@/lib/format';
 import { publicImageUrl } from '@/lib/env';
@@ -31,7 +31,7 @@ export function ProductPrice({ price, salePrice }: { price: number; salePrice: n
 export function ImagePlaceholder() {
   return (
     <div className="flex size-full items-center justify-center bg-subtle/60">
-      <Logo className="text-xl text-ink/40" />
+      <LogoMark name="" className="size-16 opacity-25" />
     </div>
   );
 }

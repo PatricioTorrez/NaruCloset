@@ -24,6 +24,8 @@ _(ninguna)_
 
 ## Finalizadas
 
+- [x] BRAND-01 — Logotipo oficial en sitio, panel, íconos y OG (D-040). Check OK, E2E 61 ok (3 de QA-01); revisado en Chrome y generadas las imágenes de ícono y OG (2026-11-30)
+
 - [x] UI-04 — Portada en rotación y foto del siguiente color al pasar el mouse. Check OK, E2E 61 ok (3 de QA-01); revisado en Chrome escritorio (2026-11-30)
 
 - [x] UI-03 — Animaciones, tarjetas mejoradas y carruseles (D-039). Unit 46/46, check OK, E2E 61 ok (3 de QA-01) contra build de producción; revisado en Chrome escritorio (carrusel, tallas al pasar el mouse, transiciones de página) (2026-11-30)

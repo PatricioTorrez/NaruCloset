@@ -107,7 +107,7 @@ export function AdminNav({ fullName, role }: { fullName: string; role: 'owner' |
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col justify-between overflow-y-auto border-r border-line bg-white px-3 py-6 lg:flex">
         <div className="flex flex-col gap-8">
           <Link href="/admin" className="px-3">
-            <Logo />
+            <Logo className="h-9" />
           </Link>
           {nav}
         </div>
@@ -127,7 +127,7 @@ export function AdminNav({ fullName, role }: { fullName: string; role: 'owner' |
           {open ? <X className="size-6" /> : <Menu className="size-6" />}
         </button>
         <Link href="/admin">
-          <Logo className="text-xl" />
+          <Logo className="h-8" />
         </Link>
         <span className="size-11" />
       </header>

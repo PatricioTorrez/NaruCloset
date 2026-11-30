@@ -20,6 +20,9 @@
 **Hecho (3.ª parte)**
 - `HeroSlideshow` (rotación guiada por la barra de progreso: `onAnimationEnd`) y foto del siguiente color en la tarjeta. La franja de texto (`Marquee`) se probó y el dueño pidió quitarla.
 
+**Hecho (4.ª parte)**
+- Se quitó la franja de texto a pedido del dueño. Logotipo oficial (D-040): copias recortadas en `public/brand`, `icon.svg`, `apple-icon.tsx`, OG con el logo completo; se borró `favicon.ico`.
+
 **Notas**
 - Tailwind 4 solo emite `@keyframes` de `@theme` si alguna variable `--animate-*` los usa. Y el servidor de desarrollo puede quedarse con CSS viejo tras agregar una utilidad nueva: confirmar contra `npm run build` antes de depurar.
 - El morph tarjeta → producto solo ocurre si la ficha ya está en caché del cliente (la ficha suspende por el slug dinámico); en la primera visita se ve la entrada «slide-up». Para tenerlo siempre haría falta `generateStaticParams` (no se hizo).

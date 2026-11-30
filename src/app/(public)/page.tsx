@@ -69,7 +69,7 @@ async function HomeContent() {
             </div>
           ) : (
             <div className="flex size-full items-center justify-center">
-              <LogoStacked className="scale-150 text-ink/40" />
+              <LogoStacked className="h-40 opacity-40" />
             </div>
           )}
         </div>

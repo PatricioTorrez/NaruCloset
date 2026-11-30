@@ -56,7 +56,7 @@ function HeaderView({ storeName, pathname }: { storeName: string; pathname: stri
       <div className="container-page">
         <div className="flex h-16 items-center gap-3 md:grid md:h-[68px] md:grid-cols-[1fr_auto_1fr] md:gap-6">
           <Link href="/" className="mr-auto py-2" aria-label={`${storeName}, inicio`}>
-            <Logo name={storeName} className="text-[1.5rem] md:text-[1.75rem]" />
+            <Logo name={storeName} priority className="h-11 md:h-[3.25rem]" />
           </Link>
 
           <nav aria-label="Principal" className="hidden md:block">

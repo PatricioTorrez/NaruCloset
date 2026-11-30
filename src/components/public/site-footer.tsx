@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Logo } from '@/components/brand/logo';
+import { LogoStacked } from '@/components/brand/logo';
 import { whatsappLink } from '@/lib/format';
 import type { PublicSettings } from '@/lib/queries/catalog';
 
@@ -25,7 +25,7 @@ export function SiteFooter({ settings }: { settings: PublicSettings }) {
     <footer className="mt-24 border-t border-line bg-subtle">
       <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-14 text-[0.9375rem] md:grid-cols-[2fr_1fr_1fr_1fr]">
         <div className="col-span-2 flex flex-col items-start gap-3 md:col-span-1">
-          <Logo name={settings.store_name} className="text-[1.625rem]" />
+          <LogoStacked name={settings.store_name} className="h-20" />
           {settings.slogan && <p className="max-w-[32ch] text-muted">{settings.slogan}</p>}
         </div>
 

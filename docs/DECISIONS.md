@@ -54,6 +54,7 @@ El dueño aprobó el 2026-11-26 todas las recomendaciones de la auditoría ("Tú
 | D-037 | Los productos agotados se ocultan del catálogo (ajuste `show_sold_out_products`, pedido del dueño); su página sigue abierta con «Agotado», y Mi lista los sigue mostrando como agotados. Reemplaza el valor por defecto de D-005 | 2026-11-29 |
 | D-038 | Diseño editorial según la maqueta aprobada por el dueño (spec `docs/superpowers/specs/2026-11-30-maqueta-editorial-design.md`): encabezado de tres zonas, portada dividida con círculos de categorías debajo, Mi lista como panel lateral en escritorio, avisos al guardar, tarjetas del Resumen. Sin carrito ni cantidades: la «Bolsa» de la idea original se adaptó a Mi lista + WhatsApp | 2026-11-30 |
 | D-039 | Movimiento sin dependencias: CSS + IntersectionObserver para entradas del inicio (no en catálogo ni panel), `<ViewTransition>` de React 19.3 para tarjeta → producto y carga de la ficha, carruseles con scroll-snap nativo. Todo respeta `prefers-reduced-motion` | 2026-11-30 |
+| D-040 | Logotipo oficial del dueño (gato + «Naru», archivos en `public/images`) reemplaza al tipográfico provisional en sitio, panel, íconos e imagen para redes; versiones transparentes sobre blanco | 2026-11-30 |
 | D-013 | Mantener los archivos MD de contexto (`PROJECT_CONTEXT`, `TASKS`, `DECISIONS`, `SESSION_LOG`) actualizados en cada sesión | 2026-11-26 |
 
 ## Decisiones técnicas de arquitectura

@@ -23,7 +23,7 @@ export default async function AboutPage() {
           <div className="max-w-[62ch] whitespace-pre-line text-[1.0625rem] leading-[1.7]">{settings.about_text}</div>
         ) : (
           <div className="flex flex-col items-start gap-6 rounded-sm bg-white p-8">
-            <LogoStacked />
+            <LogoStacked className="h-28" />
             <p className="max-w-[52ch] text-muted">
               {settings.description ??
                 `${settings.store_name} es una tienda de ropa para mujer y hombre con un estilo cotidiano, cálido y versátil.`}

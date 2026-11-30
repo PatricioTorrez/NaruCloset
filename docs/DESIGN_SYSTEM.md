@@ -102,10 +102,11 @@ Fuentes autoalojadas con `next/font/google`: **Playfair Display** (titulares edi
 
 ## 8. Logotipo
 
-Provisional y solo tipográfico mientras no existan archivos oficiales:
-- Principal: `naru closet.` en Playfair Display, minúsculas, con el punto final en dorado.
-- Secundario: `NARU` / `C L O S E T` en DM Sans, mayúsculas con tracking amplio.
-- Sin iconos de perchas, vestidos ni bolsas.
+Archivos oficiales entregados por el dueño (2026-11-30) en `public/images/` (PNG y SVG, con fondo crema y transparentes). El sitio usa copias recortadas al contorno en `public/brand/` (componentes en `src/components/brand/logo.tsx`):
+- `Logo` — gato + «Naru» (`naru-wordmark.svg`): encabezado y panel.
+- `LogoStacked` — gato + «Naru» + «CLOSET» (`naru-logo.svg`): pie, Nosotros, acceso al panel, 404, portada sin fotos.
+- `LogoMark` — gato con la N (`naru-mark.svg`): `src/app/icon.svg`, marcador de fotos faltantes; `apple-icon` y la imagen para redes se generan desde los PNG transparentes.
+- Se usan siempre sobre blanco (versiones transparentes). No recolorear ni deformar; el tamaño se controla con la altura.
 
 ## 9. Movimiento
 
@@ -113,7 +114,7 @@ Provisional y solo tipográfico mientras no existan archivos oficiales:
 - Solo se animan `transform` y `opacity`.
 - Usos: aparición sutil de secciones, hover de tarjeta (escala de la foto de 1 a 1.03), transición entre fotos de la galería, menú móvil, diálogos y selección de talla o color.
 - `prefers-reduced-motion: reduce` desactiva los desplazamientos y conserva solo los cambios de opacidad.
-- Nada de animaciones en bucle, parallax ni animaciones que muevan el contenido ya cargado.
+- Nada de parallax ni animaciones que muevan el contenido ya cargado. Única animación continua: la portada en rotación del inicio (pedida por el dueño, D-039), que se pausa con el mouse, con la pestaña oculta y con «reducir movimiento».
 - Las skills de `.claude/skills/` (animate, review-animations, mobile-native, break-ui) se usan como criterio de revisión.
 
 ## 10. Accesibilidad
