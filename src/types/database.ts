@@ -345,6 +345,7 @@ export type Database = {
         Row: {
           archived_at: string | null
           audience: Database["public"]["Enums"]["product_audience"]
+          care: string | null
           category_id: string
           created_at: string
           created_by: string | null
@@ -354,6 +355,7 @@ export type Database = {
           is_active: boolean
           is_featured: boolean
           is_new: boolean
+          material: string | null
           name: string
           price: number
           sale_price: number | null
@@ -364,6 +366,7 @@ export type Database = {
         Insert: {
           archived_at?: string | null
           audience: Database["public"]["Enums"]["product_audience"]
+          care?: string | null
           category_id: string
           created_at?: string
           created_by?: string | null
@@ -373,6 +376,7 @@ export type Database = {
           is_active?: boolean
           is_featured?: boolean
           is_new?: boolean
+          material?: string | null
           name: string
           price: number
           sale_price?: number | null
@@ -383,6 +387,7 @@ export type Database = {
         Update: {
           archived_at?: string | null
           audience?: Database["public"]["Enums"]["product_audience"]
+          care?: string | null
           category_id?: string
           created_at?: string
           created_by?: string | null
@@ -392,6 +397,7 @@ export type Database = {
           is_active?: boolean
           is_featured?: boolean
           is_new?: boolean
+          material?: string | null
           name?: string
           price?: number
           sale_price?: number | null
@@ -984,6 +990,7 @@ export type Database = {
           p_audience?: Database["public"]["Enums"]["product_audience"]
           p_category?: string
           p_color_ids?: string[]
+          p_ids?: string[]
           p_limit?: number
           p_offset?: number
           p_only_available?: boolean
@@ -1013,6 +1020,7 @@ export type Database = {
           primary_image_alt: string
           primary_thumb: string
           sale_price: number
+          sizes: Json
           slug: string
           total_available: number
           total_count: number

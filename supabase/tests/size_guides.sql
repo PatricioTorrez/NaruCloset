@@ -28,6 +28,9 @@ update public.product_colors set price = 620
 insert into public.product_colors (product_id, color_id) values
   ('00000000-0000-4000-e000-000000000001', '00000000-0000-4000-c000-000000000002');
 
+-- El producto de prueba no tiene existencias: la prueba no debe depender de si la tienda oculta agotados.
+update public.store_settings set show_sold_out_products = true;
+
 select pg_temp.login(null);
 select is(
   (select count(*)::int from public.catalog_products(p_search => 'Sudadera prueba', p_price_min => 600)),
