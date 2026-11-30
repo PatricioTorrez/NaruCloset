@@ -2,13 +2,15 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { House, LayoutGrid, MessageCircle, Sparkles } from 'lucide-react';
+import { Heart, House, LayoutGrid, MessageCircle, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { ListCountBadge } from './list-count';
 
 const tabs = [
   { href: '/', label: 'Inicio', Icon: House, exact: true },
   { href: '/catalogo', label: 'Catálogo', Icon: LayoutGrid },
   { href: '/novedades', label: 'Novedades', Icon: Sparkles },
+  { href: '/mi-lista', label: 'Mi lista', Icon: Heart },
   { href: '/contacto', label: 'Contacto', Icon: MessageCircle },
 ];
 
@@ -21,7 +23,7 @@ export function MobileTabBar() {
       aria-label="Navegación rápida"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >
-      <ul className="grid grid-cols-4">
+      <ul className="grid grid-cols-5">
         {tabs.map(({ href, label, Icon, exact }) => {
           const active = exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
           return (
@@ -34,7 +36,10 @@ export function MobileTabBar() {
                   active ? 'text-ink' : 'text-muted',
                 )}
               >
-                <Icon className="size-5" aria-hidden strokeWidth={active ? 2 : 1.5} />
+                <span className="relative">
+                  <Icon className={cn('size-5', active && 'text-olive')} aria-hidden strokeWidth={active ? 2 : 1.5} />
+                  {href === '/mi-lista' && <ListCountBadge className="absolute -top-1.5 -right-2.5" />}
+                </span>
                 {label}
               </Link>
             </li>

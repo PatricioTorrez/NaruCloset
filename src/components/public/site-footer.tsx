@@ -18,6 +18,8 @@ export function SiteFooter({ settings }: { settings: PublicSettings }) {
           <Link href="/contacto" className="py-1.5 hover:underline">Contacto</Link>
           <Link href="/novedades" className="py-1.5 hover:underline">Novedades</Link>
           <Link href="/catalogo" className="py-1.5 hover:underline">Catálogo</Link>
+          <Link href="/regalos" className="py-1.5 hover:underline">Regalos</Link>
+          <Link href="/mi-lista" className="py-1.5 hover:underline">Mi lista</Link>
         </nav>
 
         <div className="flex flex-col gap-2 text-[0.9375rem]">

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const ROUTES = ['/', '/catalogo', '/mujer', '/hombre', '/novedades', '/nosotros', '/contacto'];
+const ROUTES = ['/', '/catalogo', '/mujer', '/hombre', '/novedades', '/nosotros', '/contacto', '/regalos', '/mi-lista'];
 
 test.describe('sitio público', () => {
   for (const route of ROUTES) {
@@ -64,6 +64,34 @@ test.describe('sitio público', () => {
     test.skip(testInfo.project.name !== 'movil', 'Solo teléfono.');
     await page.goto('/catalogo');
     await expect(page.getByRole('navigation', { name: 'Navegación rápida' })).toBeVisible();
+  });
+
+
+  test('Mi lista: guardar desde el producto y verla en /mi-lista', async ({ page }) => {
+    await page.goto('/catalogo');
+    const first = page.locator('a[href^="/producto/"]').first();
+    test.skip((await first.count()) === 0, 'No hay productos visibles para probar.');
+    await page.goto((await first.getAttribute('href'))!);
+    const name = (await page.locator('h1').first().textContent())!.trim();
+    await page.getByRole('button', { name: `Guardar ${name} en mi lista` }).first().click();
+    await expect(page.getByRole('button', { name: `Quitar ${name} de mi lista` }).first()).toBeVisible();
+    await page.goto('/mi-lista');
+    await expect(page.getByRole('link', { name }).first()).toBeVisible();
+    await page.getByRole('button', { name: `Quitar ${name} de mi lista` }).click();
+    await expect(page.getByText('Tu lista está vacía')).toBeVisible();
+  });
+
+  test('Mi lista vacía invita al catálogo', async ({ page }) => {
+    await page.goto('/mi-lista');
+    await expect(page.getByText('Tu lista está vacía')).toBeVisible();
+  });
+
+  test('API de productos rechaza ids inválidos', async ({ request }) => {
+    expect((await request.get('/api/productos?ids=x')).status()).toBe(400);
+    const many = Array.from({ length: 31 }, (_, i) => `00000000-0000-4000-a000-${String(i).padStart(12, '0')}`).join(',');
+    expect((await request.get(`/api/productos?ids=${many}`)).status()).toBe(400);
+    const empty = await request.get('/api/productos?ids=');
+    expect(await empty.json()).toEqual({ items: [], variants: [] });
   });
 
   test('robots y sitemap', async ({ request }) => {

@@ -4,6 +4,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). F
 
 ## [No publicado]
 
+### Añadido — 2026-11-29 · Mi lista, joyería y nueva paleta
+- Nueva identidad de color: blanco y negro con verde oliva para acciones y dorado como detalle.
+- «Mi lista»: corazón en tarjetas y productos; página para elegir talla y enviar toda la lista en un solo mensaje de WhatsApp. Contador en el encabezado y en la barra del teléfono.
+- «Vistos recientemente» en el inicio y en cada producto.
+- Galería del teléfono que se desliza con el dedo y vista de pantalla completa con zoom.
+- Material y Cuidado en el producto; tallas disponibles y porcentaje de descuento en la tarjeta; botón de compartir.
+- Página «Regalos» por rango de precio y banda en el inicio.
+- Categoría Joyería, tallas de anillo y plantillas de guía de tallas (ropa y joyería).
+- Panel: selector de color con muestras.
+- La tienda ya no muestra productos agotados en el catálogo.
+
 ### Añadido — 2026-11-29 · Tallas y filtros
 - Guía de tallas: tabla de medidas por categoría (editable en Categorías) que cada producto puede reemplazar; enlace «Guía de tallas» junto a la talla, con la talla elegida resaltada.
 - Ajuste por producto (holgado, regular o ajustado) mostrado junto a la talla.

@@ -6,6 +6,7 @@ import { Search, Sparkles } from 'lucide-react';
 import { Logo } from '@/components/brand/logo';
 import { AUDIENCES } from '@/lib/icons';
 import { cn } from '@/lib/cn';
+import { HeaderListLink } from './list-count';
 
 const pills = [
   // «Todo» es la pantalla principal: así siempre hay un botón visible para volver al inicio.
@@ -13,6 +14,7 @@ const pills = [
   { href: '/mujer', label: 'Mujer', Icon: AUDIENCES.women.Icon },
   { href: '/hombre', label: 'Hombre', Icon: AUDIENCES.men.Icon },
   { href: '/novedades', label: 'Novedades', Icon: null },
+  { href: '/regalos', label: 'Regalos', Icon: null },
 ] as const;
 
 /** Encabezado con estado de navegación (ruta activa). Va dentro de <Suspense>. */
@@ -56,17 +58,18 @@ function HeaderView({ storeName, instagram, pathname }: { storeName: string; ins
 
           <Link
             href="/catalogo#buscar"
-            className="inline-flex size-11 items-center justify-center rounded-full hover:bg-subtle/40 md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full hover:bg-subtle md:hidden"
             aria-label="Buscar productos"
           >
             <Search className="size-5" />
           </Link>
+          <HeaderListLink />
           {instagram && (
             <a
               href={`https://instagram.com/${instagram}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="-mr-2 inline-flex size-11 items-center justify-center rounded-full hover:bg-subtle/40"
+              className="-mr-2 inline-flex size-11 items-center justify-center rounded-full hover:bg-subtle"
               aria-label="Instagram"
             >
               <InstagramIcon className="size-5" />

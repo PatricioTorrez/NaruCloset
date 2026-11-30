@@ -7,11 +7,17 @@ import { MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { publicImageUrl } from '@/lib/env';
 import { formatPrice, whatsappLink } from '@/lib/format';
-import { ImagePlaceholder, ProductPrice } from './product-card';
+import { ProductPrice } from './product-card';
 import type { ProductDetail } from '@/lib/queries/catalog';
 import { FIT_LABEL } from '@/lib/size-guide';
 import { SizeGuideDialog } from './size-guide-dialog';
 import { ProductStickyBar, type StickyState } from './product-sticky-bar';
+import { ProductGallery } from './product-gallery';
+import { SaveButton } from './save-button';
+import { ShareButton } from './share-button';
+import { RecordView } from './record-view';
+import { Badge } from '@/components/ui/misc';
+import { discountPercent } from '@/lib/discount';
 
 type Props = {
   product: ProductDetail;
@@ -61,6 +67,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
   const selectedColor = colors.find((c) => c.id === colorId);
   const price = selectedColor?.price ?? product.sale_price ?? product.price;
   const onSale = product.sale_price !== null && !selectedColor?.hasOwnPrice;
+  const pct = onSale ? discountPercent(product.price, price) : null;
   const firstImageOf = (id: string) => product.images.find((i) => i.color_id === id) ?? null;
   const selectedSize = sizes.find((s) => s.id === sizeId);
 
@@ -71,8 +78,6 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
     const list = forColor.length > 0 ? [...forColor, ...general] : product.images;
     return list;
   }, [product.images, colorId]);
-  const [imageIndex, setImageIndex] = useState(0);
-  const current = images[Math.min(imageIndex, images.length - 1)];
 
   let status: { text: string; tone: 'ok' | 'low' | 'out' | 'idle' };
   if (totalAvailable === 0) status = { text: 'Agotado', tone: 'out' };
@@ -110,82 +115,44 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
 
   return (
     <div className="grid gap-8 md:grid-cols-[1.15fr_1fr] md:gap-12 lg:gap-16">
+      <RecordView productId={product.id} />
       <ProductStickyBar
         price={price}
         regularPrice={onSale ? product.price : null}
         state={sticky}
         onChoose={goToSizes}
       />
-      {/* Galería: en teléfono foto + miniaturas; en pantallas anchas, fotos apiladas */}
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-col gap-3 md:hidden">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-subtle/40">
-            {current ? (
-              <Image
-                key={current.id}
-                src={publicImageUrl(current.storage_path)!}
-                alt={current.alt_text || `${product.name}${selectedColor ? `, color ${selectedColor.name}` : ''}`}
-                fill
-                priority
-                sizes="100vw"
-                className="animate-fade-in object-cover"
-              />
-            ) : (
-              <ImagePlaceholder />
-            )}
-          </div>
-          {images.length > 1 && (
-            <ul className="flex gap-2 overflow-x-auto pb-1" aria-label="Fotografías">
-              {images.map((img, i) => (
-                <li key={img.id} className="shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setImageIndex(i)}
-                    aria-label={`Ver fotografía ${i + 1} de ${images.length}`}
-                    aria-current={img.id === current?.id}
-                    className={cn(
-                      'relative block aspect-[4/5] w-16 overflow-hidden rounded-sm border-2 transition-colors duration-150',
-                      img.id === current?.id ? 'border-ink' : 'border-transparent',
-                    )}
-                  >
-                    <Image src={publicImageUrl(img.thumb_path)!} alt="" fill sizes="64px" className="object-cover" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <div className="hidden grid-cols-2 gap-2 md:grid">
-          {images.length === 0 && (
-            <div className="col-span-2 aspect-[4/5] overflow-hidden rounded-md">
-              <ImagePlaceholder />
-            </div>
-          )}
-          {images.map((img, i) => (
-            <div key={img.id} className={cn('relative aspect-[4/5] overflow-hidden rounded-md bg-subtle/40', i === 0 && 'col-span-2')}>
-              <Image
-                src={publicImageUrl(img.storage_path)!}
-                alt={img.alt_text || `${product.name}${selectedColor ? `, color ${selectedColor.name}` : ''}`}
-                fill
-                sizes={i === 0 ? '55vw' : '28vw'}
-                className="animate-fade-in object-cover"
-              />
-            </div>
-          ))}
-        </div>
+      <div>
+        <ProductGallery
+          key={colorId ?? 'todas'}
+          images={images}
+          alt={`${product.name}${selectedColor ? `, color ${selectedColor.name}` : ''}`}
+        />
       </div>
 
       {/* Información y selección */}
       <div className="flex flex-col gap-7 md:sticky md:top-32 md:self-start">
         <div className="flex flex-col gap-3">
           {info}
-          <div className="flex flex-wrap items-baseline gap-x-3 text-xl" aria-live="polite">
-            {onSale ? (
-              <ProductPrice price={product.price} salePrice={product.sale_price} />
-            ) : (
-              <span className="font-medium tabular-nums">{formatPrice(price)}</span>
-            )}
-            {selectedColor?.hasOwnPrice && <span className="text-sm text-muted">Precio del color {selectedColor.name.toLowerCase()}</span>}
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xl" aria-live="polite">
+              {onSale ? (
+                <ProductPrice price={product.price} salePrice={product.sale_price} />
+              ) : (
+                <span className="font-medium tabular-nums">{formatPrice(price)}</span>
+              )}
+              {pct !== null && (
+                <Badge tone="sale" className="self-center">
+                  <span aria-hidden>−{pct} %</span>
+                  <span className="sr-only">{pct} % de descuento</span>
+                </Badge>
+              )}
+              {selectedColor?.hasOwnPrice && <span className="text-sm text-muted">Precio del color {selectedColor.name.toLowerCase()}</span>}
+            </div>
+            <div className="relative flex shrink-0 gap-2">
+              <SaveButton productId={product.id} productName={product.name} colorId={colorId} sizeId={sizeId} variant="product" />
+              <ShareButton url={productUrl} title={product.name} />
+            </div>
           </div>
         </div>
         {colors.length > 0 && (
@@ -204,10 +171,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
                       name="color"
                       value={c.id}
                       checked={colorId === c.id}
-                      onChange={() => {
-                        setColorId(c.id);
-                        setImageIndex(0);
-                      }}
+                      onChange={() => setColorId(c.id)}
                       className="peer sr-only"
                       aria-label={`${c.name}, ${formatPrice(c.price)}${out ? ' (agotado)' : ''}`}
                     />

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { ProductPurchase } from '@/components/public/product-purchase';
 import { ProductGrid } from '@/components/public/product-card';
+import { RecentlyViewed } from '@/components/public/recently-viewed';
 import { CategoryIcon } from '@/lib/icons';
 import { Badge, Skeleton } from '@/components/ui/misc';
 import { getProductBySlug, getRelatedProducts, getSettings } from '@/lib/queries/catalog';
@@ -94,7 +95,6 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
             <div className="flex flex-wrap gap-2 empty:hidden">
               {totalAvailable === 0 && <Badge tone="soldout">Agotado</Badge>}
               {product.is_new && <Badge tone="new">Novedad</Badge>}
-              {product.sale_price !== null && <Badge tone="sale">Promoción</Badge>}
             </div>
             <h1 className="font-display text-[clamp(2rem,4vw,2.75rem)] leading-[1.08] text-balance break-words">
               {product.name}
@@ -109,6 +109,22 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
           <div className="flex flex-col gap-6 border-t border-line pt-6">
             {product.description && (
               <div className="max-w-[60ch] whitespace-pre-line text-[0.9375rem] text-muted">{product.description}</div>
+            )}
+            {(product.material || product.care) && (
+              <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-md bg-subtle px-4 py-3 text-[0.9375rem]">
+                {product.material && (
+                  <>
+                    <dt className="font-medium">Material</dt>
+                    <dd className="text-muted">{product.material}</dd>
+                  </>
+                )}
+                {product.care && (
+                  <>
+                    <dt className="font-medium">Cuidado</dt>
+                    <dd className="text-muted">{product.care}</dd>
+                  </>
+                )}
+              </dl>
             )}
             {(settings.pickup_info || settings.delivery_info) && (
               <div className="flex flex-col gap-2 text-[0.9375rem]">
@@ -143,6 +159,8 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
           <ProductGrid products={related} />
         </section>
       )}
+
+      <RecentlyViewed excludeId={product.id} className="mt-16 md:mt-24" />
     </>
   );
 }

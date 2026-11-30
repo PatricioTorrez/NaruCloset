@@ -19,8 +19,8 @@ export default async function PublicLayout({ children }: { children: React.React
         <SiteHeader storeName={settings.store_name} instagram={settings.instagram_handle} />
       </Suspense>
       <main id="contenido">{children}</main>
-      {/* Espacio para la barra inferior del teléfono (pestañas 3.5rem; barra de producto 4.5rem). */}
-      <div className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
+      {/* Espacio para la barra inferior del teléfono (pestañas 3.5rem; barra de producto 4.5rem + borde; 5rem deja margen). */}
+      <div className="pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
         <SiteFooter settings={settings} />
       </div>
       <Suspense>

@@ -95,7 +95,18 @@ type CatalogRow = Database['public']['Functions']['catalog_products']['Returns']
 /** Color de un producto en el catálogo, con su precio vigente y su primera foto. */
 export type CatalogColor = { id: string; name: string; hex: string; price: number; thumb: string | null; image: string | null };
 
-export type CatalogItem = Omit<CatalogRow, 'colors'> & { colors: CatalogColor[] };
+/** Talla del producto en el catálogo; available = hay existencias en algún color. */
+export type CatalogSize = { id: string; name: string; available: boolean };
+
+export type CatalogItem = Omit<CatalogRow, 'colors' | 'sizes'> & { colors: CatalogColor[]; sizes: CatalogSize[] };
+
+export function toCatalogItem(row: CatalogRow): CatalogItem {
+  return {
+    ...row,
+    colors: (Array.isArray(row.colors) ? (row.colors as CatalogColor[]) : []).map((c) => ({ ...c, price: Number(c.price) })),
+    sizes: Array.isArray(row.sizes) ? (row.sizes as CatalogSize[]) : [],
+  };
+}
 
 export async function searchCatalog(query: CatalogQuery): Promise<{ items: CatalogItem[]; total: number }> {
   'use cache';
@@ -121,10 +132,7 @@ export async function searchCatalog(query: CatalogQuery): Promise<{ items: Catal
     p_offset: (page - 1) * pageSize,
   });
   if (error) throw new Error(`catalog: ${error.message}`);
-  const items = (data ?? []).map((row) => ({
-    ...row,
-    colors: (Array.isArray(row.colors) ? (row.colors as CatalogColor[]) : []).map((c) => ({ ...c, price: Number(c.price) })),
-  }));
+  const items = (data ?? []).map(toCatalogItem);
   return { items, total: Number(data?.[0]?.total_count ?? 0) };
 }
 
@@ -133,6 +141,8 @@ export type ProductDetail = {
   slug: string;
   name: string;
   description: string | null;
+  material: string | null;
+  care: string | null;
   audience: Audience;
   price: number;
   sale_price: number | null;
@@ -160,7 +170,7 @@ export async function getProductBySlug(slug: string): Promise<ProductDetail | nu
   const { data, error } = await createPublicClient()
     .from('products')
     .select(
-      `id, slug, name, description, audience, price, sale_price, is_new, fit, size_guide,
+      `id, slug, name, description, material, care, audience, price, sale_price, is_new, fit, size_guide,
        category:categories!inner(id, name, slug, icon, size_guide),
        colors:product_colors(price, sort_order, color:colors!inner(id, name, hex, sort_order)),
        images:product_images(id, storage_path, thumb_path, alt_text, color_id, width, height, sort_order, is_primary),
@@ -199,6 +209,8 @@ export async function getProductBySlug(slug: string): Promise<ProductDetail | nu
     colors,
     name: data.name,
     description: data.description,
+    material: data.material,
+    care: data.care,
     audience: data.audience,
     price: Number(data.price),
     sale_price: data.sale_price === null ? null : Number(data.sale_price),
@@ -232,4 +244,44 @@ export async function getAllProductSlugs(): Promise<{ slug: string; updated_at: 
     .limit(5000);
   if (error) throw new Error(`slugs: ${error.message}`);
   return data;
+}
+
+/** Existencias por variante para validar la talla elegida en «Mi lista». */
+export type ListVariant = { productId: string; colorId: string; sizeId: string; available: number };
+
+/**
+ * Productos vigentes para «Mi lista» y «Vistos recientemente», en el orden pedido. Incluye agotados
+ * (el cliente debe saber qué pasó); omite los ocultos o archivados. Con `withVariants`, agrega existencias.
+ */
+export async function getProductsByIds(
+  ids: string[],
+  withVariants = false,
+): Promise<{ items: CatalogItem[]; variants: ListVariant[] }> {
+  'use cache';
+  cacheLife('catalog');
+  cacheTag('catalog');
+
+  if (ids.length === 0) return { items: [], variants: [] };
+  const supabase = createPublicClient();
+  const { data, error } = await supabase.rpc('catalog_products', { p_ids: ids, p_limit: 60 });
+  if (error) throw new Error(`list: ${error.message}`);
+  const byId = new Map((data ?? []).map((row) => [row.id, toCatalogItem(row)]));
+  const items = ids.map((id) => byId.get(id)).filter((x): x is CatalogItem => Boolean(x));
+
+  let variants: ListVariant[] = [];
+  if (withVariants && items.length > 0) {
+    const res = await supabase
+      .from('product_variants')
+      .select('product_id, color_id, size_id, stock_available')
+      .in('product_id', items.map((i) => i.id))
+      .eq('is_active', true);
+    if (res.error) throw new Error(`list variants: ${res.error.message}`);
+    variants = res.data.map((v) => ({
+      productId: v.product_id,
+      colorId: v.color_id,
+      sizeId: v.size_id,
+      available: Math.max(0, v.stock_available ?? 0),
+    }));
+  }
+  return { items, variants };
 }

@@ -9,6 +9,8 @@ import { formatPrice } from '@/lib/format';
 import { publicImageUrl } from '@/lib/env';
 import { cn } from '@/lib/cn';
 import type { CatalogItem } from '@/lib/queries/catalog';
+import { discountPercent } from '@/lib/discount';
+import { SaveButton } from './save-button';
 
 export function ProductPrice({ price, salePrice }: { price: number; salePrice: number | null }) {
   if (salePrice !== null && salePrice < price) {
@@ -48,6 +50,8 @@ export function ProductCard({ product, priority = false }: { product: CatalogIte
   // Si el color tiene precio propio se muestra ese; si no, el del producto (con promoción, si hay).
   const colorPrice = color?.price ?? sale ?? regular;
   const onSale = sale !== null && colorPrice === sale;
+  const pct = onSale ? discountPercent(regular, sale) : null;
+  const shownSizes = product.sizes.slice(0, 6);
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white">
@@ -71,7 +75,15 @@ export function ProductCard({ product, priority = false }: { product: CatalogIte
         <div className="absolute top-2 left-2 flex flex-col items-start gap-1">
           {soldOut && <Badge tone="soldout">Agotado</Badge>}
           {!soldOut && product.is_new && <Badge tone="new">Novedad</Badge>}
-          {!soldOut && onSale && <Badge tone="sale">Promoción</Badge>}
+          {!soldOut && pct !== null && (
+            <Badge tone="sale">
+              <span aria-hidden>−{pct} %</span>
+              <span className="sr-only">{pct} % de descuento</span>
+            </Badge>
+          )}
+        </div>
+        <div className="absolute top-1.5 right-1.5 z-10">
+          <SaveButton productId={product.id} productName={product.name} colorId={color?.id ?? null} variant="card" />
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-1.5 px-3 pt-2.5 pb-3">
@@ -83,6 +95,23 @@ export function ProductCard({ product, priority = false }: { product: CatalogIte
             {product.name}
           </Link>
         </h3>
+        {shownSizes.length > 0 && !soldOut && (
+          <p className="text-xs text-muted">
+            <span className="sr-only">Tallas: </span>
+            {shownSizes.map((s, i) => (
+              <span key={s.id}>
+                {i > 0 && <span aria-hidden> · </span>}
+                {s.available ? s.name : (
+                  <>
+                    <s aria-hidden>{s.name}</s>
+                    <span className="sr-only">{s.name} agotada</span>
+                  </>
+                )}
+              </span>
+            ))}
+            {product.sizes.length > 6 && <span> · +{product.sizes.length - 6}</span>}
+          </p>
+        )}
         <div className="mt-auto flex items-center justify-between gap-2">
           <div className="text-[0.9375rem]">
             {onSale ? <ProductPrice price={regular} salePrice={sale} /> : <span className="font-medium tabular-nums">{formatPrice(colorPrice)}</span>}

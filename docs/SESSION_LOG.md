@@ -4,6 +4,24 @@
 
 ---
 
+## 2026-11-29 — Sesión 3 (continuación): paleta, Mi lista y joyería
+
+**Hecho**
+- Push autorizado de tallas/filtros/barra fija.
+- Paleta: el dueño descartó una propuesta menta (maquetas inventadas y luego sobre el sitio real) y entregó una nueva: blanco #FFFFFF, negro #0A0A0A, oliva #4A6B53 y dorado #C5A059. Tokens semánticos (`canvas`, `ink`, `subtle`, `olive`, `gold`…) en sitio y panel; DESIGN_SYSTEM reescrito; D-034.
+- Migración 11 (material/cuidado, `sizes` y `p_ids` en `catalog_products`, Joyería con guía de anillos, tallas 5–10) probada en transacción y aplicada con autorización.
+- Mi lista, Vistos recientemente, galería con pantalla completa y zoom, compartir, tallas y −% en tarjeta, Material/Cuidado, Regalos, plantillas de guía, selector de color con muestras, agotados ocultos.
+- Verificado: unit 44/44, pgTAP 88/88, build OK, E2E 61 ok contra el build de producción (3 de QA-01); capturas de escritorio y teléfono.
+
+**Pendiente**
+- Autorizar push. DEMO-01 (reseteo). QA-01. Configurar WhatsApp en Configuración.
+
+**Notas**
+- Un servidor de producción viejo en :3001 dejó páginas en `.next/server/route-cache` y provocó un error de hidratación falso en el catálogo. Si las E2E fallan con React #418 solo en páginas del catálogo, borrar esa carpeta y reiniciar `next start`.
+- Las pruebas pgTAP del catálogo no deben depender de `show_sold_out_products`: se fija dentro de la prueba.
+
+---
+
 ## 2026-11-29 — Sesión 3: datos de prueba
 
 **Hecho**

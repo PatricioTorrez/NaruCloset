@@ -21,10 +21,14 @@ _(ninguna)_
 - [ ] F5-01…F5-05 (verificación de interfaz) — Ver "En curso". Implementado y cubierto por pgTAP.
 - [ ] F6-02 — Rendimiento (Lighthouse).
 - [ ] F6-05 — Guía de despliegue y despliegue (requiere decisión D-001 y autorización).
-- [ ] D-014 — Decidir tono de rosa para texto (opcional).
 
 ## Finalizadas
 
+- [x] UX-02 — Mi lista (corazón, página, envío en un solo WhatsApp), Vistos recientemente, galería deslizable con pantalla completa y zoom, Material y Cuidado, tallas y «−%» en la tarjeta, compartir, Regalos por precio. Unit 44/44, pgTAP 88/88, E2E 61 ok (3 de QA-01), build OK; capturas de escritorio y teléfono (2026-11-29)
+- [x] JOY-01 — Categoría Joyería con guía de anillos (mm), tallas de anillo 5–10 y plantillas de guía (mujer, hombre, pantalones, anillos, collares, pulseras) en el editor; migración 11 aplicada con autorización (2026-11-29)
+- [x] UI-01 — Nueva paleta blanco/negro + verde oliva + dorado con tokens semánticos (D-034) en sitio y panel (2026-11-29)
+- [x] ADM-01 — Selector de color con muestras en el panel (colores del producto, existencias y fotos) (2026-11-29)
+- [x] CFG-01 — La tienda oculta productos agotados (`show_sold_out_products = false`), a pedido del dueño (2026-11-29)
 - [x] UX-01 — Guía de tallas por categoría con reemplazo por producto + ajuste (migración 10), filtro de precio, pastillas de filtros aplicados, filtros rápidos móviles y barra fija de producto en móvil. Unit 31/31, pgTAP 78/78, E2E 46 ok (3 fallas de QA-01, ajenas), build OK; verificado en Chrome y capturas móviles (2026-11-29)
 - [x] DATA-01 — 20 productos de prueba (`scripts/seed-demo.mjs`) y 51 ilustraciones de estudio (`scripts/seed-demo-images.mjs`) (2026-11-29)
 - [x] COPY-01 — Quitado «Conoce la marca»; Nosotros dice «tienda de ropa» (D-031) (2026-11-29)

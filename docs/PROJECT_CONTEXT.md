@@ -12,15 +12,16 @@ Especificación completa: [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md) (fuente de verd
 
 ## Estado actual
 
-- **2026-11-29:** guía de tallas + ajuste, filtro de precio, pastillas de filtros, filtros rápidos y barra fija móvil (D-032, D-033; migración 10 aplicada). 20 productos **de prueba** cargados (SKU `DEMO-`) con ilustraciones; hay que quitarlos antes de operar (DEMO-01). Commits locales; **falta autorizar el push**.
-- **Siguiente paso:** el dueño captura las guías de tallas reales en Categorías; revisar QA-01; siguiente lote de UX (lista «Mi lista» por WhatsApp, vistos recientemente).
+- **2026-11-29 (tarde):** nueva paleta blanco/negro + oliva + dorado (D-034); Mi lista, Vistos, galería con zoom, Material/Cuidado, Regalos, compartir, tallas y −% en tarjetas (D-035); Joyería con plantillas de guía y tallas de anillo (D-036; migración 11 aplicada); agotados ocultos (D-037); selector de color con muestras en el panel. Commits locales; **falta autorizar el push**.
+- **2026-11-29:** guía de tallas + ajuste, filtro de precio, pastillas de filtros, filtros rápidos y barra fija móvil (D-032, D-033; migración 10). 20 productos **de prueba** (SKU `DEMO-`) siguen en la base y en el sitio en vivo (DEMO-01).
+- **Siguiente paso:** el dueño captura guías reales (con plantilla), material y cuidado; configurar WhatsApp para que Mi lista envíe; revisar QA-01; reseteo autorizado de los datos de prueba.
 
 - **Rediseño 2026-11-27 implementado** (D-023…D-027): colores por producto con precio y fotos, inventario con ojo de visibilidad, íconos, Inicio B + Producto A. Pruebas y build en verde; **falta revisión visual en navegador**.
 - **Fases 2–4 completas y verificadas** contra Supabase en la nube (proyecto `yohrwgppkxonwzefiryh`, us-west-2).
 - **Fase 5:** lógica verificada (53 pruebas pgTAP + concurrencia); falta probarla desde la interfaz con productos reales.
 - **Fase 6:** SEO y seguridad listos; faltan Lighthouse, prueba en teléfono, E2E (descarga de Chromium no autorizada) y hosting (D-001).
 - **Owner del panel:** creado (perfil activo). Registro público desactivado en Supabase.
-- **Base de datos:** 10 migraciones. Sin productos reales todavía (2 de prueba del dueño); catálogo precargado de categorías, tallas y colores.
+- **Base de datos:** 11 migraciones. Sin productos reales todavía (2 de prueba del dueño); catálogo precargado de categorías, tallas y colores.
 - **Repositorio:** commits directos a `main` (D-015).
 
 ## Stack previsto

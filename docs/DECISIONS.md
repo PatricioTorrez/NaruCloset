@@ -49,6 +49,9 @@ El dueño aprobó el 2026-11-26 todas las recomendaciones de la auditoría ("Tú
 | D-033 | En teléfono, la página de producto muestra una barra fija con precio y «Pedir por WhatsApp» (o «Contáctanos») en lugar de la barra de pestañas | 2026-11-29 |
 | D-014 | ~~Rosa más oscuro para texto~~ **Obsoleta por D-034** (ya no hay rosa en la paleta) | 2026-11-29 |
 | D-034 | Nueva identidad de color pedida por el dueño: blanco #FFFFFF + negro #0A0A0A como base (~80 %), verde oliva #4A6B53 como acento de acción y estado activo, dorado #C5A059 como detalle editorial; tokens semánticos (`canvas`, `ink`, `subtle`, `olive`, `gold`…). El dorado nunca va como texto pequeño sobre blanco (2.5:1). Se descartó ese mismo día una paleta menta. Reemplaza la paleta de `PROJECT_BRIEF.md` §3 | 2026-11-29 |
+| D-035 | «Mi lista» y «Vistos recientemente» viven solo en el navegador (localStorage, máx. 30 y 12), sin cuentas ni datos de clientes en el servidor; precio y existencias se piden al sitio (`GET /api/productos`). Mi lista no aparta: arma un solo mensaje de WhatsApp con las prendas que tienen talla y existencias | 2026-11-29 |
+| D-036 | Joyería reutiliza lo existente: guía de tallas con unidad mm y plantillas (anillos, collares, pulseras), metal en «Material»; tallas de anillo 5–10 en el catálogo de tallas. Página «Regalos» con tres rangos fijos (hasta $300, $300–$600, más de $600) | 2026-11-29 |
+| D-037 | Los productos agotados se ocultan del catálogo (ajuste `show_sold_out_products`, pedido del dueño); su página sigue abierta con «Agotado», y Mi lista los sigue mostrando como agotados. Reemplaza el valor por defecto de D-005 | 2026-11-29 |
 | D-013 | Mantener los archivos MD de contexto (`PROJECT_CONTEXT`, `TASKS`, `DECISIONS`, `SESSION_LOG`) actualizados en cada sesión | 2026-11-26 |
 
 ## Decisiones técnicas de arquitectura

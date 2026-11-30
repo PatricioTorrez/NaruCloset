@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { LogoStacked } from '@/components/brand/logo';
 import { ButtonLink } from '@/components/ui/button';
+import { RecentlyViewed } from '@/components/public/recently-viewed';
 import { Suspense } from 'react';
 import { EmptyState, Skeleton } from '@/components/ui/misc';
 import { ProductGrid } from '@/components/public/product-card';
@@ -169,8 +170,28 @@ async function HomeContent() {
         })}
       </section>
 
+      {/* Regalos por precio */}
       <section className="container-page mt-12 md:mt-16">
-        <div className="grid gap-6 rounded-2xl bg-white px-6 py-10 md:grid-cols-[1fr_1fr] md:px-12 md:py-14">
+        <Link
+          href="/regalos"
+          className="group flex flex-col gap-4 rounded-2xl border border-gold bg-gold-soft px-6 py-8 transition-colors duration-200 hover:border-gold-hover md:flex-row md:items-center md:justify-between md:px-10"
+        >
+          <span>
+            <span className="block text-xs font-medium tracking-[0.12em] text-gold-ink uppercase">Regalos</span>
+            <span className="font-display mt-1 block text-3xl leading-tight">Ideas por precio, para quedar bien</span>
+          </span>
+          <span className="flex flex-wrap gap-2 text-sm">
+            <span className="rounded-full border border-gold bg-white px-3 py-1.5">Hasta $300</span>
+            <span className="rounded-full border border-gold bg-white px-3 py-1.5">$300 a $600</span>
+            <span className="rounded-full border border-gold bg-white px-3 py-1.5">Más de $600</span>
+          </span>
+        </Link>
+      </section>
+
+      <RecentlyViewed className="container-page mt-12 md:mt-16" />
+
+      <section className="container-page mt-12 md:mt-16">
+        <div className="grid gap-6 rounded-2xl bg-subtle px-6 py-10 md:grid-cols-[1fr_1fr] md:px-12 md:py-14">
           <h2 className="font-display text-3xl leading-tight md:text-[2.5rem]">Ropa para el día a día, con personalidad propia.</h2>
           <div className="flex flex-col items-start gap-5 text-muted">
             <p>
