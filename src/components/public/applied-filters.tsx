@@ -45,20 +45,20 @@ export function AppliedFilters({
             href={removeFilterHref(basePath, query, chip.key)}
             scroll={false}
             aria-label={`Quitar filtro: ${chip.label}`}
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-white pr-2.5 pl-3.5 text-sm transition-colors duration-150 hover:border-stone"
+            className="inline-flex h-9 items-center gap-2 rounded-full bg-olive-soft pr-2.5 pl-3.5 text-sm font-medium text-olive-hover transition-colors duration-150 hover:bg-olive/15"
           >
             {chip.hex && (
               <span className="size-3 rounded-full border border-ink/15" style={{ backgroundColor: chip.hex }} aria-hidden />
             )}
             {chip.label}
-            <X className="size-3.5 text-muted" aria-hidden />
+            <X className="size-3.5" aria-hidden />
           </Link>
         </li>
       ))}
       {chips.length >= 2 && (
         <li>
-          <Link href={clearAll} scroll={false} className="inline-flex h-9 items-center px-2 text-sm text-muted underline underline-offset-4">
-            Quitar todo
+          <Link href={clearAll} scroll={false} className="inline-flex h-9 items-center px-2 text-sm text-muted underline underline-offset-4 hover:text-ink">
+            Limpiar filtros
           </Link>
         </li>
       )}

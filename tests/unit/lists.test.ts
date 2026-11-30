@@ -119,3 +119,23 @@ describe('listMessage', () => {
     );
   });
 });
+
+describe('eventos de Mi lista', () => {
+  it('showToast y openListSheet despachan sus eventos', async () => {
+    const { showToast, openListSheet, TOAST_EVENT, OPEN_LIST_EVENT } = await import('@/lib/saved-lists');
+    const target = new EventTarget();
+    const g = globalThis as unknown as { window?: unknown };
+    const prev = g.window;
+    g.window = target;
+    const seen: unknown[] = [];
+    target.addEventListener(TOAST_EVENT, (e) => seen.push((e as CustomEvent).detail));
+    target.addEventListener(OPEN_LIST_EVENT, () => seen.push('open'));
+    try {
+      showToast('Guardaste «Blusa»', 'list');
+      openListSheet();
+    } finally {
+      g.window = prev;
+    }
+    expect(seen).toEqual([{ message: 'Guardaste «Blusa»', action: 'list' }, 'open']);
+  });
+});

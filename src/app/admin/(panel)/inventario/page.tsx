@@ -190,6 +190,7 @@ export default async function InventoryPage(props: PageProps<'/admin/inventario'
                                 <span className="text-lg leading-tight font-medium tabular-nums">{v.stock_on_hand}</span>
                                 {v.stock_reserved > 0 && <span className="text-[0.6875rem] text-muted">{v.stock_reserved} apart.</span>}
                                 {avail === 0 && v.is_active && <Badge tone="soldout" className="mt-0.5 h-5 px-1.5 text-[0.625rem]">Agotada</Badge>}
+                                {avail > 0 && avail <= threshold && v.is_active && <Badge tone="warning" className="mt-0.5 h-5 px-1.5 text-[0.625rem]">Bajo stock</Badge>}
                                 <span className="mt-0.5 flex">
                                   <Link href={`/admin/movimientos?variante=${v.id}`} className="px-1 text-[0.6875rem] text-muted underline-offset-2 hover:underline">
                                     Historial

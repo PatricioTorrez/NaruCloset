@@ -129,3 +129,18 @@ export function listMessage(lines: MessageLine[], storeName = 'Naru Closet'): st
     `Total: ${formatPrice(total)}`,
   ].join('\n');
 }
+
+/** Abre el panel lateral de Mi lista (lo escucha `ListSheet`). */
+export const OPEN_LIST_EVENT = 'naru:open-list';
+/** Muestra un aviso breve (lo escucha `Toaster`). */
+export const TOAST_EVENT = 'naru:toast';
+export type ToastDetail = { message: string; action?: 'list' };
+
+export function openListSheet() {
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(OPEN_LIST_EVENT));
+}
+
+export function showToast(message: string, action?: 'list') {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(new CustomEvent<ToastDetail>(TOAST_EVENT, { detail: { message, action } }));
+}

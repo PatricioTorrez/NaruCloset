@@ -48,7 +48,20 @@ function buildRow(item: ListItem, product: CatalogItem, variants: ListVariant[])
 }
 
 /** «Mi lista»: prendas guardadas en este navegador, con precio y existencias al día, y envío en un solo WhatsApp. */
-export function MyList({ whatsapp, storeName }: { whatsapp: string | null; storeName: string }) {
+export function MyList({
+  whatsapp,
+  storeName,
+  layout = 'page',
+  onNavigate,
+}: {
+  whatsapp: string | null;
+  storeName: string;
+  /** "sheet": una sola columna para el panel lateral. */
+  layout?: 'page' | 'sheet';
+  /** Se llama al seguir un enlace (el panel lateral se cierra). */
+  onNavigate?: () => void;
+}) {
+  const sheet = layout === 'sheet';
   const { items: saved, ready } = useSavedList();
   const ids = [...new Set(saved.map((x) => x.productId))];
   const { items, variants, status, retry } = useListProducts(ids, true);
@@ -87,7 +100,11 @@ export function MyList({ whatsapp, storeName }: { whatsapp: string | null; store
       <EmptyState
         title="Tu lista está vacía"
         description="Toca el corazón de cualquier prenda para guardarla aquí y pedirla después en un solo mensaje."
-        action={<ButtonLink href="/catalogo">Ver catálogo</ButtonLink>}
+        action={
+          <ButtonLink href="/catalogo" onClick={onNavigate}>
+            Ver catálogo
+          </ButtonLink>
+        }
       />
     );
   }
@@ -98,11 +115,11 @@ export function MyList({ whatsapp, storeName }: { whatsapp: string | null; store
   const pending = rows.length - orderable.length;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
-      <ul className="flex flex-col divide-y divide-line rounded-lg border border-line bg-white">
+    <div className={cn('grid gap-8', !sheet && 'lg:grid-cols-[1fr_360px] lg:items-start', sheet && 'gap-5')}>
+      <ul className={cn('flex flex-col divide-y divide-line bg-white', !sheet && 'rounded-lg border border-line')}>
         {rows.map((r) => (
-          <li key={`${r.item.productId}-${r.item.colorId}-${r.item.sizeId}`} className="flex gap-4 p-4">
-            <Link href={`/producto/${r.product.slug}${r.item.colorId ? `?color=${r.item.colorId}` : ''}`} className="relative aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-md bg-subtle sm:w-24">
+          <li key={`${r.item.productId}-${r.item.colorId}-${r.item.sizeId}`} className={cn('flex gap-4', sheet ? 'py-4 first:pt-0' : 'p-4')}>
+            <Link href={`/producto/${r.product.slug}${r.item.colorId ? `?color=${r.item.colorId}` : ''}`} onClick={onNavigate} className="relative aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-md bg-subtle sm:w-24">
               {r.thumb ? (
                 <Image src={publicImageUrl(r.thumb)!} alt="" fill sizes="96px" className={cn('object-cover', r.state === 'out' && 'opacity-50')} />
               ) : (
@@ -112,7 +129,7 @@ export function MyList({ whatsapp, storeName }: { whatsapp: string | null; store
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <Link href={`/producto/${r.product.slug}${r.item.colorId ? `?color=${r.item.colorId}` : ''}`} className="font-medium hover:underline">
+                  <Link href={`/producto/${r.product.slug}${r.item.colorId ? `?color=${r.item.colorId}` : ''}`} onClick={onNavigate} className="font-medium hover:underline">
                     {r.product.name}
                   </Link>
                   {r.colorName && <p className="text-sm text-muted">{r.colorName}</p>}
@@ -155,8 +172,8 @@ export function MyList({ whatsapp, storeName }: { whatsapp: string | null; store
         ))}
       </ul>
 
-      <aside className="flex flex-col gap-4 rounded-lg border border-line bg-white p-5 lg:sticky lg:top-32">
-        <h2 className="font-display text-2xl">Resumen</h2>
+      <aside className={cn('flex flex-col gap-4', sheet ? 'rounded-lg bg-subtle p-4' : 'rounded-lg border border-line bg-white p-5 lg:sticky lg:top-32')}>
+        {!sheet && <h2 className="font-display text-2xl">Resumen</h2>}
         <dl className="flex flex-col gap-2 text-[0.9375rem]">
           <div className="flex justify-between">
             <dt className="text-muted">Prendas listas para pedir</dt>
@@ -187,7 +204,9 @@ export function MyList({ whatsapp, storeName }: { whatsapp: string | null; store
             Enviar mi lista por WhatsApp
           </a>
         ) : (
-          <ButtonLink href="/contacto">Contáctanos para apartar</ButtonLink>
+          <ButtonLink href="/contacto" onClick={onNavigate}>
+            Contáctanos para apartar
+          </ButtonLink>
         )}
         <p className="text-xs text-muted">
           Tu lista se guarda solo en este dispositivo. Al enviarla no se aparta nada: te confirmamos la disponibilidad por mensaje.

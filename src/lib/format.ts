@@ -78,3 +78,9 @@ export const MOVEMENT_LABEL = {
   manual_adjustment: 'Ajuste manual',
   admin_correction: 'Corrección administrativa',
 } as const;
+
+/** «Queda 1» / «Quedan N» cuando hay entre 1 y `threshold` piezas; si no, null. */
+export function lowStockLabel(stock: number, threshold: number): string | null {
+  if (stock <= 0 || stock > threshold) return null;
+  return stock === 1 ? 'Queda 1' : `Quedan ${stock}`;
+}

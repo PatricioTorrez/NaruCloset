@@ -52,6 +52,7 @@ El dueño aprobó el 2026-11-26 todas las recomendaciones de la auditoría ("Tú
 | D-035 | «Mi lista» y «Vistos recientemente» viven solo en el navegador (localStorage, máx. 30 y 12), sin cuentas ni datos de clientes en el servidor; precio y existencias se piden al sitio (`GET /api/productos`). Mi lista no aparta: arma un solo mensaje de WhatsApp con las prendas que tienen talla y existencias | 2026-11-29 |
 | D-036 | Joyería reutiliza lo existente: guía de tallas con unidad mm y plantillas (anillos, collares, pulseras), metal en «Material»; tallas de anillo 5–10 en el catálogo de tallas. Página «Regalos» con tres rangos fijos (hasta $300, $300–$600, más de $600) | 2026-11-29 |
 | D-037 | Los productos agotados se ocultan del catálogo (ajuste `show_sold_out_products`, pedido del dueño); su página sigue abierta con «Agotado», y Mi lista los sigue mostrando como agotados. Reemplaza el valor por defecto de D-005 | 2026-11-29 |
+| D-038 | Diseño editorial según la maqueta aprobada por el dueño (spec `docs/superpowers/specs/2026-11-30-maqueta-editorial-design.md`): encabezado de tres zonas, portada dividida con círculos de categorías debajo, Mi lista como panel lateral en escritorio, avisos al guardar, tarjetas del Resumen. Sin carrito ni cantidades: la «Bolsa» de la idea original se adaptó a Mi lista + WhatsApp | 2026-11-30 |
 | D-013 | Mantener los archivos MD de contexto (`PROJECT_CONTEXT`, `TASKS`, `DECISIONS`, `SESSION_LOG`) actualizados en cada sesión | 2026-11-26 |
 
 ## Decisiones técnicas de arquitectura

@@ -9,7 +9,6 @@ import { ProductGrid } from '@/components/public/product-card';
 import { getFilterOptions, getSettings, searchCatalog } from '@/lib/queries/catalog';
 import { publicImageUrl } from '@/lib/env';
 import { AUDIENCES, CategoryIcon } from '@/lib/icons';
-import { cn } from '@/lib/cn';
 
 export default function HomePage() {
   return (
@@ -27,7 +26,7 @@ function HomeSkeleton() {
           <Skeleton key={i} className="size-[67px] shrink-0 rounded-full" />
         ))}
       </div>
-      <Skeleton className="mt-4 aspect-[4/3] w-full rounded-2xl md:aspect-auto md:h-[min(calc(100dvh-220px),620px)]" />
+      <Skeleton className="mt-4 aspect-[4/3] w-full rounded-2xl md:aspect-auto md:h-[min(calc(100dvh-68px),600px)]" />
     </section>
   );
 }
@@ -39,22 +38,50 @@ async function HomeContent() {
     getFilterOptions(),
   ]);
 
-  const withImage = latest.items.filter((p) => p.primary_image);
-  const hero = withImage[0];
+  // La portada usa la prenda más reciente con foto.
+  const hero = latest.items.find((p) => p.primary_image);
   const heroSrc = publicImageUrl(hero?.primary_image);
-  // Mosaico: una prenda por categoría (las más recientes con foto).
-  const tiles = withImage
-    .slice(1)
-    .filter((p, i, arr) => arr.findIndex((x) => x.category_slug === p.category_slug) === i)
-    .slice(0, 4);
   const newArrivals = latest.items.filter((p) => p.is_new);
   const isEmpty = latest.total === 0;
 
   return (
     <>
+      {/* Portada editorial: texto a la izquierda, foto a la derecha */}
+      <section className="border-b border-line md:grid md:min-h-[min(calc(100dvh-68px),600px)] md:grid-cols-[1.1fr_0.9fr]">
+        <div className="relative aspect-[4/3] bg-subtle md:order-2 md:aspect-auto">
+          {heroSrc && hero ? (
+            <Link href={`/producto/${hero.slug}`} aria-label={`Ver ${hero.name}`}>
+              <Image src={heroSrc} alt={hero.primary_image_alt || hero.name} fill priority sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+            </Link>
+          ) : (
+            <div className="flex size-full items-center justify-center">
+              <LogoStacked className="scale-150 text-ink/40" />
+            </div>
+          )}
+        </div>
+        <div className="flex flex-col justify-center px-4 py-10 md:order-1 md:py-16 md:pr-12 md:pl-[max(1.5rem,calc((100vw-80rem)/2+2rem))]">
+          <p className="flex items-center gap-2.5 text-xs font-medium tracking-[0.18em] text-muted uppercase">
+            <span className="h-px w-6 bg-gold" aria-hidden />
+            {newArrivals.length > 0 ? 'Recién llegado' : settings.store_name}
+          </p>
+          <h1 className="font-display mt-4 max-w-[14ch] text-[clamp(2.5rem,5vw,4rem)] leading-[1.04] tracking-[-0.03em] text-balance">
+            {settings.slogan || settings.store_name}
+          </h1>
+          {settings.description && <p className="mt-4 max-w-[40ch] text-base text-muted">{settings.description}</p>}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href="/novedades" className="rounded-full!">
+              Ver novedades
+            </ButtonLink>
+            <ButtonLink href="/regalos" variant="secondary" className="rounded-full! border-gold! hover:bg-gold-soft!">
+              Joyería y regalos
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+
       {categories.length > 0 && (
-        <nav aria-label="Categorías" className="container-page pt-5">
-          <ul className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
+        <nav aria-label="Categorías" className="container-page pt-8">
+          <ul className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:justify-between md:gap-2 md:px-0">
             {categories.map((c) => (
               <li key={c.id} className="shrink-0">
                 <Link
@@ -73,67 +100,6 @@ async function HomeContent() {
           </ul>
         </nav>
       )}
-
-      {/* Portada en mosaico */}
-      <section
-        className={cn(
-          'container-page mt-4 grid grid-cols-2 gap-2.5 md:mt-6 md:gap-3',
-          // El mosaico se adapta a cuántas prendas con foto hay: 0 → portada sola; 1–2 → una columna; 3–4 → dos.
-          tiles.length === 0 ? 'md:grid-cols-1' : tiles.length <= 2 ? 'md:grid-cols-[2fr_1fr]' : 'md:grid-cols-[2fr_1fr_1fr]',
-          tiles.length === 1 ? 'md:grid-rows-1' : 'md:grid-rows-2',
-          tiles.length === 3 && '[&>a:last-child]:md:col-span-2',
-        )}
-      >
-        <div
-          className={cn(
-            'relative col-span-2 aspect-[4/3] overflow-hidden rounded-2xl bg-subtle/60 md:col-span-1 md:aspect-auto md:min-h-[min(calc(100dvh-220px),620px)]',
-            tiles.length > 1 && 'md:row-span-2',
-          )}
-        >
-          {heroSrc && hero ? (
-            <Link href={`/producto/${hero.slug}`} aria-label={`Ver ${hero.name}`}>
-              <Image src={heroSrc} alt={hero.primary_image_alt || hero.name} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-            </Link>
-          ) : (
-            <div className="flex size-full items-center justify-center">
-              <LogoStacked className="scale-150 text-ink/40" />
-            </div>
-          )}
-          <div className="absolute inset-x-3 bottom-3 flex flex-col gap-3 rounded-xl bg-white/92 p-4 backdrop-blur-sm md:inset-x-5 md:bottom-5 md:max-w-md md:p-6">
-            <h1 className="font-display text-[clamp(1.75rem,4.5vw,2.75rem)] leading-[1.02] tracking-[-0.02em] text-balance">
-              {settings.slogan || settings.store_name}
-            </h1>
-            {settings.description && <p className="hidden text-[0.9375rem] text-muted md:block">{settings.description}</p>}
-            <div className="flex flex-wrap gap-2">
-              <ButtonLink href="/novedades" size="sm" className="h-10 px-4">
-                Ver novedades
-              </ButtonLink>
-              <ButtonLink href="/catalogo" size="sm" variant="ghost" className="h-10 px-4">
-                Todo el catálogo
-              </ButtonLink>
-            </div>
-          </div>
-        </div>
-        {tiles.map((p) => (
-          <Link
-            key={p.id}
-            href={`/catalogo?categoria=${p.category_slug}`}
-            className={cn('group relative aspect-square overflow-hidden rounded-2xl bg-subtle/50 md:aspect-auto', tiles.length % 2 === 1 && 'max-md:last:col-span-2 max-md:last:aspect-[2/1]')}
-          >
-            <Image
-              src={publicImageUrl(p.primary_thumb ?? p.primary_image)!}
-              alt=""
-              fill
-              sizes="(min-width: 768px) 25vw, 50vw"
-              className="object-cover transition-transform duration-[400ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
-            />
-            <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[0.8125rem]">
-              <CategoryIcon icon={p.category_icon} className="size-4" />
-              {p.category_name}
-            </span>
-          </Link>
-        ))}
-      </section>
 
       {isEmpty ? (
         <EmptyState

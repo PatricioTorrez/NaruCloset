@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { publicImageUrl } from '@/lib/env';
-import { formatPrice, whatsappLink } from '@/lib/format';
+import { formatPrice, lowStockLabel, whatsappLink } from '@/lib/format';
 import { ProductPrice } from './product-card';
 import type { ProductDetail } from '@/lib/queries/catalog';
 import { FIT_LABEL } from '@/lib/size-guide';
@@ -218,13 +218,14 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
                 <SizeGuideDialog guide={product.sizeGuide} highlight={selectedSize?.name ?? null} />
               </div>
             )}
-            <div className="clear-both flex flex-wrap gap-2">
+            <div className="clear-both flex flex-wrap items-start gap-2">
               {sizes.map((s) => {
                 const exists = product.variants.some((v) => v.size.id === s.id && v.color.id === colorId);
                 const stock = stockOf(colorId, s.id);
                 const out = !exists || stock === 0;
+                const low = exists ? lowStockLabel(stock, lowStockThreshold) : null;
                 return (
-                  <label key={s.id} className="cursor-pointer">
+                  <label key={s.id} className="flex cursor-pointer flex-col items-center gap-1">
                     <input
                       type="radio"
                       name="size"
@@ -246,6 +247,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
                     >
                       {s.name}
                     </span>
+                    {low && <span className="text-[0.6875rem] leading-none text-gold-ink">{low}</span>}
                   </label>
                 );
               })}

@@ -43,3 +43,13 @@ describe('friendlyError', () => {
     expect(friendlyError({ message: 'algo raro' })).toMatch(/Ocurrió un error/);
   });
 });
+
+describe('lowStockLabel', () => {
+  it('solo avisa con 1 a umbral piezas', async () => {
+    const { lowStockLabel } = await import('@/lib/format');
+    expect(lowStockLabel(0, 2)).toBeNull();
+    expect(lowStockLabel(1, 2)).toBe('Queda 1');
+    expect(lowStockLabel(2, 2)).toBe('Quedan 2');
+    expect(lowStockLabel(3, 2)).toBeNull();
+  });
+});

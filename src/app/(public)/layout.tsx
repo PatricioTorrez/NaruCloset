@@ -2,10 +2,13 @@ import { Suspense } from 'react';
 import { SiteHeader, SiteHeaderStatic } from '@/components/public/site-header';
 import { SiteFooter } from '@/components/public/site-footer';
 import { MobileTabBar } from '@/components/public/mobile-tab-bar';
+import { ListSheet } from '@/components/public/list-sheet';
+import { Toaster } from '@/components/public/toaster';
 import { getSettings } from '@/lib/queries/catalog';
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
+  const whatsapp = settings.whatsapp_enabled && settings.whatsapp_number ? settings.whatsapp_number : null;
 
   return (
     <>
@@ -15,8 +18,8 @@ export default async function PublicLayout({ children }: { children: React.React
       >
         Saltar al contenido
       </a>
-      <Suspense fallback={<SiteHeaderStatic storeName={settings.store_name} instagram={settings.instagram_handle} />}>
-        <SiteHeader storeName={settings.store_name} instagram={settings.instagram_handle} />
+      <Suspense fallback={<SiteHeaderStatic storeName={settings.store_name} />}>
+        <SiteHeader storeName={settings.store_name} />
       </Suspense>
       <main id="contenido">{children}</main>
       {/* Espacio para la barra inferior del teléfono (pestañas 3.5rem; barra de producto 4.5rem + borde; 5rem deja margen). */}
@@ -26,6 +29,8 @@ export default async function PublicLayout({ children }: { children: React.React
       <Suspense>
         <MobileTabBar />
       </Suspense>
+      <ListSheet whatsapp={whatsapp} storeName={settings.store_name} />
+      <Toaster />
     </>
   );
 }

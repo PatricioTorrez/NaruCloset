@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). F
 
 ## [No publicado]
 
+### Cambiado — 2026-11-30 · Diseño editorial (maqueta aprobada)
+- Encabezado de escritorio en tres zonas: logo, secciones al centro y a la derecha solo Buscar (barra desplegable) y Mi lista. Instagram pasa al pie.
+- Portada editorial dividida (texto + foto de la prenda más reciente) con «Ver novedades» y «Joyería y regalos»; los círculos de categorías quedan debajo, en una sola fila.
+- Mi lista se abre como panel lateral en escritorio; la página `/mi-lista` sigue igual.
+- Aviso «Guardaste …» con «Ver lista» al guardar una prenda; contador oliva con animación.
+- Pastillas de filtros en oliva con «Limpiar filtros»; «Quedan N» bajo las tallas con pocas piezas; pie de página en columnas.
+- Panel: tarjetas de Resumen separadas (agotados y pocas existencias en dorado) y etiqueta «Bajo stock» en Inventario.
+
 ### Añadido — 2026-11-29 · Mi lista, joyería y nueva paleta
 - Nueva identidad de color: blanco y negro con verde oliva para acciones y dorado como detalle.
 - «Mi lista»: corazón en tarjetas y productos; página para elegir talla y enviar toda la lista en un solo mensaje de WhatsApp. Contador en el encabezado y en la barra del teléfono.

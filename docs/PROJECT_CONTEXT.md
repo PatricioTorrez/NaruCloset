@@ -1,7 +1,7 @@
 # Contexto del proyecto — Naru Closet
 
 > **Leer primero en cada sesión.** Fotografía breve del estado actual. Se actualiza al terminar cada sesión de trabajo.
-> Última actualización: 2026-11-29
+> Última actualización: 2026-11-30
 
 ## Qué es
 
@@ -12,6 +12,7 @@ Especificación completa: [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md) (fuente de verd
 
 ## Estado actual
 
+- **2026-11-30:** diseño editorial (D-038) según la maqueta aprobada: encabezado de tres zonas, portada dividida, Mi lista en panel lateral, avisos al guardar, tarjetas del Resumen. Verificado y con commit local; **falta autorizar push** y ver el Resumen con sesión del dueño.
 - **2026-11-29 (tarde):** nueva paleta blanco/negro + oliva + dorado (D-034); Mi lista, Vistos, galería con zoom, Material/Cuidado, Regalos, compartir, tallas y −% en tarjetas (D-035); Joyería con plantillas de guía y tallas de anillo (D-036; migración 11 aplicada); agotados ocultos (D-037); selector de color con muestras en el panel. Publicado con autorización (push 5ea8f54, 2026-11-30).
 - **2026-11-29:** guía de tallas + ajuste, filtro de precio, pastillas de filtros, filtros rápidos y barra fija móvil (D-032, D-033; migración 10). 20 productos **de prueba** (SKU `DEMO-`) siguen en la base y en el sitio en vivo (DEMO-01).
 - **Siguiente paso:** el dueño captura guías reales (con plantilla), material y cuidado; configurar WhatsApp para que Mi lista envíe; revisar QA-01; reseteo autorizado de los datos de prueba.

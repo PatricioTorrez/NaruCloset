@@ -4,6 +4,21 @@
 
 ---
 
+## 2026-11-30 — Sesión 4: diseño editorial
+
+**Hecho**
+- El dueño compartió una guía genérica de UI (con carrito). Se hizo una maqueta HTML adaptada (sin carrito: Bolsa → Mi lista + WhatsApp) y la aprobó.
+- Implementado D-038 (spec y plan en `docs/superpowers/`): encabezado de tres zonas con búsqueda desplegable, portada dividida, círculos debajo, Mi lista en panel lateral (`Dialog` variante `side`), `Toaster` por eventos de ventana (`showToast`, `openListSheet`), pastillas oliva, `lowStockLabel`, pie en columnas, tarjetas del Resumen y «Bajo stock» en Inventario.
+- Verificado: unit 46/46, typecheck, lint, build, E2E 61 ok (3 de QA-01); Chrome escritorio.
+
+**Pendiente**
+- Ver el Resumen del panel con sesión del dueño (no se inició sesión). Revisar en teléfono real. Push a `main` cuando el dueño lo autorice.
+
+**Notas**
+- `cn()` no resuelve conflictos de clases: para sobrescribir estilos de `Button` usar el modificador `!` de Tailwind 4 (`rounded-full!`).
+
+---
+
 ## 2026-11-29 — Sesión 3 (continuación): paleta, Mi lista y joyería
 
 **Hecho**

@@ -8,6 +8,7 @@ import { EmptyState } from '@/components/ui/misc';
 import { createClient } from '@/lib/supabase/server';
 import { getStoreTimezone } from '@/lib/queries/admin';
 import { formatDateTime, formatPrice, MOVEMENT_LABEL } from '@/lib/format';
+import { cn } from '@/lib/cn';
 
 // Panel: depende de la sesión en cada petición (sin navegación instantánea).
 export const instant = false;
@@ -62,13 +63,13 @@ export default async function DashboardPage() {
       />
 
       {/* Indicadores */}
-      <dl className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-4">
+      <dl className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label={`Ingresos ${DAYS} días`} value={formatPrice(d.revenue_period)} sub={`${d.sales_count_period} ventas`} />
         <Stat label="Unidades disponibles" value={d.units_available} sub={`${d.units_on_hand} en tienda`} />
         <Stat label="Productos activos" value={d.active_products} sub={`de ${d.total_products} en catálogo`} />
         <Stat label="Apartados abiertos" value={d.open_reservations} href="/admin/apartados" />
-        <Stat label="Agotados" value={d.sold_out_products} href="/admin/inventario?filtro=bajo" />
-        <Stat label="Pocas existencias" value={d.low_stock_products} href="/admin/inventario?filtro=bajo" />
+        <Stat label="Agotados" value={d.sold_out_products} href="/admin/inventario?filtro=bajo" alert={d.sold_out_products > 0} />
+        <Stat label="Pocas existencias" value={d.low_stock_products} href="/admin/inventario?filtro=bajo" alert={d.low_stock_products > 0} />
         <Stat label="Ventas registradas" value={d.sales_count} href="/admin/ventas" />
         <Stat label="Ingresos totales" value={formatPrice(d.revenue)} sub="neto de devoluciones" />
       </dl>
@@ -147,18 +148,36 @@ export default async function DashboardPage() {
   );
 }
 
-function Stat({ label, value, sub, href }: { label: string; value: string | number; sub?: string; href?: string }) {
+function Stat({
+  label,
+  value,
+  sub,
+  href,
+  alert = false,
+}: {
+  label: string;
+  value: string | number;
+  sub?: string;
+  href?: string;
+  /** Resalta en dorado (agotados, pocas existencias). */
+  alert?: boolean;
+}) {
   const content = (
     <>
-      <dt className="text-sm text-muted">{label}</dt>
-      <dd className="font-display mt-1 text-[1.75rem] leading-tight lining-nums tabular-nums">{value}</dd>
+      <dt className={cn('text-sm', alert ? 'text-gold-ink' : 'text-muted')}>{label}</dt>
+      <dd className={cn('mt-1 text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] lining-nums tabular-nums', alert && 'text-gold-ink')}>{value}</dd>
       {sub && <dd className="text-xs text-muted">{sub}</dd>}
     </>
   );
   return (
-    <div className="bg-white">
+    <div
+      className={cn(
+        'overflow-hidden rounded-xl border',
+        alert ? 'border-gold/50 bg-gold-soft' : 'border-line bg-white',
+      )}
+    >
       {href ? (
-        <Link href={href} className="block h-full p-4 transition-colors duration-150 hover:bg-canvas md:p-5">
+        <Link href={href} className={cn('block h-full p-4 transition-colors duration-150 md:p-5', alert ? 'hover:bg-gold-soft/60' : 'hover:bg-subtle/60')}>
           {content}
         </Link>
       ) : (
