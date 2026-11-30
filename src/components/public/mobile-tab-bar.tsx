@@ -12,9 +12,10 @@ const tabs = [
   { href: '/contacto', label: 'Contacto', Icon: MessageCircle },
 ];
 
-/** Barra inferior de navegación, solo en teléfono. */
+/** Barra inferior de navegación, solo en teléfono. En producto la reemplaza la barra de compra (D-033). */
 export function MobileTabBar() {
   const pathname = usePathname();
+  if (pathname.startsWith('/producto/')) return null;
   return (
     <nav
       aria-label="Navegación rápida"

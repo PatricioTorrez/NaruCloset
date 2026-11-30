@@ -11,6 +11,7 @@ import { ImagePlaceholder, ProductPrice } from './product-card';
 import type { ProductDetail } from '@/lib/queries/catalog';
 import { FIT_LABEL } from '@/lib/size-guide';
 import { SizeGuideDialog } from './size-guide-dialog';
+import { ProductStickyBar, type StickyState } from './product-sticky-bar';
 
 type Props = {
   product: ProductDetail;
@@ -92,8 +93,29 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
     .filter(Boolean)
     .join('\n');
 
+  // Barra fija del teléfono: misma lógica que el botón principal.
+  let sticky: StickyState;
+  if (!whatsapp) sticky = { kind: 'contact' };
+  else if (totalAvailable === 0) sticky = { kind: 'soldout' };
+  else if (variant && available > 0) sticky = { kind: 'order', href: whatsappLink(whatsapp, message) };
+  else sticky = { kind: 'choose', label: variant ? 'Elige otra talla' : 'Elige tu talla' };
+
+  const goToSizes = () => {
+    const fieldset = document.getElementById('talla');
+    if (!fieldset) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    fieldset.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    fieldset.querySelector<HTMLInputElement>('input:not(:disabled)')?.focus({ preventScroll: true });
+  };
+
   return (
     <div className="grid gap-8 md:grid-cols-[1.15fr_1fr] md:gap-12 lg:gap-16">
+      <ProductStickyBar
+        price={price}
+        regularPrice={onSale ? product.price : null}
+        state={sticky}
+        onChoose={goToSizes}
+      />
       {/* Galería: en teléfono foto + miniaturas; en pantallas anchas, fotos apiladas */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-col gap-3 md:hidden">
@@ -299,7 +321,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
               href={whatsappLink(whatsapp, message)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-espresso px-6 font-medium text-white transition-colors duration-200 hover:bg-[#433c38] active:scale-[0.98]"
+              className="hidden h-12 items-center justify-center gap-2 rounded-md bg-espresso px-6 font-medium text-white transition-colors duration-200 hover:bg-[#433c38] active:scale-[0.98] md:inline-flex"
             >
               <MessageCircle className="size-5" />
               Pedir por WhatsApp
@@ -308,7 +330,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
             <button
               type="button"
               disabled
-              className="inline-flex h-12 items-center justify-center rounded-md bg-espresso/40 px-6 font-medium text-white"
+              className="hidden h-12 items-center justify-center rounded-md bg-espresso/40 px-6 font-medium text-white md:inline-flex"
             >
               {totalAvailable === 0 || (variant && available === 0) ? 'Sin existencias' : 'Elige color y talla'}
             </button>

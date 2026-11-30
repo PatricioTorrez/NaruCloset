@@ -31,6 +31,41 @@ test.describe('sitio público', () => {
     await expect(page.getByText('Sin resultados')).toBeVisible();
   });
 
+  test('los filtros aplicados aparecen como pastillas y se quitan', async ({ page }) => {
+    await page.goto('/catalogo?disponible=1&min=100&max=5000&orden=price_asc');
+    const chips = page.getByRole('list', { name: 'Filtros aplicados' });
+    await expect(chips.getByRole('link', { name: 'Quitar filtro: $100 – $5,000' })).toBeVisible();
+    await chips.getByRole('link', { name: 'Quitar filtro: Disponible' }).click();
+    await expect(page).toHaveURL(/min=100/);
+    await expect(page).not.toHaveURL(/disponible=1/);
+    await expect(page).toHaveURL(/orden=price_asc/);
+  });
+
+  test('producto: barra fija solo en teléfono y sin pestañas', async ({ page }, testInfo) => {
+    await page.goto('/catalogo');
+    const first = page.locator('a[href^="/producto/"]').first();
+    test.skip((await first.count()) === 0, 'No hay productos visibles para probar.');
+    await page.goto((await first.getAttribute('href'))!);
+    const bar = page.getByTestId('product-sticky-bar');
+    if (testInfo.project.name === 'movil') {
+      await expect(bar).toBeVisible();
+      await expect(page.getByRole('navigation', { name: 'Navegación rápida' })).toHaveCount(0);
+      // La barra no tapa el pie: al final de la página el pie queda por encima de ella.
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      const footer = await page.locator('footer').boundingBox();
+      const barBox = await bar.boundingBox();
+      expect(footer && barBox && footer.y + footer.height <= barBox.y + 1).toBeTruthy();
+    } else {
+      await expect(bar).toBeHidden();
+    }
+  });
+
+  test('en el catálogo del teléfono siguen las pestañas', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'movil', 'Solo teléfono.');
+    await page.goto('/catalogo');
+    await expect(page.getByRole('navigation', { name: 'Navegación rápida' })).toBeVisible();
+  });
+
   test('robots y sitemap', async ({ request }) => {
     const robots = await (await request.get('/robots.txt')).text();
     expect(robots).toContain('Disallow: /admin');
