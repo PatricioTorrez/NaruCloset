@@ -5,7 +5,7 @@ import { z } from 'zod';
  * Se guarda como JSONB en categories.size_guide / products.size_guide.
  */
 export type SizeGuide = {
-  unit: 'cm' | 'in';
+  unit: 'cm' | 'in' | 'mm';
   sizes: string[];
   rows: { label: string; values: (number | null)[] }[];
   note: string | null;
@@ -15,7 +15,7 @@ export type ProductFit = 'loose' | 'regular' | 'fitted';
 
 export const FIT_LABEL: Record<ProductFit, string> = { loose: 'Holgado', regular: 'Regular', fitted: 'Ajustado' };
 
-export const UNIT_LABEL: Record<SizeGuide['unit'], string> = { cm: 'cm', in: 'pulgadas' };
+export const UNIT_LABEL: Record<SizeGuide['unit'], string> = { cm: 'cm', in: 'pulgadas', mm: 'mm' };
 
 const measure = z
   .number({ error: 'Escriba un número.' })
@@ -27,7 +27,7 @@ const measure = z
 
 export const sizeGuideSchema = z
   .object({
-    unit: z.enum(['cm', 'in']),
+    unit: z.enum(['cm', 'in', 'mm']),
     sizes: z
       .array(z.string().trim().min(1).max(20))
       .min(1, 'Elija al menos una talla.')
