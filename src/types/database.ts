@@ -23,6 +23,7 @@ export type Database = {
           id: string
           is_active: boolean
           name: string
+          size_guide: Json | null
           slug: string
           sort_order: number
           updated_at: string
@@ -34,6 +35,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           name: string
+          size_guide?: Json | null
           slug: string
           sort_order?: number
           updated_at?: string
@@ -45,6 +47,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           name?: string
+          size_guide?: Json | null
           slug?: string
           sort_order?: number
           updated_at?: string
@@ -346,6 +349,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           description: string | null
+          fit: Database["public"]["Enums"]["product_fit"] | null
           id: string
           is_active: boolean
           is_featured: boolean
@@ -353,6 +357,7 @@ export type Database = {
           name: string
           price: number
           sale_price: number | null
+          size_guide: Json | null
           slug: string
           updated_at: string
         }
@@ -363,6 +368,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          fit?: Database["public"]["Enums"]["product_fit"] | null
           id?: string
           is_active?: boolean
           is_featured?: boolean
@@ -370,6 +376,7 @@ export type Database = {
           name: string
           price: number
           sale_price?: number | null
+          size_guide?: Json | null
           slug: string
           updated_at?: string
         }
@@ -380,6 +387,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          fit?: Database["public"]["Enums"]["product_fit"] | null
           id?: string
           is_active?: boolean
           is_featured?: boolean
@@ -387,6 +395,7 @@ export type Database = {
           name?: string
           price?: number
           sale_price?: number | null
+          size_guide?: Json | null
           slug?: string
           updated_at?: string
         }
@@ -980,6 +989,8 @@ export type Database = {
           p_only_available?: boolean
           p_only_featured?: boolean
           p_only_new?: boolean
+          p_price_max?: number
+          p_price_min?: number
           p_search?: string
           p_size_ids?: string[]
           p_sort?: string
@@ -1073,6 +1084,7 @@ export type Database = {
         | "admin_correction"
       payment_method: "cash" | "transfer" | "card" | "other"
       product_audience: "women" | "men" | "unisex"
+      product_fit: "loose" | "regular" | "fitted"
       reservation_status:
         | "pending"
         | "confirmed"
@@ -1220,6 +1232,7 @@ export const Constants = {
       ],
       payment_method: ["cash", "transfer", "card", "other"],
       product_audience: ["women", "men", "unisex"],
+      product_fit: ["loose", "regular", "fitted"],
       reservation_status: [
         "pending",
         "confirmed",

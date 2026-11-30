@@ -13,7 +13,8 @@ select is(
 select is(pg_temp.on_hand('00000000-0000-4000-f000-000000000001'), 3, 'la primera talla queda en 3');
 select is(pg_temp.on_hand('00000000-0000-4000-f000-000000000002'), 4, 'la segunda talla queda en 4');
 select is(
-  (select count(*)::int from public.inventory_movements where reason = 'Conteo físico'),
+  (select count(*)::int from public.inventory_movements where reason = 'Conteo físico'
+     and variant_id in ('00000000-0000-4000-f000-000000000001', '00000000-0000-4000-f000-000000000002')),
   2, 'cada talla deja su movimiento con el motivo'
 );
 
