@@ -74,6 +74,8 @@ export const productSchema = z
       .enum(['', 'loose', 'regular', 'fitted'], { error: 'Ajuste inválido.' })
       .optional()
       .transform((v) => (v ? v : null)),
+    material: optionalText(200),
+    care: optionalText(500),
   })
   .refine((p) => p.sale_price === null || p.sale_price < p.price, {
     path: ['sale_price'],

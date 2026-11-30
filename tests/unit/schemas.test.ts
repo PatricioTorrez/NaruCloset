@@ -35,6 +35,15 @@ describe('productSchema (datos tal como llegan del FormData)', () => {
     expect(productSchema.safeParse({ ...base, fit: 'xl' }).success).toBe(false);
   });
 
+  it('material y cuidado son opcionales: vacío → null y con límite de largo', () => {
+    const empty = productSchema.safeParse({ ...base, material: '', care: '  ' });
+    expect(empty.success && empty.data.material).toBeNull();
+    expect(empty.success && empty.data.care).toBeNull();
+    const ok = productSchema.safeParse({ ...base, material: ' Plata .925 ' });
+    expect(ok.success && ok.data.material).toBe('Plata .925');
+    expect(productSchema.safeParse({ ...base, material: 'x'.repeat(201) }).success).toBe(false);
+  });
+
   it('rechaza slugs con mayúsculas o espacios y precios en cero', () => {
     expect(productSchema.safeParse({ ...base, slug: 'Sudadera Básica' }).success).toBe(false);
     expect(productSchema.safeParse({ ...base, price: '0' }).success).toBe(false);

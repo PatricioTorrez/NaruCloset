@@ -3,7 +3,8 @@
 /* eslint-disable @next/next/no-img-element -- vistas previas locales (blob:) antes de subir */
 import type { Dispatch, SetStateAction } from 'react';
 import { ImagePlus, Plus, Trash2, X } from 'lucide-react';
-import { Input, Select } from '@/components/ui/form';
+import { Input } from '@/components/ui/form';
+import { ColorSelect } from '@/components/admin/color-select';
 import { Button } from '@/components/ui/button';
 
 export type ColorRow = {
@@ -70,28 +71,26 @@ export function ColorRowsEditor({
 
             <div className="grid gap-3 sm:grid-cols-[1fr_180px]">
               {row.mode === 'existing' ? (
-                <label className="flex flex-col gap-1.5 text-sm font-medium">
-                  Color
-                  <Select
+                <div className="flex flex-col gap-1.5 text-sm font-medium">
+                  <span>Color</span>
+                  <ColorSelect
+                    aria-label={`Color ${index + 1}`}
                     value={row.colorId}
-                    onChange={(e) =>
-                      e.target.value === '__new'
-                        ? update(row.key, { mode: 'new', colorId: '' })
-                        : update(row.key, { colorId: e.target.value })
+                    onChange={(v) =>
+                      v === '__new' ? update(row.key, { mode: 'new', colorId: '' }) : update(row.key, { colorId: v })
                     }
                     disabled={disabled}
-                  >
-                    <option value="" disabled>
-                      Elija un color
-                    </option>
-                    {colors.map((c) => (
-                      <option key={c.id} value={c.id} disabled={taken.has(c.id) && c.id !== row.colorId}>
-                        {c.name}
-                      </option>
-                    ))}
-                    <option value="__new">+ Otro color…</option>
-                  </Select>
-                </label>
+                    options={[
+                      ...colors.map((c) => ({
+                        value: c.id,
+                        label: c.name,
+                        hex: c.hex,
+                        disabled: taken.has(c.id) && c.id !== row.colorId,
+                      })),
+                      { value: '__new', label: '+ Otro color…' },
+                    ]}
+                  />
+                </div>
               ) : (
                 <div className="flex flex-col gap-1.5">
                   <span className="text-sm font-medium">Color nuevo</span>

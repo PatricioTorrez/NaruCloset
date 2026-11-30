@@ -5,6 +5,7 @@ import { Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Field, FormMessage, Input, Select } from '@/components/ui/form';
 import { sizeGuideSchema, UNIT_LABEL, type SizeGuide } from '@/lib/size-guide';
+import { SIZE_GUIDE_TEMPLATES } from '@/lib/size-guide-templates';
 import type { ActionResult } from '@/lib/errors';
 import { cn } from '@/lib/cn';
 
@@ -39,8 +40,9 @@ export function SizeGuideEditor({
   onRemove?: () => Promise<ActionResult>;
   saveLabel?: string;
 }) {
-  // Tallas del catálogo + las de la guía que ya no existan (para no perder datos).
-  const allSizes = [...sizes.map((s) => s.name), ...(initial?.sizes ?? []).filter((n) => !sizes.some((s) => s.name === n))];
+  // Tallas del catálogo + las de la guía o plantilla que no estén en él (para no perder datos).
+  const [extraSizes, setExtraSizes] = useState<string[]>(() => (initial?.sizes ?? []).filter((n) => !sizes.some((s) => s.name === n)));
+  const allSizes = [...sizes.map((s) => s.name), ...extraSizes];
   const [unit, setUnit] = useState<SizeGuide['unit']>(initial?.unit ?? 'cm');
   const [selected, setSelected] = useState<string[]>(initial?.sizes ?? []);
   const [rows, setRows] = useState<Row[]>(() => toRows(initial));
@@ -58,6 +60,17 @@ export function SizeGuideEditor({
     setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...patch } : r)));
     setMessage(null);
   };
+
+  function applyTemplate(id: string) {
+    const t = SIZE_GUIDE_TEMPLATES.find((x) => x.id === id);
+    if (!t) return;
+    setUnit(t.guide.unit);
+    setExtraSizes((prev) => [...prev, ...t.guide.sizes.filter((n) => !sizes.some((s) => s.name === n) && !prev.includes(n))]);
+    setSelected(t.guide.sizes);
+    setRows(toRows(t.guide));
+    setNote(t.guide.note ?? '');
+    setMessage({ tone: 'success', text: `Plantilla «${t.label}» aplicada. Revisa las medidas y guarda.` });
+  }
 
   async function run(action: () => Promise<ActionResult>) {
     setPending(true);
@@ -89,12 +102,25 @@ export function SizeGuideEditor({
 
   return (
     <div className="flex flex-col gap-5">
-      <Field label="Unidad" htmlFor="sg-unit">
-        <Select id="sg-unit" value={unit} onChange={(e) => setUnit(e.target.value as SizeGuide['unit'])}>
-          <option value="cm">{UNIT_LABEL.cm}</option>
-          <option value="in">{UNIT_LABEL.in}</option>
-        </Select>
-      </Field>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Usar plantilla" htmlFor="sg-template" optional hint="Reemplaza la tabla de abajo; no se guarda hasta que presiones Guardar.">
+          <Select id="sg-template" value="" onChange={(e) => applyTemplate(e.target.value)}>
+            <option value="">Elegir plantilla…</option>
+            {SIZE_GUIDE_TEMPLATES.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.label}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label="Unidad" htmlFor="sg-unit">
+          <Select id="sg-unit" value={unit} onChange={(e) => setUnit(e.target.value as SizeGuide['unit'])}>
+            <option value="cm">{UNIT_LABEL.cm}</option>
+            <option value="mm">{UNIT_LABEL.mm}</option>
+            <option value="in">{UNIT_LABEL.in}</option>
+          </Select>
+        </Field>
+      </div>
 
       <fieldset>
         <legend className="mb-2 text-sm font-medium">Tallas incluidas</legend>
@@ -159,7 +185,7 @@ export function SizeGuideEditor({
                       onClick={() => setRows((rs) => (rs.length > 1 ? rs.filter((x) => x.key !== r.key) : rs))}
                       disabled={rows.length === 1}
                       aria-label={`Quitar la medida ${r.label || i + 1}`}
-                      className="inline-flex size-11 items-center justify-center rounded-md text-muted hover:bg-canvas disabled:opacity-30"
+                      className="inline-flex size-11 items-center justify-center rounded-md text-muted hover:bg-subtle disabled:opacity-30"
                     >
                       <X className="size-4" />
                     </button>

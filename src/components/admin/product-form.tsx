@@ -23,6 +23,8 @@ type Product = {
   sale_price: number | null;
   is_new: boolean;
   fit?: ProductFit | null;
+  material?: string | null;
+  care?: string | null;
 };
 
 type FieldErrors = Record<string, string[] | undefined>;
@@ -206,6 +208,12 @@ export function ProductForm({
         </Field>
         <Field label="Descripción" htmlFor="description" optional error={err('description')} className="md:col-span-2">
           <Textarea id="description" name="description" defaultValue={product?.description ?? ''} maxLength={5000} rows={5} />
+        </Field>
+        <Field label="Material" htmlFor="material" optional error={err('material')} hint="Composición o metal. Ej.: «Algodón 100 %», «Plata .925».">
+          <Input id="material" name="material" defaultValue={product?.material ?? ''} maxLength={200} />
+        </Field>
+        <Field label="Cuidado" htmlFor="care" optional error={err('care')} hint="Ej.: «Lavar en frío, no usar secadora».">
+          <Input id="care" name="care" defaultValue={product?.care ?? ''} maxLength={500} />
         </Field>
       </div>
 

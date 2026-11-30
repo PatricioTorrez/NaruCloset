@@ -13,6 +13,7 @@ import {
 import { uploadProductImage } from '@/lib/images/upload';
 import { publicImageUrl } from '@/lib/env';
 import { FormMessage } from '@/components/ui/form';
+import { ColorSelect } from '@/components/admin/color-select';
 import { Badge } from '@/components/ui/misc';
 import { ConfirmAction } from '@/components/ui/confirm';
 
@@ -40,7 +41,7 @@ export function ImageManager({
   productId: string;
   productName: string;
   images: Img[];
-  colors: { id: string; name: string }[];
+  colors: { id: string; name: string; hex?: string }[];
   /** Color con el que se etiquetan las fotos nuevas (null = generales). */
   uploadColorId?: string | null;
   inputId?: string;
@@ -151,21 +152,16 @@ export function ImageManager({
                 />
               </div>
               {colors.length > 0 && (
-                <label className="flex flex-col gap-1 text-xs text-muted">
+                <div className="flex flex-col gap-1 text-xs text-muted">
                   Color de la foto
-                  <select
-                    defaultValue={img.color_id ?? ''}
-                    onChange={(e) => run(() => updateProductImage(img.id, { color_id: e.target.value || null }))}
-                    className="h-9 rounded-md border border-line bg-white px-2 text-sm text-ink"
-                  >
-                    <option value="">Todos los colores</option>
-                    {colors.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                  <ColorSelect
+                    size="sm"
+                    aria-label="Color de la foto"
+                    value={img.color_id ?? ''}
+                    onChange={(v) => run(() => updateProductImage(img.id, { color_id: v || null }))}
+                    options={[{ value: '', label: 'Todos los colores' }, ...colors.map((c) => ({ value: c.id, label: c.name, hex: c.hex }))]}
+                  />
+                </div>
               )}
             </li>
           ))}
