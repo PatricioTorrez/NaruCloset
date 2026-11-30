@@ -4,6 +4,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). F
 
 ## [No publicado]
 
+### Datos — 2026-11-30
+- Se borraron todos los productos de prueba con sus fotos e historial; el catálogo queda vacío y listo para productos reales.
+
 ### Cambiado — 2026-11-30 · Logotipo oficial
 - El logotipo de la marca (gato + «Naru») reemplaza al provisional en el encabezado, el pie, el panel, la página 404, el ícono de la pestaña (también `favicon.ico`), el ícono del iPhone y la imagen para compartir en redes.
 

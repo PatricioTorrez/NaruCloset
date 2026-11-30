@@ -10,7 +10,6 @@
 - [ ] F5-V — Probar entradas, ventas, devoluciones y apartados desde la interfaz con los primeros productos reales.
 - [ ] F6-V — Revisión en teléfono real; Lighthouse; decidir hosting (D-001). E2E Playwright ya corre (Chromium instalado 2026-11-29).
 - [ ] QA-01 — E2E «producto inexistente… no se indexa» falla en los 3 tamaños: el navegador ve 2 metas `robots noindex` (el HTML del servidor trae 1). No lo causó UX-01; revisar.
-- [ ] DEMO-01 — Quitar los 20 productos de prueba (SKU `DEMO-`) y sus 51 fotos antes de operar en serio: requiere reseteo autorizado (historial inmutable).
 
 ## Bloqueadas
 
@@ -23,6 +22,8 @@ _(ninguna)_
 - [ ] F6-05 — Guía de despliegue y despliegue (requiere decisión D-001 y autorización).
 
 ## Finalizadas
+
+- [x] DEMO-01 — Reseteo autorizado por el dueño: borrados los 23 productos (20 `DEMO-` y 3 de prueba del dueño), 167 variantes, 55 fotos (110 archivos), 148 movimientos y 6 entradas, con `scripts/reset-catalog.mjs` (simulación + `--apply`). Se conservan 13 categorías, 11 colores, 13 tallas, configuración y owner. pgTAP 88/88; sitio en vivo vacío (2026-11-30)
 
 - [x] BRAND-01 — Logotipo oficial en sitio, panel, íconos y OG (D-040). Check OK, E2E 61 ok (3 de QA-01); revisado en Chrome y generadas las imágenes de ícono y OG (2026-11-30)
 

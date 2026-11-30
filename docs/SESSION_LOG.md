@@ -23,6 +23,9 @@
 **Hecho (4.ª parte)**
 - Se quitó la franja de texto a pedido del dueño. Logotipo oficial (D-040): copias recortadas en `public/brand`, `icon.svg`, `apple-icon.tsx`, OG con el logo completo; `favicon.ico` regenerado con la N de la marca (PNG incrustado), porque algunos navegadores y Google lo piden directamente. Verificado en vivo tras el push: íconos, logo e imagen para redes responden 200.
 
+**Hecho (5.ª parte)**
+- DEMO-01 (D-041): base de producción sin productos, fotos ni historial; catálogo base, configuración y owner intactos. Sitio en vivo muestra «El catálogo se está preparando».
+
 **Notas**
 - Tailwind 4 solo emite `@keyframes` de `@theme` si alguna variable `--animate-*` los usa. Y el servidor de desarrollo puede quedarse con CSS viejo tras agregar una utilidad nueva: confirmar contra `npm run build` antes de depurar.
 - El morph tarjeta → producto solo ocurre si la ficha ya está en caché del cliente (la ficha suspende por el slug dinámico); en la primera visita se ve la entrada «slide-up». Para tenerlo siempre haría falta `generateStaticParams` (no se hizo).
