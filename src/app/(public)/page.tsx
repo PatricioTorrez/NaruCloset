@@ -177,21 +177,16 @@ async function HomeContent() {
               Mira las prendas, revisa tallas, colores y disponibilidad, y escríbenos para apartar o coordinar la
               entrega.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <ButtonLink href="/nosotros" variant="secondary">
-                Conoce la marca
+            {settings.instagram_handle && (
+              <ButtonLink
+                href={`https://instagram.com/${settings.instagram_handle}`}
+                variant="secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Síguenos en Instagram
               </ButtonLink>
-              {settings.instagram_handle && (
-                <ButtonLink
-                  href={`https://instagram.com/${settings.instagram_handle}`}
-                  variant="ghost"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Síguenos en Instagram
-                </ButtonLink>
-              )}
-            </div>
+            )}
           </div>
         </div>
       </section>

@@ -4,6 +4,33 @@
 
 ---
 
+## 2026-11-29 — Sesión 3: datos de prueba
+
+**Hecho**
+- A pedido del dueño, `scripts/seed-demo.mjs` cargó en la base (la misma de producción) **20 productos de prueba**: 5 novedades, 4 destacados, 4 con promoción, 2 con precio propio por color, 137 variantes con existencias (522 piezas) y algunas tallas agotadas. Las existencias entraron con `register_stock_entry` como owner (2 entradas, proveedor «Proveedor de prueba»).
+- Marcas para limpiarlos: SKU con prefijo `DEMO-` y notas de entrada «Datos de prueba (seed-demo)». Los productos no tienen fotos.
+
+- `scripts/seed-demo-images.mjs` generó y subió **51 fotos de prueba** (una por color): ilustraciones de estudio con la silueta de cada prenda en su color exacto, hechas con sharp (dependencia transitiva de Next, sin agregar paquetes). Se descartaron fotos libres de Openverse/Flickr: salían personas reales, muñecos y colores que no coincidían. `--preview <carpeta>` genera solo archivos locales.
+
+- Se quitó «Conoce la marca» y «marca de ropa» del sitio (D-031): Naru Closet revende, pero el sitio no lo dice.
+- Investigación de UX (Baymard, Amazon, Shein, Liverpool, Zara/H&M, Pandora) y propuesta priorizada. El dueño eligió 1, 2, 3 y 6.
+- Diseño `docs/superpowers/specs/2026-11-29-tallas-filtros-barra-design.md` y plan `docs/superpowers/plans/2026-11-29-tallas-filtros-barra.md`, aprobados.
+- Migración 10 (ajuste, `size_guide` en categorías y productos, `p_price_min`/`p_price_max` en `catalog_products`) probada en transacción y aplicada con autorización. La prueba pgTAP de `adjust_stock_many` contaba movimientos reales: se acotó a sus variantes.
+- Panel: editor de guía en Categorías, «Medidas propias» y «Ajuste» en Producto. Público: guía con talla resaltada, ajuste, precio, pastillas, filtros rápidos, barra fija móvil (oculta las pestañas en producto).
+- Verificado: unit 31/31, pgTAP 78/78, build OK, E2E 46 ok contra el build de producción. En Chrome se guardó una guía de prueba en Blusas, se vio en el sitio y se quitó (0 guías en la base).
+
+**Pendiente**
+- Push a `main` (pedir autorización: Vercel despliega desde `main`).
+- QA-01: E2E de «producto inexistente» ve 2 metas noindex en el navegador (no es de este cambio).
+- Borrarlos antes de operar en serio: el historial de movimientos es inmutable, así que habrá que hacer un reseteo autorizado (ver la conversación sobre los niveles de reseteo).
+
+**Notas**
+- El servidor de desarrollo no registró la nueva server action hasta reiniciarlo ("Cannot read properties of undefined (reading 'apply')"). Si una acción nueva falla así en dev, reiniciar `npm run dev`.
+- `npx supabase db push` en modo agente exige `--yes` explícito: usarlo solo tras la autorización del dueño.
+- Las escrituras directas a la base no invalidan la caché del catálogo (`updateTag` solo corre en las acciones del panel). Si no aparecen cambios, reiniciar `npm run dev` o editar cualquier producto en el panel.
+
+---
+
 ## 2026-11-27 — Sesión 2: colores por producto, inventario con ojo y rediseño público
 
 **Hecho**

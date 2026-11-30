@@ -1,23 +1,26 @@
 # Contexto del proyecto — Naru Closet
 
 > **Leer primero en cada sesión.** Fotografía breve del estado actual. Se actualiza al terminar cada sesión de trabajo.
-> Última actualización: 2026-11-27
+> Última actualización: 2026-11-29
 
 ## Qué es
 
-Catálogo web público + panel administrativo privado para **Naru Closet**, marca de ropa para mujer y hombre, venta local, promoción por Instagram, contacto opcional por WhatsApp.
+Catálogo web público + panel administrativo privado para **Naru Closet**, tienda de ropa para mujer y hombre (revende; el sitio no lo dice ni la llama «marca», D-031), venta local, promoción por Instagram, contacto opcional por WhatsApp.
 **No** es una tienda con carrito/checkout/pagos en línea.
 
 Especificación completa: [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md) (fuente de verdad de requisitos).
 
 ## Estado actual
 
+- **2026-11-29:** guía de tallas + ajuste, filtro de precio, pastillas de filtros, filtros rápidos y barra fija móvil (D-032, D-033; migración 10 aplicada). 20 productos **de prueba** cargados (SKU `DEMO-`) con ilustraciones; hay que quitarlos antes de operar (DEMO-01). Commits locales; **falta autorizar el push**.
+- **Siguiente paso:** el dueño captura las guías de tallas reales en Categorías; revisar QA-01; siguiente lote de UX (lista «Mi lista» por WhatsApp, vistos recientemente).
+
 - **Rediseño 2026-11-27 implementado** (D-023…D-027): colores por producto con precio y fotos, inventario con ojo de visibilidad, íconos, Inicio B + Producto A. Pruebas y build en verde; **falta revisión visual en navegador**.
 - **Fases 2–4 completas y verificadas** contra Supabase en la nube (proyecto `yohrwgppkxonwzefiryh`, us-west-2).
 - **Fase 5:** lógica verificada (53 pruebas pgTAP + concurrencia); falta probarla desde la interfaz con productos reales.
 - **Fase 6:** SEO y seguridad listos; faltan Lighthouse, prueba en teléfono, E2E (descarga de Chromium no autorizada) y hosting (D-001).
 - **Owner del panel:** creado (perfil activo). Registro público desactivado en Supabase.
-- **Base de datos:** 8 migraciones. Sin productos reales todavía (2 de prueba del dueño); catálogo precargado de categorías, tallas y colores.
+- **Base de datos:** 10 migraciones. Sin productos reales todavía (2 de prueba del dueño); catálogo precargado de categorías, tallas y colores.
 - **Repositorio:** commits directos a `main` (D-015).
 
 ## Stack previsto

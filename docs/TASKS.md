@@ -8,7 +8,9 @@
 
 - [ ] R1-V — Rediseño 2026-11-27: verificado en Chrome (escritorio) de punta a punta con un producto de prueba (archivado después). **Falta revisarlo en teléfono y tablet**: Chrome no permitió angostar la ventana.
 - [ ] F5-V — Probar entradas, ventas, devoluciones y apartados desde la interfaz con los primeros productos reales.
-- [ ] F6-V — Revisión en teléfono real; Lighthouse; E2E Playwright (pendiente autorizar descarga de Chromium); decidir hosting (D-001).
+- [ ] F6-V — Revisión en teléfono real; Lighthouse; decidir hosting (D-001). E2E Playwright ya corre (Chromium instalado 2026-11-29).
+- [ ] QA-01 — E2E «producto inexistente… no se indexa» falla en los 3 tamaños: el navegador ve 2 metas `robots noindex` (el HTML del servidor trae 1). No lo causó UX-01; revisar.
+- [ ] DEMO-01 — Quitar los 20 productos de prueba (SKU `DEMO-`) y sus 51 fotos antes de operar en serio: requiere reseteo autorizado (historial inmutable).
 
 ## Bloqueadas
 
@@ -22,6 +24,10 @@ _(ninguna)_
 - [ ] D-014 — Decidir tono de rosa para texto (opcional).
 
 ## Finalizadas
+
+- [x] UX-01 — Guía de tallas por categoría con reemplazo por producto + ajuste (migración 10), filtro de precio, pastillas de filtros aplicados, filtros rápidos móviles y barra fija de producto en móvil. Unit 31/31, pgTAP 78/78, E2E 46 ok (3 fallas de QA-01, ajenas), build OK; verificado en Chrome y capturas móviles (2026-11-29)
+- [x] DATA-01 — 20 productos de prueba (`scripts/seed-demo.mjs`) y 51 ilustraciones de estudio (`scripts/seed-demo-images.mjs`) (2026-11-29)
+- [x] COPY-01 — Quitado «Conoce la marca»; Nosotros dice «tienda de ropa» (D-031) (2026-11-29)
 
 - [x] R1-02 — Inventario: «Editar existencias» por color (owner, varias tallas en una operación con motivo; migración 9 `adjust_stock_many`) y botón para quitar un producto sin existencias (elimina o archiva si tiene historial). pgTAP 70/70; probado en Chrome (2026-11-27)
 - [x] R1-01 — Migración 8 aplicada: `product_colors` (precio opcional por color), `categories.icon`, precio vigente por color, catálogo público con colores; 12 categorías, 7 tallas y 10 colores precargados. pgTAP 63/63 (2026-11-27)

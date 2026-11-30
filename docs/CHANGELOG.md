@@ -4,6 +4,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). F
 
 ## [No publicado]
 
+### Añadido — 2026-11-29 · Tallas y filtros
+- Guía de tallas: tabla de medidas por categoría (editable en Categorías) que cada producto puede reemplazar; enlace «Guía de tallas» junto a la talla, con la talla elegida resaltada.
+- Ajuste por producto (holgado, regular o ajustado) mostrado junto a la talla.
+- Filtro por precio (desde / hasta), pastillas de filtros aplicados con «Quitar todo» y filtros rápidos en el teléfono (Talla, Precio, Disponible).
+- En el teléfono, la página de producto tiene una barra fija con el precio y «Pedir por WhatsApp».
+- Se quitó «Conoce la marca» del inicio.
+
 ### Cambiado — 2026-11-27 · Colores, inventario y rediseño
 - Un producto puede tener varios colores, cada uno con sus fotos y su propio precio opcional.
 - Nuevo producto: categorías y colecciones con ícono, fotos por color en el mismo formulario; se quitaron "Visible" y "Destacar".

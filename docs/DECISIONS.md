@@ -44,6 +44,9 @@ El dueño aprobó el 2026-11-26 todas las recomendaciones de la auditoría ("Tú
 | D-028 | Inventario: el owner corrige existencias de varias tallas a la vez con `adjust_stock_many` (todo o nada, motivo obligatorio); reemplaza el botón «Ajustar» por talla | 2026-11-27 |
 | D-029 | Un producto sin piezas ni apartados muestra «Quitar»: se elimina si nunca tuvo movimientos; si los tuvo, se archiva | 2026-11-27 |
 | D-030 | En el sitio público, la píldora «Todo» lleva al inicio (botón visible para volver) | 2026-11-27 |
+| D-031 | Naru Closet revende ropa, pero el sitio no lo dice ni la presenta como «marca»: se quitó «Conoce la marca» del inicio y el texto por defecto de Nosotros dice «tienda de ropa» | 2026-11-29 |
+| D-032 | Guía de tallas como JSONB en `categories.size_guide` y `products.size_guide` (la del producto reemplaza a la de la categoría); ajuste por producto (holgado/regular/ajustado). Sin guía, no hay enlace: nunca medidas inventadas | 2026-11-29 |
+| D-033 | En teléfono, la página de producto muestra una barra fija con precio y «Pedir por WhatsApp» (o «Contáctanos») en lugar de la barra de pestañas | 2026-11-29 |
 | D-013 | Mantener los archivos MD de contexto (`PROJECT_CONTEXT`, `TASKS`, `DECISIONS`, `SESSION_LOG`) actualizados en cada sesión | 2026-11-26 |
 
 ## Decisiones técnicas de arquitectura

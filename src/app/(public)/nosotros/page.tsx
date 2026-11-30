@@ -26,7 +26,7 @@ export default async function AboutPage() {
             <LogoStacked />
             <p className="max-w-[52ch] text-muted">
               {settings.description ??
-                `${settings.store_name} es una marca de ropa para mujer y hombre con un estilo cotidiano, cálido y versátil.`}
+                `${settings.store_name} es una tienda de ropa para mujer y hombre con un estilo cotidiano, cálido y versátil.`}
             </p>
           </div>
         )}

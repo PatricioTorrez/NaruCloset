@@ -1,6 +1,6 @@
 # CLAUDE.md — Naru Closet
 
-Catálogo web público + panel administrativo para la marca de ropa Naru Closet. No es una tienda con carrito ni pagos en línea.
+Catálogo web público + panel administrativo para la tienda de ropa Naru Closet. Naru Closet revende ropa (no es una marca propia), pero el sitio nunca debe decirlo: no presentarla como marca ni como revendedora. No es una tienda con carrito ni pagos en línea.
 Requisitos completos: `docs/PROJECT_BRIEF.md`.
 
 ## Protocolo de contexto (obligatorio)
