@@ -27,6 +27,14 @@ describe('productSchema (datos tal como llegan del FormData)', () => {
     if (!r.success) expect(r.error.issues[0].path).toEqual(['sale_price']);
   });
 
+  it('el ajuste es opcional: vacío → null, valores válidos pasan y otros se rechazan', () => {
+    const empty = productSchema.safeParse({ ...base, fit: '' });
+    expect(empty.success && empty.data.fit).toBeNull();
+    const loose = productSchema.safeParse({ ...base, fit: 'loose' });
+    expect(loose.success && loose.data.fit).toBe('loose');
+    expect(productSchema.safeParse({ ...base, fit: 'xl' }).success).toBe(false);
+  });
+
   it('rechaza slugs con mayúsculas o espacios y precios en cero', () => {
     expect(productSchema.safeParse({ ...base, slug: 'Sudadera Básica' }).success).toBe(false);
     expect(productSchema.safeParse({ ...base, price: '0' }).success).toBe(false);

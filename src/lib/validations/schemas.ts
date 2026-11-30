@@ -70,6 +70,10 @@ export const productSchema = z
       .optional()
       .transform((v) => (v === '' || v === undefined || v === null || v === 0 ? null : v)),
     is_new: checkbox,
+    fit: z
+      .enum(['', 'loose', 'regular', 'fitted'], { error: 'Ajuste inválido.' })
+      .optional()
+      .transform((v) => (v ? v : null)),
   })
   .refine((p) => p.sale_price === null || p.sale_price < p.price, {
     path: ['sale_price'],

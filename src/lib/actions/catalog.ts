@@ -16,6 +16,7 @@ import {
   variantsCreateSchema,
 } from '@/lib/validations/schemas';
 import { STORAGE_BUCKET } from '@/lib/env';
+import { sizeGuideSchema, type SizeGuide } from '@/lib/size-guide';
 
 const formObject = (fd: FormData) => Object.fromEntries(fd.entries());
 
@@ -48,6 +49,41 @@ export async function deleteCategory(id: string): Promise<ActionResult> {
   }
   refreshCatalog();
   return { ok: true, message: 'Categoría eliminada.' };
+}
+
+// ───────────────────────── Guías de tallas ─────────────────────────
+/** Guarda (o quita, con null) la guía de tallas de una categoría o de un producto. */
+export async function saveSizeGuide(
+  target: 'category' | 'product',
+  id: string,
+  guide: SizeGuide | null,
+): Promise<ActionResult> {
+  if (!(await actionAdmin())) return NOT_AUTHORIZED;
+  const parsedId = uuid.safeParse(id);
+  if (!parsedId.success || (target !== 'category' && target !== 'product')) return { ok: false, error: 'Datos inválidos.' };
+  let value: SizeGuide | null = null;
+  if (guide !== null) {
+    const parsed = sizeGuideSchema.safeParse(guide);
+    if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? 'Revise la guía de tallas.' };
+    value = parsed.data;
+  }
+
+  const supabase = await createClient();
+  if (target === 'category') {
+    const { error } = await supabase.from('categories').update({ size_guide: value }).eq('id', parsedId.data);
+    if (error) return { ok: false, error: friendlyError(error) };
+    refreshCatalog();
+  } else {
+    const { data, error } = await supabase
+      .from('products')
+      .update({ size_guide: value })
+      .eq('id', parsedId.data)
+      .select('slug')
+      .single();
+    if (error) return { ok: false, error: friendlyError(error) };
+    refreshCatalog(data.slug);
+  }
+  return { ok: true, message: value ? 'Guía de tallas guardada.' : 'Guía de tallas quitada.' };
 }
 
 // ───────────────────────── Colores y tallas ─────────────────────────
