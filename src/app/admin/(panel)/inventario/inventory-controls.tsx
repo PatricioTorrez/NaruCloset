@@ -312,7 +312,7 @@ export function EditStockButton({
                   }}
                   className={cn(
                     'h-8 rounded-full border px-3 text-sm transition-colors duration-150',
-                    reason === r ? 'border-olive bg-olive text-white' : 'border-line hover:border-stone',
+                    reason === r ? 'border-forest bg-forest text-white' : 'border-line hover:border-stone',
                   )}
                 >
                   {r}

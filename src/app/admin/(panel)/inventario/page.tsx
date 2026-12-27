@@ -101,7 +101,7 @@ export default async function InventoryPage(props: PageProps<'/admin/inventario'
         <label htmlFor="q" className="sr-only">Buscar</label>
         <input id="q" name="q" defaultValue={q} placeholder="Producto, categoría o color" className="h-11 w-full max-w-xs rounded-md border border-line bg-white px-3.5 focus:border-ink focus:outline-none" />
         {onlyLow && <input type="hidden" name="filtro" value="bajo" />}
-        <Link href={onlyLow ? '/admin/inventario' : '/admin/inventario?filtro=bajo'} className={'inline-flex h-9 items-center rounded-md px-3 text-sm ' + (onlyLow ? 'bg-olive text-white' : 'border border-line bg-white hover:border-stone')}>
+        <Link href={onlyLow ? '/admin/inventario' : '/admin/inventario?filtro=bajo'} className={'inline-flex h-9 items-center rounded-md px-3 text-sm ' + (onlyLow ? 'bg-forest text-white' : 'border border-line bg-white hover:border-stone')}>
           Pocas existencias (≤ {threshold})
         </Link>
       </form>
@@ -125,7 +125,7 @@ export default async function InventoryPage(props: PageProps<'/admin/inventario'
                   <div className="relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-sm bg-subtle/50">
                     {p.thumb && <Image src={p.thumb} alt="" fill sizes="56px" className="object-cover" />}
                   </div>
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 basis-[calc(100%-4.5rem)] sm:basis-0">
                     <Link href={`/admin/productos/${p.id}`} className="font-medium hover:underline">
                       {p.name}
                     </Link>
@@ -181,7 +181,7 @@ export default async function InventoryPage(props: PageProps<'/admin/inventario'
                                     : avail === 0
                                       ? 'border-line bg-canvas text-muted'
                                       : avail <= threshold
-                                        ? 'border-gold bg-gold-soft'
+                                        ? 'border-terra bg-terra-soft'
                                         : 'border-line',
                                 )}
                                 title={!v.is_active ? 'Talla inactiva' : undefined}

@@ -120,7 +120,7 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
               <div className="max-w-[60ch] whitespace-pre-line text-[0.9375rem] text-muted">{product.description}</div>
             )}
             {(product.material || product.care) && (
-              <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-md bg-subtle px-4 py-3 text-[0.9375rem]">
+              <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-lg bg-sage-soft px-5 py-4 text-[0.9375rem]">
                 {product.material && (
                   <>
                     <dt className="font-medium">Material</dt>
@@ -162,7 +162,7 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
 
       {related.length > 0 && (
         <section className="mt-16 md:mt-24" aria-labelledby="relacionados">
-          <h2 id="relacionados" className="font-display mb-6 text-3xl">
+          <h2 id="relacionados" className="font-display mb-5 text-[1.75rem] md:text-4xl">
             También te puede gustar
           </h2>
           <ProductGrid products={related} />
@@ -177,7 +177,7 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
 function ProductSkeleton() {
   return (
     <div className="grid gap-8 md:grid-cols-[1.15fr_1fr] md:gap-12">
-      <Skeleton className="aspect-[4/5] w-full rounded-sm" />
+      <Skeleton className="aspect-[4/5] w-full rounded-xl" />
       <div className="flex flex-col gap-4">
         <Skeleton className="h-10 w-3/4" />
         <Skeleton className="h-6 w-24" />

@@ -116,7 +116,7 @@ export function MyList({
 
   return (
     <div className={cn('grid gap-8', !sheet && 'lg:grid-cols-[1fr_360px] lg:items-start', sheet && 'gap-5')}>
-      <ul className={cn('flex flex-col divide-y divide-line bg-white', !sheet && 'rounded-lg border border-line')}>
+      <ul className={cn('flex flex-col divide-y divide-line bg-white', !sheet && 'rounded-2xl border border-line')}>
         {rows.map((r) => (
           <li key={`${r.item.productId}-${r.item.colorId}-${r.item.sizeId}`} className={cn('flex gap-4', sheet ? 'py-4 first:pt-0' : 'p-4')}>
             <Link href={`/producto/${r.product.slug}${r.item.colorId ? `?color=${r.item.colorId}` : ''}`} onClick={onNavigate} className="relative aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-md bg-subtle sm:w-24">
@@ -155,9 +155,9 @@ export function MyList({
                     </select>
                   </label>
                 )}
-                {r.state === 'choose' && <span className="text-sm text-gold-ink">Elige tu talla</span>}
+                {r.state === 'choose' && <span className="text-sm text-terra-ink">Elige tu talla</span>}
                 {r.state === 'size-out' && <span className="text-sm text-danger">Esta talla se agotó</span>}
-                {r.state === 'out' && <span className="rounded-sm bg-danger-soft px-2 py-1 text-xs font-medium text-danger">Agotado</span>}
+                {r.state === 'out' && <span className="rounded-sm bg-ink px-2 py-1 text-xs font-medium text-white">Agotado</span>}
                 <button
                   type="button"
                   onClick={() => removeFromList(r.item)}
@@ -172,7 +172,7 @@ export function MyList({
         ))}
       </ul>
 
-      <aside className={cn('flex flex-col gap-4', sheet ? 'rounded-lg bg-subtle p-4' : 'rounded-lg border border-line bg-white p-5 lg:sticky lg:top-32')}>
+      <aside className={cn('flex flex-col gap-4', sheet ? 'rounded-lg bg-sage-soft p-4' : 'rounded-2xl bg-sage-soft p-5 md:p-6 lg:sticky lg:top-32')}>
         {!sheet && <h2 className="font-display text-2xl">Resumen</h2>}
         <dl className="flex flex-col gap-2 text-[0.9375rem]">
           <div className="flex justify-between">
@@ -185,7 +185,7 @@ export function MyList({
           </div>
         </dl>
         {pending > 0 && (
-          <p className="rounded-md border border-gold bg-gold-soft px-3 py-2 text-sm text-gold-ink">
+          <p className="rounded-md bg-terra-soft px-3 py-2 text-sm text-terra-ink">
             {pending === 1 ? '1 prenda necesita' : `${pending} prendas necesitan`} talla o ya no tiene existencias; no se incluye en el mensaje.
           </p>
         )}
@@ -197,7 +197,7 @@ export function MyList({
             rel="noopener noreferrer"
             className={cn(
               'inline-flex h-12 items-center justify-center gap-2 rounded-md px-6 font-medium transition-colors duration-200',
-              lines.length > 0 ? 'bg-olive text-white hover:bg-olive-hover active:scale-[0.98]' : 'pointer-events-none bg-subtle text-muted',
+              lines.length > 0 ? 'bg-forest text-white hover:bg-forest-hover active:scale-[0.98]' : 'pointer-events-none bg-white text-muted',
             )}
           >
             <MessageCircle className="size-5" aria-hidden />

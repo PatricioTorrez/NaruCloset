@@ -6,6 +6,9 @@
 
 ## En curso
 
+- [ ] RD-02 — Rediseño D-042: commit y push a `main` autorizados por el dueño (2026-12-26). Revisar el despliegue y el sitio en vivo.
+- [ ] DEMO-02 — Retirar los 20 productos de prueba (SKU `DEMO-`, 137 variantes, 51 fotos, 2 entradas) antes de promocionar el sitio. `scripts/reset-catalog.mjs` borra **todos** los productos: si ya hay reales, no usarlo. Requiere autorización.
+- [ ] RD-03 — El dueño mencionó una imagen de referencia que no llegó a la sesión: comparar con ella cuando la comparta.
 - [ ] R1-V — Rediseño 2026-11-27: verificado en Chrome (escritorio) de punta a punta con un producto de prueba (archivado después). **Falta revisarlo en teléfono y tablet**: Chrome no permitió angostar la ventana.
 - [ ] F5-V — Probar entradas, ventas, devoluciones y apartados desde la interfaz con los primeros productos reales.
 - [ ] F6-V — Revisión en teléfono real; Lighthouse; decidir hosting (D-001). E2E Playwright ya corre (Chromium instalado 2026-11-29).
@@ -19,9 +22,17 @@ _(ninguna)_
 
 - [ ] F5-01…F5-05 (verificación de interfaz) — Ver "En curso". Implementado y cubierto por pgTAP.
 - [ ] F6-02 — Rendimiento (Lighthouse).
+- [ ] MWG-04 — Opcional: `[...x].sort()` → `toSorted()` en 5 lugares (solo limpieza).
 - [ ] F6-05 — Guía de despliegue y despliegue (requiere decisión D-001 y autorización).
 
 ## Finalizadas
+
+- [x] DATA-02 — Productos de prueba cargados de nuevo a pedido del dueño (D-043) con `seed-demo.mjs` y `seed-demo-images.mjs`; logotipo completo en el encabezado. Check OK, E2E 61 ok, 2 omitidas, 3 de QA-01; sin desbordes a 1440, 820, 390 y 320 px (2026-12-26)
+
+- [x] RD-01 — Rediseño integral D-042 en sitio y panel: tokens, encabezado, portada (con y sin fotos), categorías, tarjetas, colecciones, regalos, franja de beneficios, pie, catálogo, ficha, Mi lista, Nosotros, Contacto y panel. Check OK (unit 46/46), E2E 55 ok, 8 omitidas, 3 de QA-01; pantallas públicas sin desbordes a 1440, 820, 390 y 320 px y panel a 1440 y 390 px con datos simulados locales; mensajes de WhatsApp de ficha y lista correctos (2026-12-26)
+- [x] RD-04 — Desbordes en teléfono corregidos (aparecían con productos cargados): catálogo, Resumen del panel y puntos de color de la tarjeta (2026-12-26)
+
+- [x] MWG-01…MWG-03 — Prioridad de la foto de portada (y `priority` → `preload`), fondo sin desplazamiento con diálogos abiertos y botón de pausa en la portada. Check OK, unit 46/46, E2E 55 ok, 8 omitidas, 3 de QA-01; pausa probada en Chromium móvil y escritorio, y fondo fijo en escritorio, con una página temporal ya borrada (2026-12-26)
 
 - [x] DEMO-01 — Reseteo autorizado por el dueño: borrados los 23 productos (20 `DEMO-` y 3 de prueba del dueño), 167 variantes, 55 fotos (110 archivos), 148 movimientos y 6 entradas, con `scripts/reset-catalog.mjs` (simulación + `--apply`). Se conservan 13 categorías, 11 colores, 13 tallas, configuración y owner. pgTAP 88/88; sitio en vivo vacío (2026-11-30)
 

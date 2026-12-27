@@ -13,7 +13,7 @@ export function Logo({ className, name = 'Naru Closet', priority = false }: { cl
       alt={name}
       width={776}
       height={332}
-      priority={priority}
+      preload={priority}
       className={cn('h-9 w-auto select-none', className)}
       draggable={false}
     />
@@ -21,13 +21,14 @@ export function Logo({ className, name = 'Naru Closet', priority = false }: { cl
 }
 
 /** Versión completa: gato + «Naru» + «CLOSET». */
-export function LogoStacked({ className, name = 'Naru Closet' }: { className?: string; name?: string }) {
+export function LogoStacked({ className, name = 'Naru Closet', priority = false }: { className?: string; name?: string; priority?: boolean }) {
   return (
     <Image
       src="/brand/naru-logo.svg"
       alt={name}
       width={776}
       height={398}
+      preload={priority}
       className={cn('h-24 w-auto select-none', className)}
       draggable={false}
     />

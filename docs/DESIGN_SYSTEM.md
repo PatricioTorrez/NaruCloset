@@ -1,97 +1,105 @@
 # Sistema de diseño — Naru Closet
 
-> Identidad (D-034, 2026-11-29): base estricta **blanco + negro** (~75–80 % del área), **verde oliva** como acento principal (acción, estado activo, disponibilidad) y **dorado** como detalle editorial (promociones, destacados, cápsulas). Reemplaza al «Warm Minimalism» original.
+> Identidad (D-042, 2026-12-26, pedida por el dueño): **editorial de moda contemporánea + minimalismo orgánico + elegancia natural**. Marfil y superficies claras de base; salvia, pistache y verde bosque identifican a la tienda sin saturar; dorado y terracota solo como acento. Reemplaza a D-034 (blanco, oliva y dorado).
 > La identidad no se modifica sin autorización del dueño. Tokens en `src/app/globals.css`.
 
 ## 1. Sistema de color y tokens
 
+Reparto orientativo: marfil y claros 45 %, salvia y pistache 20 %, negro suave 15 %, bosque 10 %, beige 7 %, dorado 2 %, terracota 1 %.
+
 | Token (Tailwind) | Hex | Uso |
 |---|---|---|
-| `canvas` | #FFFFFF | Fondo de páginas públicas, fichas, modales |
-| `white` | #FFFFFF | Tarjetas y superficies |
-| `subtle` | #F6F6F4 | Superficies secundarias, filas, barras, lienzo del panel, marcador de foto |
-| `ink` | #0A0A0A | Texto principal, encabezados, bordes de alto contraste, selección de talla/color |
-| `muted` | #5C5C57 | Texto secundario |
-| `line` | #E5E5E0 | Divisores y bordes |
-| `stone` | #A3A39C | Bordes en hover y punteados |
-| `olive` / `olive-hover` / `olive-soft` | #4A6B53 / #3A5541 / #EEF3EF | CTA principal (WhatsApp, Guardar), filtros y pestañas activas, «Novedad», disponible |
-| `gold` / `gold-hover` / `gold-soft` | #C5A059 / #AE8B46 / #FAF6EE | Bordes, íconos y fondos de promoción/destacado; punto del logotipo; «Últimas piezas» |
-| `gold-ink` | #7A5C1E | Texto dorado legible (sobre `gold-soft` o blanco) |
-| `danger` / `danger-soft` | #B42318 / #FEF3F2 | Error, agotado, cancelado |
-| `success` | #4A6B53 | Igual a oliva |
+| `canvas` | #F7F3E9 | Marfil: fondo de página en sitio y panel |
+| `white` | #FFFDF8 | Blanco cálido: tarjetas, campos, diálogos, menú del panel, texto sobre bosque |
+| `subtle` | #EFE8D9 | Beige: superficies secundarias, bloque de Regalos |
+| `ink` | #20221E | Texto, íconos, «Agotado» |
+| `muted` | #5D5F54 | Texto secundario |
+| `line` / `stone` | #E0D8C6 / #8C8878 | Divisores / bordes en hover |
+| `forest` / `forest-hover` | #294333 / #1E3326 | Botón principal, navegación y selección activas, pie, disponible (`success`) |
+| `sage` / `sage-soft` | #87977A / #E6EADC | Franja de beneficios y formas / bloques claros, estados activos |
+| `pistachio` | #C3CDA5 | Fondos secundarios y formas orgánicas |
+| `gold` / `gold-soft` / `gold-ink` | #C5A15A / #F6EDD8 / #76591F | Estrellas, líneas y bordes de regalos / fondo / texto dorado legible |
+| `terra` / `terra-soft` / `terra-ink` | #C98268 / #F7E6DD / #8A4630 | Corazón guardado y últimas piezas / promociones y avisos no críticos / su texto |
+| `danger` / `danger-soft` | #B42318 / #FCEBE8 | Error, cancelado |
 
 ### Contraste (WCAG 2.x, calculado)
 
 | Combinación | Razón | Uso permitido |
 |---|---|---|
-| ink sobre blanco | 19.8 | Todo |
-| muted sobre blanco / subtle | 6.6 / 6.1 | Texto secundario |
-| blanco sobre olive | 6.0 | Botones |
-| olive sobre olive-soft | 5.3 | Etiquetas |
-| gold-ink sobre gold-soft | 5.7 | Etiquetas de promoción |
-| ink sobre gold | 8.1 | Texto sobre dorado sólido |
-| **gold sobre blanco** | **2.5 ✗** | **Nunca texto**: solo bordes, íconos ≥ 24 px y fondos |
-| danger sobre danger-soft | 6.2 | Errores, agotado |
+| ink sobre canvas / pistachio / sage | 14.5 / 9.6 / 5.1 | Todo |
+| muted sobre canvas / subtle / sage-soft | 5.9 / 5.3 / 5.3 | Texto secundario |
+| blanco sobre forest | 10.8 | Botones, pie |
+| forest sobre sage-soft / pistachio | 8.8 / 6.5 | Texto e íconos |
+| terra-ink sobre terra-soft | 5.8 | Etiquetas y avisos |
+| gold-ink sobre gold-soft | 5.6 | Texto dorado |
+| **blanco sobre sage** | **3.1 ✗** | **Nunca texto**: sobre salvia va ink |
+| **gold, sage o terra sobre canvas** | **≤ 3.1 ✗** | **Nunca texto**: solo formas, líneas y detalles |
 
 ## 2. Tienda (cliente)
 
-- **Encabezado y navegación:** fondo blanco, texto e íconos en ink; la sección activa se marca con subrayado oliva de 2 px.
-- **Categorías y filtros:** pastillas blancas con borde `line`; seleccionado = relleno oliva con texto blanco. Radios y casillas en oliva.
-- **Tarjeta de producto:** foto sobre fondo claro; nombre y precio en ink (Playfair para títulos editoriales, DM Sans para precio, tallas y SKU). Etiquetas: «Novedad» olive-soft + olive; «Promoción» gold-soft + borde gold + texto gold-ink; «Agotado» danger-soft + danger. Favorito: trazo ink en reposo, relleno dorado al guardar.
-- **Botones:** principal (Pedir por WhatsApp, Enviar mi lista) sólido oliva con hover más oscuro; secundario (Guía de tallas, Filtrar, Limpiar) blanco con borde ink; especial (Regalos) borde dorado con texto ink.
-- **Mi lista** (equivalente al carrito, sin pagos): prendas con miniatura, talla, color y precio en ink sobre blanco; total y botón oliva; avisos especiales en gold-soft con borde gold.
-- **Disponibilidad:** punto oliva (disponible), dorado (últimas piezas), rojo (agotado), siempre con texto.
+- **Encabezado:** marfil, logo a la izquierda, secciones al centro, búsqueda y Mi lista. Sección activa en bosque con subrayado; en teléfono, fondo salvia claro.
+- **Portada:** texto a un lado y fotografía al otro, en un marco con la esquina superior izquierda muy curva, sobre formas pistache y salvia. Sin fotografías: `HeroEmpty`, un perchero dibujado con los íconos de categoría.
+- **Categorías:** círculos salvia claro con ícono bosque; pistache al pasar el mouse.
+- **Tarjeta de producto:** foto 4:5 con radio 14, sin caja. «Novedad» bosque sólido; descuento terracota; «Agotado» negro. Corazón relleno terracota al guardar.
+- **Colecciones:** foto de la prenda más reciente de cada una; sin foto, superficie de color con su ícono.
+- **Páginas interiores:** `PageHeading` (bloque salvia claro con curva y rama).
+- **Filtros:** barra lateral en escritorio, hoja inferior en teléfono; seleccionado en bosque.
+- **Disponibilidad:** punto bosque (disponible), terracota (últimas piezas), rojo (agotado), siempre con texto.
+- **Franja y pie:** `BenefitsStrip` en salvia, borde ondulado y pie bosque.
 
 ## 3. Panel de administración
 
-- Lienzo `subtle` (#F6F6F4); barra lateral blanca con borde `line`; encabezados en ink.
-- Ítem activo del menú: fondo olive-soft, texto ink, barra izquierda e ícono oliva.
-- KPIs: tarjetas blancas con borde `line`, cifra grande en ink con `tabular-nums`; tendencia positiva oliva; meta o destacado dorado.
-- Tablas: filas de 48–56 px, números a la derecha; estados con etiquetas: publicado/en existencia (olive-soft + olive), destacado/pendiente (gold-soft + gold-ink), borrador/oculto (subtle + ink), error/cancelado (danger-soft + danger).
-- Formularios: campos blancos con borde `line`, foco ink, etiquetas arriba y ayuda breve. Selecciones de opción (motivos, íconos, tallas de la guía) en oliva.
+- Lienzo marfil, menú y superficies `white`, bordes `line`. Sin adornos (salvo el acceso).
+- Menú activo: fondo salvia claro, texto e ícono bosque.
+- Indicadores que requieren atención (agotados, pocas existencias): terracota suave.
+- Etiquetas: completado = salvia claro; confirmado = pistache; pendiente, devuelto = terracota suave; **cancelado = rojo sólido; agotado = negro**; oculto, vencido = beige.
+- En teléfono las tablas son tarjetas.
 
 ## 4. Lista de coherencia visual
 
-- [ ] ¿El blanco y el negro dominan (~80 %)? El oliva marca acción/estado; el dorado, solo detalle.
-- [ ] ¿Ningún texto pequeño en dorado sobre blanco?
-- [ ] ¿Cada estado de color va acompañado de texto (nunca solo color)?
-- [ ] ¿Hover, focus-visible (anillo ink 2 px), disabled, carga (esqueleto) y vacío definidos?
-- [ ] ¿Objetivos táctiles ≥ 44 × 44 px y filtros que no tapan el catálogo?
-- [ ] ¿Un solo botón principal oliva por vista?
+- [ ] ¿Domina el marfil y el verde identifica sin saturar?
+- [ ] ¿Dorado y terracota son detalles, nunca superficies grandes?
+- [ ] ¿Ningún texto en dorado, salvia o terracota puros, ni blanco sobre salvia?
+- [ ] ¿Uno o dos adornos por bloque como máximo?
+- [ ] ¿Cada estado de color va acompañado de texto?
+- [ ] ¿Hover, focus-visible, disabled, carga y vacío definidos?
+- [ ] ¿Objetivos táctiles principales ≥ 44 × 44 px?
+- [ ] ¿Un solo botón principal por vista?
 
 ## 5. Tipografía
 
-Fuentes autoalojadas con `next/font/google`: **Playfair Display** (titulares editoriales) y **DM Sans** (interfaz, productos, precios, botones).
+Fuentes autoalojadas con `next/font/google`: **Playfair Display** (títulos y mensajes editoriales) y **DM Sans** (todo lo demás).
 
-| Estilo | Fuente | Tamaño móvil → escritorio | Peso | Interlineado |
-|---|---|---|---|---|
-| Display (hero) | Playfair | 40 → 64 px | 500 | 1.05 |
-| H1 | Playfair | 32 → 48 px | 500 | 1.1 |
-| H2 | Playfair | 24 → 32 px | 500 | 1.2 |
-| H3 | DM Sans | 18 → 20 px | 500 | 1.3 |
-| Cuerpo | DM Sans | 16 px | 400 | 1.6 |
-| Pequeño | DM Sans | 14 px | 400 | 1.5 |
-| Etiqueta / overline | DM Sans | 12 px, mayúsculas, tracking 0.12em | 500 | 1.4 |
-| Precio | DM Sans | 16 → 18 px, `tabular-nums` | 500 | — |
+| Estilo | Fuente | Tamaño móvil → escritorio | Peso |
+|---|---|---|---|
+| Portada | Playfair | 40 → 68 px | 500 |
+| Título de página | Playfair | 32 → 52 px | 500 |
+| Título de sección | Playfair | 28 → 36 px | 500 |
+| Título de filtro, pie y diálogo | Playfair | 18 → 24 px | 500 |
+| Cuerpo | DM Sans | 16 px | 400 |
+| Tarjeta, navegación | DM Sans | 15 px | 400–500 |
+| Etiqueta | DM Sans | 12 px, sin mayúsculas forzadas | 500 |
 
 ## 6. Espaciado, rejilla y forma
 
-- Escala de 8 px (más 4 px para ajustes finos): 4, 8, 16, 24, 32, 48, 64, 96, 128.
-- Contenedor máximo de 1280 px; márgenes laterales de 16 px (móvil), 24 px (tablet) y 32 px (escritorio).
-- Rejilla de productos: 2 columnas en móvil, 3 en tablet y 4 en escritorio; separación de 16 a 24 px.
-- Fotos de producto en **4:5** (`aspect-[4/5]`, `object-cover`). Las fotos originales no se deforman; si no hay foto, se muestra un marcador `subtle` con el logotipo.
-- Radios: 8 px (inputs, botones), 12 px (tarjetas, diálogos). Las fotos de producto de la rejilla llevan un radio mínimo o ninguno, por estética editorial.
-- Sombras: casi ninguna. Bordes `border` de 1 px; los elementos flotantes (menús, diálogos) usan como máximo `0 8px 24px rgb(10 10 10 / 0.08)`.
+- Escala de 8 px (más 4 px para ajustes finos).
+- Contenedor máximo de 1280 px; márgenes laterales de 16, 24 y 32 px.
+- Rejilla de productos: 2 columnas en móvil, 3 en tablet y 4 en escritorio.
+- Fotos de producto en **4:5** (`object-cover`).
+- **Radios:** etiquetas 6 (`rounded-sm`), botones y campos 10 (`md`), tarjetas 14 (`lg`/`xl`), bloques 20 (`2xl`). Redondo completo solo en botones de ícono, muestras de color, categorías y contadores.
+- **Formas orgánicas:** óvalos irregulares con `rounded-[a_b_c_d/…]`, recortados por su bloque.
+- Sombra: solo `--shadow-float` en elementos flotantes y el marco de la portada.
+- **Adornos** (`src/components/brand/decor.tsx`): `Star`, `Sprig`, `CatLine`, `Wave`. `CatLine` es decoración: nunca sustituye al logotipo.
 
 ## 7. Componentes base
 
 | Componente | Notas |
 |---|---|
-| Botón primario | Fondo oliva, texto blanco, alto 48 px en móvil (objetivo táctil) |
-| Botón secundario | Borde ink, fondo blanco |
+| Botón primario | Fondo bosque, texto blanco, alto 48 px en móvil (objetivo táctil) |
+| Botón secundario | Borde y texto bosque, sin fondo |
 | Botón de texto | Subrayado al pasar el cursor |
 | Tarjeta de producto | Foto 4:5, nombre, precio (y precio anterior tachado en muted), etiquetas "Nuevo" o "Agotado" |
-| Selector de color | Círculos de 32 px con el hex, anillo ink cuando está seleccionado y nombre accesible; tachados si no hay existencias |
+| Selector de color | Miniatura con foto, nombre y precio; borde bosque al seleccionar |
 | Selector de talla | Botones con borde; deshabilitados y tachados si la combinación no tiene existencias |
 | Indicador de disponibilidad | Texto: "Disponible", "Últimas piezas" (≤ `low_stock_threshold`) o "Agotado" |
 | Filtros | Hoja inferior en móvil; barra lateral en escritorio |
@@ -103,16 +111,16 @@ Fuentes autoalojadas con `next/font/google`: **Playfair Display** (titulares edi
 ## 8. Logotipo
 
 Archivos oficiales entregados por el dueño (2026-11-30) en `public/images/` (PNG y SVG, con fondo crema y transparentes). El sitio usa copias recortadas al contorno en `public/brand/` (componentes en `src/components/brand/logo.tsx`):
-- `Logo` — gato + «Naru» (`naru-wordmark.svg`): encabezado y panel.
-- `LogoStacked` — gato + «Naru» + «CLOSET» (`naru-logo.svg`): pie, Nosotros, acceso al panel, 404, portada sin fotos.
+- `Logo` — gato + «Naru» (`naru-wordmark.svg`): panel.
+- `LogoStacked` — gato + «Naru» + «CLOSET» (`naru-logo.svg`): encabezado (56 px en teléfono, 68 px en escritorio), pie, Nosotros, acceso al panel, 404.
 - `LogoMark` — gato con la N (`naru-mark.svg`): `src/app/icon.svg`, marcador de fotos faltantes; `apple-icon` y la imagen para redes se generan desde los PNG transparentes.
-- Se usan siempre sobre blanco (versiones transparentes). No recolorear ni deformar; el tamaño se controla con la altura.
+- Los originales son de trazo negro: solo sobre fondos claros. En el pie verde va sobre una placa marfil porque no existe un original para fondo oscuro. No recolorear, redibujar, deformar ni bajar su opacidad.
 
 ## 9. Movimiento
 
-- Duración de 180 a 250 ms. Curva de salida `cubic-bezier(0.22, 1, 0.36, 1)` para entradas; `ease-out` para cambios de estado.
+- Duración de 180 a 300 ms (el fundido de la portada, 500 ms). Curva de salida `cubic-bezier(0.22, 1, 0.36, 1)` para entradas; `ease-out` para cambios de estado.
 - Solo se animan `transform` y `opacity`.
-- Usos: aparición sutil de secciones, hover de tarjeta (escala de la foto de 1 a 1.03), transición entre fotos de la galería, menú móvil, diálogos y selección de talla o color.
+- Usos: aparición sutil de secciones, hover de tarjeta (escala de la foto de 1 a 1.02), transición entre fotos de la galería, menú móvil, diálogos y selección de talla o color.
 - `prefers-reduced-motion: reduce` desactiva los desplazamientos y conserva solo los cambios de opacidad.
 - Nada de parallax ni animaciones que muevan el contenido ya cargado. Única animación continua: la portada en rotación del inicio (pedida por el dueño, D-039), que se pausa con el mouse, con la pestaña oculta y con «reducir movimiento».
 - Las skills de `.claude/skills/` (animate, review-animations, mobile-native, break-ui) se usan como criterio de revisión.

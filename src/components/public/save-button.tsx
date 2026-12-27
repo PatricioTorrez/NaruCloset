@@ -47,7 +47,7 @@ export function SaveButton({
       aria-pressed={saved}
       aria-label={saved ? `Quitar ${productName} de mi lista` : `Guardar ${productName} en mi lista`}
       className={cn(
-        'inline-flex items-center justify-center rounded-full transition-[transform,background-color] duration-150 active:scale-90',
+        'inline-flex items-center justify-center rounded-full transition-[transform,background-color] duration-150 active:scale-95',
         variant === 'card'
           ? 'size-11 bg-white/90 backdrop-blur-sm hover:bg-white'
           : 'size-12 border border-line bg-white hover:border-stone',
@@ -56,7 +56,7 @@ export function SaveButton({
       <Heart
         // La clave nueva reinicia el «pop» solo al guardar.
         key={saved ? 'on' : 'off'}
-        className={cn('size-5 transition-colors duration-150', saved ? 'fill-gold text-gold motion-safe:animate-pop' : 'text-ink')}
+        className={cn('size-5 transition-colors duration-150', saved ? 'fill-terra text-terra-ink motion-safe:animate-pop' : 'text-ink')}
         strokeWidth={1.75}
         aria-hidden
       />

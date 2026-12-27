@@ -33,11 +33,11 @@ export function MobileTabBar() {
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'flex h-14 flex-col items-center justify-center gap-0.5 text-[0.6875rem] transition-colors duration-150',
-                  active ? 'text-ink' : 'text-muted',
+                  active ? 'font-medium text-forest' : 'text-muted',
                 )}
               >
                 <span className="relative">
-                  <Icon className={cn('size-5', active && 'text-olive')} aria-hidden strokeWidth={active ? 2 : 1.5} />
+                  <Icon className={cn('size-5', active && 'text-forest')} aria-hidden strokeWidth={active ? 2 : 1.5} />
                   {href === '/mi-lista' && <ListCountBadge className="absolute -top-1.5 -right-2.5" />}
                 </span>
                 {label}

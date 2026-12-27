@@ -194,7 +194,7 @@ function CategoryForm({
               }}
               className={cn(
                 'flex aspect-square items-center justify-center rounded-md border transition-colors duration-150',
-                icon === key ? 'border-olive bg-olive text-white' : 'border-line hover:border-stone',
+                icon === key ? 'border-forest bg-forest text-white' : 'border-line hover:border-stone',
               )}
             >
               <CategoryIcon icon={key} className="size-5" />

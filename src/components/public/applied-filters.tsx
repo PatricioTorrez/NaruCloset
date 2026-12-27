@@ -45,7 +45,7 @@ export function AppliedFilters({
             href={removeFilterHref(basePath, query, chip.key)}
             scroll={false}
             aria-label={`Quitar filtro: ${chip.label}`}
-            className="inline-flex h-9 items-center gap-2 rounded-full bg-olive-soft pr-2.5 pl-3.5 text-sm font-medium text-olive-hover transition-colors duration-150 hover:bg-olive/15"
+            className="inline-flex h-10 items-center gap-2 rounded-md bg-sage-soft pr-2.5 pl-3.5 text-sm font-medium text-forest transition-colors duration-150 hover:bg-pistachio"
           >
             {chip.hex && (
               <span className="size-3 rounded-full border border-ink/15" style={{ backgroundColor: chip.hex }} aria-hidden />

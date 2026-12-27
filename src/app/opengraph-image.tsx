@@ -6,7 +6,7 @@ export const alt = 'Naru Closet — Tu estilo, a tu manera.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-/** Imagen para compartir en redes: logotipo completo de la marca sobre blanco. */
+/** Imagen para compartir en redes: logotipo completo de la marca sobre marfil. */
 export default async function OpengraphImage() {
   const logo = await readFile(join(process.cwd(), 'public/images/naru-completo-transparente.png'));
   const src = `data:image/png;base64,${logo.toString('base64')}`;
@@ -20,7 +20,7 @@ export default async function OpengraphImage() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#ffffff',
+          background: '#f7f3e9',
         }}
       >
         {/* El PNG es 3840×2880 con margen; a 840 px de ancho el dibujo ocupa ~2/3 de la imagen. */}

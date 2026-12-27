@@ -52,7 +52,7 @@ export function ProductGallery({
 
   if (images.length === 0) {
     return (
-      <div className="aspect-[4/5] overflow-hidden rounded-md">
+      <div className="aspect-[4/5] overflow-hidden rounded-xl">
         <ImagePlaceholder />
       </div>
     );
@@ -67,7 +67,7 @@ export function ProductGallery({
         <ul
           ref={track}
           onScroll={onScroll}
-          className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           aria-label="Fotografías"
         >
           {images.map((img, i) => (
@@ -83,7 +83,7 @@ export function ProductGallery({
                   src={publicImageUrl(img.storage_path)!}
                   alt={altOf(img)}
                   fill
-                  priority={i === 0}
+                  preload={i === 0}
                   sizes="100vw"
                   className="object-cover"
                 />
@@ -105,13 +105,13 @@ export function ProductGallery({
       </div>
 
       {/* Escritorio */}
-      <div className="hidden grid-cols-2 gap-2 md:grid">
+      <div className="hidden grid-cols-2 gap-3 md:grid">
         {images.map((img, i) => (
           <MaybeShared key={img.id} name={i === 0 && isDesktop === true ? sharedName : null}>
           <button
             type="button"
             onClick={() => setViewer(i)}
-            className={cn('relative aspect-[4/5] cursor-zoom-in overflow-hidden rounded-md bg-subtle', i === 0 && 'col-span-2')}
+            className={cn('relative aspect-[4/5] cursor-zoom-in overflow-hidden rounded-xl bg-subtle', i === 0 && 'col-span-2')}
             aria-label={`Ampliar fotografía ${i + 1} de ${images.length}`}
           >
             <Image

@@ -56,6 +56,8 @@ El dueño aprobó el 2026-11-26 todas las recomendaciones de la auditoría ("Tú
 | D-039 | Movimiento sin dependencias: CSS + IntersectionObserver para entradas del inicio (no en catálogo ni panel), `<ViewTransition>` de React 19.3 para tarjeta → producto y carga de la ficha, carruseles con scroll-snap nativo. Todo respeta `prefers-reduced-motion` | 2026-11-30 |
 | D-040 | Logotipo oficial del dueño (gato + «Naru», archivos en `public/images`) reemplaza al tipográfico provisional en sitio, panel, íconos e imagen para redes; versiones transparentes sobre blanco | 2026-11-30 |
 | D-041 | Reseteo de datos de prueba: el dueño autorizó dejar la base sin productos ni historial y conservar el catálogo base. El trigger de historial inmutable se desactivó solo dentro de la transacción del reseteo; no se vuelve a hacer salvo autorización expresa | 2026-11-30 |
+| D-042 | Nueva identidad visual y rediseño integral pedidos por el dueño (reemplaza a D-034 y a la propuesta «El perchero»): marfil #F7F3E9, salvia #87977A, bosque #294333, pistache #C3CDA5, negro #20221E, dorado #C5A15A, terracota #C98268; Playfair + DM Sans; radios 6/10/14/20; formas orgánicas, estrellas, ramas y gato de línea. En el pie verde el logotipo va sobre placa marfil: no hay original para fondo oscuro y no se recolorea | 2026-12-26 |
+| D-043 | Logotipo completo (gato + «Naru» + «CLOSET») en el encabezado del sitio y 20 productos de prueba (`DEMO-`) cargados a pedido del dueño para ver el diseño publicado; no son mercancía real y se retiran solo con autorización expresa | 2026-12-26 |
 | D-013 | Mantener los archivos MD de contexto (`PROJECT_CONTEXT`, `TASKS`, `DECISIONS`, `SESSION_LOG`) actualizados en cada sesión | 2026-11-26 |
 
 ## Decisiones técnicas de arquitectura

@@ -3,6 +3,7 @@ import { AtSign, Mail, MessageCircle, Phone } from 'lucide-react';
 import { EmptyState } from '@/components/ui/misc';
 import { getSettings } from '@/lib/queries/catalog';
 import { whatsappLink } from '@/lib/format';
+import { PageHeading } from '@/components/public/page-heading';
 
 export const metadata: Metadata = {
   title: 'Contacto',
@@ -30,11 +31,8 @@ export default async function ContactPage() {
   ].filter((c) => c !== null);
 
   return (
-    <div className="container-page pt-10 md:pt-16">
-      <header className="mb-10 max-w-2xl">
-        <h1 className="font-display text-[clamp(2.5rem,6vw,4rem)] leading-none lowercase">contacto</h1>
-        <p className="mt-4 text-muted">Pregunta por un producto, apártalo o coordina la entrega directamente con nosotros.</p>
-      </header>
+    <div className="container-page pt-4 md:pt-8">
+      <PageHeading title="Contacto" intro="Pregunta por un producto, apártalo o coordina la entrega directamente con nosotros." />
 
       {channels.length === 0 ? (
         <EmptyState title="Pronto publicaremos nuestros datos de contacto" />
@@ -45,9 +43,11 @@ export default async function ContactPage() {
               <a
                 href={c.href}
                 {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="flex items-center gap-4 rounded-lg border border-line bg-white p-5 transition-colors duration-200 hover:border-stone"
+                className="flex items-center gap-4 rounded-lg border border-line bg-white p-5 transition-colors duration-200 hover:border-sage hover:bg-sage-soft"
               >
-                <c.icon className="size-6 shrink-0" aria-hidden />
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-sage-soft text-forest">
+                  <c.icon className="size-6" strokeWidth={1.5} aria-hidden />
+                </span>
                 <span className="flex min-w-0 flex-col">
                   <span className="text-sm text-muted">{c.label}</span>
                   <span className="break-all">{c.value}</span>

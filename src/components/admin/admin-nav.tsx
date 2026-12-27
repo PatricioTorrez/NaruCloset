@@ -60,7 +60,7 @@ export function AdminNav({ fullName, role }: { fullName: string; role: 'owner' |
     <nav aria-label="Panel" className="flex flex-col gap-6">
       {groups.map((g) => (
         <div key={g.label}>
-          <p className="mb-1 px-3 text-xs text-muted">{g.label}</p>
+          <p className="mb-1.5 px-3 text-[0.8125rem] text-muted">{g.label}</p>
           <ul>
             {g.items.map((item) => (
               <li key={item.href}>
@@ -69,7 +69,7 @@ export function AdminNav({ fullName, role }: { fullName: string; role: 'owner' |
                   aria-current={isActive(item.href, item.exact) ? 'page' : undefined}
                   className={cn(
                     'flex h-10 items-center gap-3 rounded-md px-3 text-[0.9375rem] transition-colors duration-150',
-                    isActive(item.href, item.exact) ? 'bg-olive-soft font-medium text-ink shadow-[inset_3px_0_0_var(--color-olive)] [&_svg]:text-olive' : 'hover:bg-subtle',
+                    isActive(item.href, item.exact) ? 'bg-sage-soft font-medium text-forest [&_svg]:text-forest' : 'hover:bg-subtle',
                   )}
                 >
                   <item.icon className="size-[18px]" aria-hidden />

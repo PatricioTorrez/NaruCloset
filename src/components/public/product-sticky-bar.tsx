@@ -41,13 +41,13 @@ export function ProductStickyBar({
           )}
         </p>
         {state.kind === 'order' && (
-          <a href={state.href} target="_blank" rel="noopener noreferrer" className={`${action} bg-olive text-white active:scale-[0.98]`}>
+          <a href={state.href} target="_blank" rel="noopener noreferrer" className={`${action} bg-forest text-white active:scale-[0.98]`}>
             <MessageCircle className="size-5" aria-hidden />
             Pedir por WhatsApp
           </a>
         )}
         {state.kind === 'choose' && (
-          <button type="button" onClick={onChoose} className={`${action} border border-ink text-ink active:scale-[0.98]`}>
+          <button type="button" onClick={onChoose} className={`${action} border border-forest text-forest active:scale-[0.98]`}>
             {state.label}
           </button>
         )}
@@ -57,7 +57,7 @@ export function ProductStickyBar({
           </button>
         )}
         {state.kind === 'contact' && (
-          <Link href="/contacto" className={`${action} bg-olive text-white active:scale-[0.98]`}>
+          <Link href="/contacto" className={`${action} bg-forest text-white active:scale-[0.98]`}>
             Contáctanos
           </Link>
         )}

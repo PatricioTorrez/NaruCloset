@@ -31,9 +31,9 @@ export function ShareButton({ url, title }: { url: string; title: string }) {
         type="button"
         onClick={share}
         aria-label={`Compartir ${title}`}
-        className="inline-flex size-12 items-center justify-center rounded-full border border-line bg-white transition-[transform,border-color] duration-150 hover:border-stone active:scale-90"
+        className="inline-flex size-12 items-center justify-center rounded-full border border-line bg-white transition-[transform,border-color] duration-150 hover:border-stone active:scale-95"
       >
-        {copied ? <Check className="size-5 text-olive" aria-hidden /> : <Share2 className="size-5" strokeWidth={1.75} aria-hidden />}
+        {copied ? <Check className="size-5 text-forest" aria-hidden /> : <Share2 className="size-5" strokeWidth={1.75} aria-hidden />}
       </button>
       <span className="sr-only" role="status">
         {copied ? 'Enlace copiado' : ''}

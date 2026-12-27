@@ -16,7 +16,7 @@ export function RecentlyViewed({ excludeId, className }: { excludeId?: string; c
 
   return (
     <Reveal as="section" className={className}>
-      <h2 id="vistos" className="font-display mb-6 text-3xl">
+      <h2 id="vistos" className="font-display mb-5 text-[1.75rem] md:text-4xl">
         Vistos recientemente
       </h2>
       {/* Repite prendas de otras filas: sin transición compartida. */}

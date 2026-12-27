@@ -1,7 +1,7 @@
 # Contexto del proyecto — Naru Closet
 
 > **Leer primero en cada sesión.** Fotografía breve del estado actual. Se actualiza al terminar cada sesión de trabajo.
-> Última actualización: 2026-11-30
+> Última actualización: 2026-12-26
 
 ## Qué es
 
@@ -12,6 +12,7 @@ Especificación completa: [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md) (fuente de verd
 
 ## Estado actual
 
+- **2026-12-26:** rediseño integral con nueva identidad (D-042) aplicado y verificado en local, junto con MWG-01…MWG-03 (guías Modern Web Guidance). Commit y push autorizados (RD-02). La base tiene 20 productos **de prueba** (`DEMO-`, D-043), visibles en el sitio en vivo. **Siguiente paso:** retirarlos con autorización al cargar productos reales (DEMO-02) y configurar WhatsApp.
 - **2026-11-30:** diseño editorial (D-038) según la maqueta aprobada: encabezado de tres zonas, portada dividida, Mi lista en panel lateral, avisos al guardar, tarjetas del Resumen. Después: carruseles y animaciones (D-039), portada en rotación y logotipo oficial (D-040). Push autorizado a `main` (23a0e45). Base reseteada (D-041): sin productos ni historial, con categorías, colores y tallas. Siguiente: el dueño carga productos reales; ver el Resumen del panel con su sesión y revisar en teléfono real.
 - **2026-11-29 (tarde):** nueva paleta blanco/negro + oliva + dorado (D-034); Mi lista, Vistos, galería con zoom, Material/Cuidado, Regalos, compartir, tallas y −% en tarjetas (D-035); Joyería con plantillas de guía y tallas de anillo (D-036; migración 11 aplicada); agotados ocultos (D-037); selector de color con muestras en el panel. Publicado con autorización (push 5ea8f54, 2026-11-30).
 - **2026-11-29:** guía de tallas + ajuste, filtro de precio, pastillas de filtros, filtros rápidos y barra fija móvil (D-032, D-033; migración 10). 20 productos **de prueba** (SKU `DEMO-`) siguen en la base y en el sitio en vivo (DEMO-01).
@@ -51,6 +52,7 @@ Node 24.19 · npm 11.17 · Git 2.56 · Docker 29.7 · Supabase CLI 3.4.0 (vía `
 | Archivo | Propósito |
 |---|---|
 | `PROJECT_CONTEXT.md` | Este archivo: estado actual en una página |
+| `PROYECTO.md` | Resumen completo para explicar el proyecto: idea, estética, colores, formas, pantallas y reglas |
 | `PROJECT_BRIEF.md` | Requisitos completos del negocio (prompt maestro) |
 | `TASKS.md` | Tareas en curso, pendientes, bloqueadas y finalizadas |
 | `DECISIONS.md` | Decisiones aprobadas y pendientes de aprobación |

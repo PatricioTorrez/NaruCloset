@@ -30,8 +30,8 @@ export function ProductPrice({ price, salePrice }: { price: number; salePrice: n
 /** Espacio neutro para productos sin fotografía. */
 export function ImagePlaceholder() {
   return (
-    <div className="flex size-full items-center justify-center bg-subtle/60">
-      <LogoMark name="" className="size-16 opacity-25" />
+    <div className="flex size-full items-center justify-center bg-sage-soft">
+      <LogoMark name="" className="size-16" />
     </div>
   );
 }
@@ -67,7 +67,7 @@ export function ProductCard({
 
   return (
     <article className="group relative flex h-full flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-subtle/40">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-subtle">
         <MaybeShared name={sharedTransition ? `producto-${product.id}` : null}>
         {src ? (
           <Image
@@ -76,9 +76,9 @@ export function ProductCard({
             alt={product.primary_image_alt || `${product.name}${color ? `, ${color.name}` : ''}`}
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-            priority={priority}
+            preload={priority}
             className={cn(
-              'animate-fade-in object-cover transition-transform duration-[400ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.03]',
+              'animate-fade-in object-cover transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:scale-[1.02]',
               soldOut && 'opacity-70',
             )}
           />
@@ -104,7 +104,7 @@ export function ProductCard({
             className="pointer-events-none absolute inset-x-2 bottom-2 hidden translate-y-[calc(100%+0.5rem)] flex-wrap items-center justify-center gap-1 rounded-lg bg-white/92 px-2 py-2 text-xs opacity-0 backdrop-blur-sm transition-[opacity,transform] duration-200 ease-[var(--ease-out-soft)] pointer-fine:flex group-hover:translate-y-0 group-hover:opacity-100"
           >
             {shownSizes.map((s) => (
-              <span key={s.id} className={cn('min-w-7 rounded px-1.5 py-0.5 text-center', s.available ? 'text-ink' : 'text-muted line-through')}>
+              <span key={s.id} className={cn('min-w-7 rounded-sm px-1.5 py-0.5 text-center', s.available ? 'text-ink' : 'text-muted line-through')}>
                 {s.name}
               </span>
             ))}
@@ -125,7 +125,7 @@ export function ProductCard({
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-1 px-0.5 pt-3">
-        <h3 className="text-[0.9375rem] leading-snug">
+        <h3 className="text-[0.9375rem] leading-snug underline-offset-4 decoration-gold group-hover:underline">
           <Link
             href={`/producto/${product.slug}${color && colorIndex > 0 ? `?color=${color.id}` : ''}`}
             className="after:absolute after:inset-0"
@@ -150,12 +150,12 @@ export function ProductCard({
             {product.sizes.length > 6 && <span> · +{product.sizes.length - 6}</span>}
           </p>
         )}
-        <div className="mt-auto flex items-center justify-between gap-2">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2">
           <div className="text-[0.9375rem]">
             {onSale ? <ProductPrice price={regular} salePrice={sale} /> : <span className="font-medium tabular-nums">{formatPrice(colorPrice)}</span>}
           </div>
           {product.colors.length > 1 && (
-            <div className="relative z-10 flex gap-1" role="radiogroup" aria-label={`Colores de ${product.name}`}>
+            <div className="relative z-10 -ml-1.5 flex md:ml-0 md:gap-1" role="radiogroup" aria-label={`Colores de ${product.name}`}>
               {product.colors.slice(0, 5).map((c, i) => (
                 <button
                   key={c.id}
@@ -169,8 +169,8 @@ export function ProductCard({
                 >
                   <span
                     className={cn(
-                      'size-4 rounded-full border border-ink/15 ring-offset-2 transition-shadow duration-150',
-                      i === colorIndex && 'ring-[1.5px] ring-ink',
+                      'size-4 rounded-full border border-ink/15 ring-offset-2 ring-offset-canvas transition-shadow duration-150',
+                      i === colorIndex && 'ring-[1.5px] ring-forest',
                     )}
                     style={{ backgroundColor: c.hex }}
                   />

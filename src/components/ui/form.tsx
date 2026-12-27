@@ -21,7 +21,7 @@ export function Select({ className, ...props }: ComponentProps<'select'>) {
 export function Checkbox({ label, className, ...props }: ComponentProps<'input'> & { label: ReactNode }) {
   return (
     <label className={cn('inline-flex min-h-11 cursor-pointer items-center gap-3 text-[0.9375rem]', className)}>
-      <input type="checkbox" className="size-[18px] accent-olive" {...props} />
+      <input type="checkbox" className="size-[18px] accent-forest" {...props} />
       <span>{label}</span>
     </label>
   );

@@ -4,6 +4,39 @@
 
 ---
 
+## 2026-12-26 — Sesión 5 (2.ª parte): rediseño integral D-042
+
+**Hecho**
+- Nueva identidad aplicada en sitio y panel a partir del encargo escrito del dueño. Tokens en `globals.css` (`olive` pasó a `forest`; nuevos `sage`, `pistachio`, `terra`). Piezas nuevas: `decor.tsx`, `PageHeading`, `HeroEmpty`, `BenefitsStrip`.
+- `/regalos` carga sus prendas dentro de `<Suspense>` (Next avisaba en desarrollo). Desbordes en teléfono corregidos (RD-04).
+- Sin cambios en esquema, rutas, reglas de negocio ni dependencias.
+- A pedido del dueño: logotipo completo en el encabezado, 20 productos de prueba con 51 ilustraciones en la base compartida con producción (D-043), commit y push a `main`.
+
+**Pendiente**
+- Retirar los datos de prueba (DEMO-02). Imagen de referencia (RD-03). Teléfono real y Safari.
+
+**Notas**
+- `cn` no fusiona clases de Tailwind: para cambiar la altura por defecto del logo usar variantes (`max-md:h-14`), no `h-14` a secas.
+- Con el catálogo vacío no se ven los desbordes ni la portada con fotos. Se revisó con un Supabase simulado en memoria (`NEXT_PUBLIC_SUPABASE_URL` hacia un servidor local), sin tocar la base real. Las escrituras del panel no se probaron desde la interfaz.
+
+---
+
+## 2026-12-26 — Sesión 5: Modern Web Guidance
+
+**Hecho**
+- A pedido del dueño, instalado el plugin de Claude Code `modern-web-guidance@googlechrome` (1.0.5), alcance local: vive en `.claude/settings.local.json`, que no se versiona. `.mwgrc` desactiva su telemetría.
+- Escáner sobre `src` (123 archivos): 5 avisos, todos `toSorted()`. Revisión con las guías de imágenes, carruseles y diálogos: MWG-01…MWG-04 en `TASKS.md`.
+- Creado `docs/PROYECTO.md` a pedido del dueño: descripción completa del proyecto y su diseño actual, revisada contra el código.
+- Aplicadas MWG-01…MWG-03 con aprobación del dueño. Sin commit ni push.
+
+**Pendiente**
+- ~~RD-01: aprobación de la maqueta «El perchero»~~ Descartada: el dueño entregó otra dirección (D-042, parte 2).
+
+**Notas**
+- El escáner cubre ~20 % de las guías; para lo demás: `npx -y modern-web-guidance@latest search "<consulta en inglés>"`.
+
+---
+
 ## 2026-11-30 — Sesión 4: diseño editorial
 
 **Hecho**

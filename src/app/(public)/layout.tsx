@@ -23,7 +23,7 @@ export default async function PublicLayout({ children }: { children: React.React
       </Suspense>
       <main id="contenido">{children}</main>
       {/* Espacio para la barra inferior del teléfono (pestañas 3.5rem; barra de producto 4.5rem + borde; 5rem deja margen). */}
-      <div className="pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
+      <div className="bg-forest pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0 [&>div]:bg-canvas [&>div]:pt-20 md:[&>div]:pt-28">
         <SiteFooter settings={settings} />
       </div>
       <Suspense>

@@ -35,7 +35,7 @@ export function Toaster() {
       role="status"
       aria-live="polite"
       className={cn(
-        'fixed inset-x-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 mx-auto flex w-fit max-w-[calc(100%-2rem)] items-center gap-4 rounded-lg bg-ink px-4 py-3 text-[0.9375rem] text-white shadow-[var(--shadow-float)] md:bottom-6',
+        'fixed inset-x-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 mx-auto flex w-fit max-w-[calc(100%-2rem)] items-center gap-4 rounded-lg bg-forest px-4 py-3 text-[0.9375rem] text-white shadow-[var(--shadow-float)] md:bottom-6',
         'transition-[opacity,transform] duration-200 ease-[var(--ease-out-soft)]',
         visible ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0',
       )}
@@ -52,11 +52,11 @@ export function Toaster() {
                   hide();
                   openListSheet();
                 }}
-                className="hidden shrink-0 text-olive-soft underline underline-offset-4 md:inline"
+                className="hidden shrink-0 text-pistachio underline underline-offset-4 md:inline"
               >
                 Ver lista
               </button>
-              <Link href="/mi-lista" onClick={hide} className="shrink-0 text-olive-soft underline underline-offset-4 md:hidden">
+              <Link href="/mi-lista" onClick={hide} className="shrink-0 text-pistachio underline underline-offset-4 md:hidden">
                 Ver lista
               </Link>
             </>

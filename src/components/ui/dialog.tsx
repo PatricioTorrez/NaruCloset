@@ -40,7 +40,7 @@ export function Dialog({ open, onClose, title, children, className, variant = 'c
       }}
       aria-labelledby="dialog-title"
       className={cn(
-        'm-0 max-h-[100dvh] max-w-none bg-transparent p-0 text-ink backdrop:bg-ink/40',
+        'm-0 max-h-[100dvh] max-w-none bg-transparent p-0 text-ink backdrop:bg-ink/45',
         variant === 'sheet'
           ? 'mt-auto w-full md:m-auto md:w-[min(560px,calc(100%-32px))]'
           : variant === 'side'
@@ -59,7 +59,7 @@ export function Dialog({ open, onClose, title, children, className, variant = 'c
           )}
         >
           <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
-            <h2 id="dialog-title" className="font-display text-xl">
+            <h2 id="dialog-title" className="font-display text-2xl">
               {title}
             </h2>
             <button

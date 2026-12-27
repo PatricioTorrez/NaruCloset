@@ -70,7 +70,7 @@ export default async function ProductsPage(props: PageProps<'/admin/productos'>)
               aria-current={status === s ? 'page' : undefined}
               className={
                 'inline-flex h-9 items-center rounded-md px-3 text-sm capitalize ' +
-                (status === s ? 'bg-olive text-white' : 'hover:bg-subtle')
+                (status === s ? 'bg-forest text-white' : 'hover:bg-subtle')
               }
             >
               {s}

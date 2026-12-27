@@ -74,7 +74,7 @@ export default async function DashboardPage() {
         <Stat label="Ingresos totales" value={formatPrice(d.revenue)} sub="neto de devoluciones" />
       </dl>
 
-      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr] [&>*]:min-w-0">
         <Panel title={`Ingresos por día, últimos ${DAYS} días`}>
           {d.sales_count_period === 0 ? (
             <EmptyState title="Sin ventas en este periodo" className="py-10" />
@@ -159,13 +159,13 @@ function Stat({
   value: string | number;
   sub?: string;
   href?: string;
-  /** Resalta en dorado (agotados, pocas existencias). */
+  /** Resalta en terracota (agotados, pocas existencias). */
   alert?: boolean;
 }) {
   const content = (
     <>
-      <dt className={cn('text-sm', alert ? 'text-gold-ink' : 'text-muted')}>{label}</dt>
-      <dd className={cn('mt-1 text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] lining-nums tabular-nums', alert && 'text-gold-ink')}>{value}</dd>
+      <dt className={cn('text-sm', alert ? 'text-terra-ink' : 'text-muted')}>{label}</dt>
+      <dd className={cn('mt-1 text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] lining-nums tabular-nums', alert && 'text-terra-ink')}>{value}</dd>
       {sub && <dd className="text-xs text-muted">{sub}</dd>}
     </>
   );
@@ -173,11 +173,11 @@ function Stat({
     <div
       className={cn(
         'overflow-hidden rounded-xl border',
-        alert ? 'border-gold/50 bg-gold-soft' : 'border-line bg-white',
+        alert ? 'border-terra/50 bg-terra-soft' : 'border-line bg-white',
       )}
     >
       {href ? (
-        <Link href={href} className={cn('block h-full p-4 transition-colors duration-150 md:p-5', alert ? 'hover:bg-gold-soft/60' : 'hover:bg-subtle/60')}>
+        <Link href={href} className={cn('block h-full p-4 transition-colors duration-150 md:p-5', alert ? 'hover:bg-terra-soft/60' : 'hover:bg-subtle/60')}>
           {content}
         </Link>
       ) : (

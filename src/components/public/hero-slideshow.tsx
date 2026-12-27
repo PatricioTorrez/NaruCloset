@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { Pause, Play } from 'lucide-react';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { cn } from '@/lib/cn';
 
@@ -24,8 +25,8 @@ function useReducedMotion(): boolean {
 
 /**
  * Foto de la portada que rota entre las prendas más recientes: fundido cruzado con un acercamiento lento,
- * barras de progreso y etiqueta con nombre y precio. Se pausa al pasar el mouse, con el foco dentro o con la
- * pestaña oculta; con «reducir movimiento» no avanza sola (las barras siguen sirviendo para cambiar de foto).
+ * barras de progreso y etiqueta con nombre y precio. Se pausa con su botón, al pasar el mouse, con el foco del
+ * teclado dentro o con la pestaña oculta; con «reducir movimiento» no avanza sola (las barras siguen sirviendo para cambiar de foto).
  */
 export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0);
@@ -33,10 +34,11 @@ export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
   const [gen, setGen] = useState<number[]>(() => slides.map(() => 0));
   const [hovered, setHovered] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [stopped, setStopped] = useState(false);
   const reduce = useReducedMotion();
   // El avance lo marca la barra de progreso (onAnimationEnd); pausar la barra pausa la portada.
   const auto = slides.length > 1 && !reduce;
-  const paused = hovered || hidden;
+  const paused = stopped || hovered || hidden;
 
   useEffect(() => {
     const onVisibility = () => setHidden(document.visibilityState !== 'visible');
@@ -50,15 +52,23 @@ export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
   };
   const next = () => go((index + 1) % slides.length);
 
+  const toggle = () => {
+    // Al reanudar arranca de inmediato, aunque el mouse o el foco sigan sobre la portada.
+    if (stopped) setHovered(false);
+    setStopped(!stopped);
+  };
+
   const current = slides[index];
 
   return (
     <div
       className="absolute inset-0"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setHovered(true)}
+      // Solo mouse y teclado: un toque en el teléfono no debe dejar la portada detenida.
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(e) => e.target.matches(':focus-visible') && setHovered(true)}
       onBlur={() => setHovered(false)}
+      role="region"
       aria-roledescription="carrusel"
       aria-label="Prendas recién llegadas"
     >
@@ -72,7 +82,7 @@ export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
             aria-hidden={!active}
             tabIndex={active ? 0 : -1}
             className={cn(
-              'absolute inset-0 block transition-opacity duration-700 ease-[var(--ease-out-soft)]',
+              'absolute inset-0 block transition-opacity duration-500 ease-[var(--ease-out-soft)]',
               active ? 'z-[1] opacity-100' : 'pointer-events-none opacity-0',
             )}
           >
@@ -81,7 +91,9 @@ export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
               src={s.src}
               alt={s.alt}
               fill
-              priority={i === 0}
+              // La primera es la imagen principal de la página; las demás están ocultas y no deben competir con ella.
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchPriority={i === 0 ? 'high' : 'low'}
               sizes="(min-width: 768px) 45vw, 100vw"
               // La foto que sale conserva su acercamiento mientras se desvanece (no «salta»).
               className="object-cover motion-safe:animate-kenburns"
@@ -97,15 +109,26 @@ export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
           className="pointer-events-none absolute bottom-4 left-4 z-[2] flex flex-col rounded-lg bg-white/92 px-3.5 py-2.5 shadow-[var(--shadow-float)] backdrop-blur-sm motion-safe:animate-rise md:bottom-6 md:left-6"
           aria-hidden
         >
-          <span className="text-[0.6875rem] font-medium tracking-[0.14em] text-olive uppercase">Nuevo</span>
+          <span className="text-xs text-forest">Nuevo</span>
           <span className="max-w-[22ch] truncate text-sm font-medium">{current.name}</span>
           <span className="text-sm text-muted tabular-nums">{current.price}</span>
         </div>
       )}
 
+      {auto && (
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={stopped ? 'Reanudar la rotación de fotos' : 'Pausar la rotación de fotos'}
+          className="absolute right-4 bottom-4 z-[2] inline-flex size-11 items-center justify-center rounded-full bg-white/92 shadow-[var(--shadow-float)] backdrop-blur-sm transition-transform duration-200 ease-[var(--ease-out-soft)] active:scale-95 md:right-6 md:bottom-6"
+        >
+          {stopped ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}
+        </button>
+      )}
+
       {/* Barras de progreso: también cambian de foto */}
       {slides.length > 1 && (
-        <div className="absolute top-4 right-4 left-4 z-[2] flex gap-1.5 md:top-6 md:right-6 md:left-auto md:w-48">
+        <div className="absolute top-4 right-4 z-[2] flex w-36 gap-1.5 md:top-6 md:right-6 md:w-48">
           {slides.map((s, i) => (
             <button
               key={s.id}

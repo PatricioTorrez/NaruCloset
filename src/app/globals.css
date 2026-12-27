@@ -1,40 +1,49 @@
 @import "tailwindcss";
 
-/* Naru Closet — tokens del sistema de diseño (docs/DESIGN_SYSTEM.md, D-034).
-   Base blanco + negro (~80 %), verde oliva para acción y estado activo, dorado como detalle editorial. */
+/* Naru Closet — tokens del sistema de diseño (docs/DESIGN_SYSTEM.md, D-042).
+   Marfil y superficies claras de base; salvia, pistache y verde bosque identifican a la tienda;
+   dorado y terracota solo como acento. */
 @theme {
-  --color-canvas: #ffffff;      /* fondo de página */
-  --color-white: #ffffff;       /* tarjetas, modales */
-  --color-subtle: #f6f6f4;      /* superficies secundarias, filas, barras */
-  --color-ink: #0a0a0a;         /* texto principal, bordes de alto contraste */
-  --color-muted: #5c5c57;       /* texto secundario (6.6:1 sobre blanco) */
-  --color-line: #e5e5e0;        /* divisores */
-  --color-stone: #a3a39c;       /* bordes en hover y punteados */
-  --color-olive: #4a6b53;       /* acción principal, activo (6:1 con blanco) */
-  --color-olive-hover: #3a5541;
-  --color-olive-soft: #eef3ef;
-  --color-gold: #c5a059;        /* detalle: bordes, íconos, fondos. Nunca texto pequeño sobre blanco */
-  --color-gold-hover: #ae8b46;
-  --color-gold-soft: #faf6ee;
-  --color-gold-ink: #7a5c1e;    /* texto dorado legible (5.7:1 sobre gold-soft) */
+  --color-canvas: #f7f3e9;      /* marfil: fondo de página */
+  --color-white: #fffdf8;       /* blanco cálido: tarjetas, campos, modales y texto sobre bosque */
+  --color-subtle: #efe8d9;      /* beige: superficies secundarias, filas, barras */
+  --color-ink: #20221e;         /* negro suave: texto e íconos (14.5:1 sobre marfil) */
+  --color-muted: #5d5f54;       /* texto secundario (5.9:1 sobre marfil) */
+  --color-line: #e0d8c6;        /* divisores */
+  --color-stone: #8c8878;       /* bordes en hover y punteados */
+  --color-forest: #294333;      /* verde bosque: acción principal, pie (10.8:1 con blanco) */
+  --color-forest-hover: #1e3326;
+  --color-sage: #87977a;        /* salvia: superficies; encima solo texto ink (5.1:1) */
+  --color-sage-soft: #e6eadc;   /* salvia claro: bloques y estados activos */
+  --color-pistachio: #c3cda5;   /* fondos secundarios y formas orgánicas */
+  --color-gold: #c5a15a;        /* estrellas, líneas, detalles. Nunca texto sobre fondos claros */
+  --color-gold-hover: #a9853f;
+  --color-gold-soft: #f6edd8;
+  --color-gold-ink: #76591f;    /* texto dorado legible (5.6:1 sobre gold-soft) */
+  --color-terra: #c98268;       /* terracota: acentos cálidos puntuales. Nunca texto */
+  --color-terra-soft: #f7e6dd;
+  --color-terra-ink: #8a4630;   /* texto terracota legible (5.8:1 sobre terra-soft) */
   --color-danger: #b42318;
-  --color-danger-soft: #fef3f2;
-  --color-success: #4a6b53;
+  --color-danger-soft: #fcebe8;
+  --color-success: #294333;
 
   --font-display: var(--font-playfair), "Times New Roman", serif;
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  /* Etiquetas 6, botones y campos 10, tarjetas 14, bloques 20. */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 14px;
+  --radius-2xl: 20px;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-float: 0 8px 24px rgb(10 10 10 / 0.08);
+  --shadow-float: 0 10px 30px rgb(41 67 51 / 0.12);
 
   --animate-fade-in: fade-in 220ms var(--ease-out-soft) both;
   --animate-sheet-in: sheet-in 240ms var(--ease-out-soft) both;
   --animate-side-in: side-in 300ms var(--ease-out-soft) both;
-  --animate-pop: pop 350ms var(--ease-out-soft);
+  --animate-pop: pop 260ms var(--ease-out-soft);
   --animate-rise: rise 600ms var(--ease-out-soft) both;
   --animate-settle: settle 900ms var(--ease-out-soft) both;
   --animate-kenburns: kenburns 7s linear both;
@@ -54,7 +63,7 @@
     to { transform: none; }
   }
   @keyframes pop {
-    40% { transform: scale(1.3); }
+    40% { transform: scale(1.14); }
   }
   /* Entrada de la portada: sube y aparece. */
   @keyframes rise {
@@ -93,7 +102,10 @@
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: var(--color-olive-soft);
+    background: var(--color-pistachio);
+  }
+  footer :focus-visible {
+    outline-color: var(--color-gold) !important;
   }
   :focus-visible {
     outline: 2px solid var(--color-ink);
@@ -106,6 +118,15 @@
   /* Evita el zoom de iOS al enfocar campos */
   input, select, textarea {
     font-size: max(16px, 1em);
+  }
+  /* La página de atrás no se desplaza con un diálogo abierto. El fondo necesita overflow: hidden para que
+     overscroll-behavior surta efecto; Safari aún no lo aplica si el contenido no desborda. */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
 }
 
@@ -138,13 +159,13 @@
   [data-reveal]:not([data-shown]),
   [data-reveal]:not([data-shown]) [data-stagger] > * {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(10px);
   }
   [data-reveal],
   [data-reveal] [data-stagger] > * {
     transition:
-      opacity 500ms var(--ease-out-soft),
-      transform 500ms var(--ease-out-soft);
+      opacity 300ms var(--ease-out-soft),
+      transform 300ms var(--ease-out-soft);
   }
   [data-reveal] [data-stagger] > * {
     transition-delay: calc(min(var(--i, 0), 5) * 60ms);

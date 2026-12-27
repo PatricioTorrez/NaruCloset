@@ -70,7 +70,7 @@ function Toolbar({
   filterCount,
 }: Props & { onOpenFilters: () => void; filterCount: number }) {
   return (
-    <div className="flex flex-col gap-3 lg:col-span-2 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex min-w-0 flex-col gap-3 lg:col-span-2 lg:flex-row lg:items-center lg:justify-between">
       <Form action={basePath} className="flex w-full gap-2 lg:max-w-md" role="search">
         <HiddenCarry query={query} except={['q']} />
         <label htmlFor="buscar" className="sr-only">
@@ -90,11 +90,11 @@ function Toolbar({
         </Button>
       </Form>
 
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted" aria-live="polite">
           {total === 1 ? '1 producto' : `${total} productos`}
         </p>
-        <div className="flex items-center gap-2">
+        <div className="flex w-full items-center gap-2 sm:w-auto">
           <Button variant="secondary" size="sm" className="h-11 lg:hidden" onClick={onOpenFilters}>
             <SlidersHorizontal className="size-4" />
             Filtros{filterCount > 0 && ` (${filterCount})`}
@@ -114,8 +114,8 @@ function QuickFilters({ basePath, query, onOpenFilters }: { basePath: string; qu
   const price = priceRangeLabel(query);
   const pill = (active: boolean) =>
     cn(
-      'inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm transition-colors duration-150',
-      active ? 'border-olive bg-olive text-white' : 'border-line bg-white text-ink',
+      'inline-flex h-11 shrink-0 items-center gap-1.5 rounded-md border px-4 text-sm transition-colors duration-150',
+      active ? 'border-forest bg-forest text-white' : 'border-line bg-white text-ink',
     );
   return (
     <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:hidden" aria-label="Filtros rápidos" role="group">
@@ -143,7 +143,7 @@ function QuickFilters({ basePath, query, onOpenFilters }: { basePath: string; qu
 function SortSelect({ basePath, query }: { basePath: string; query: CatalogQuery }) {
   const ref = useRef<HTMLFormElement>(null);
   return (
-    <Form action={basePath} ref={ref}>
+    <Form action={basePath} ref={ref} className="min-w-0 flex-1">
       <HiddenCarry query={query} except={['orden']} />
       <label htmlFor="orden" className="sr-only">
         Ordenar
@@ -153,7 +153,7 @@ function SortSelect({ basePath, query }: { basePath: string; query: CatalogQuery
         name="orden"
         defaultValue={query.sort ?? 'new'}
         onChange={() => ref.current?.requestSubmit()}
-        className="h-11 rounded-md border border-line bg-white pr-8 pl-3 text-sm focus:border-ink focus:outline-none"
+        className="h-11 w-full rounded-md border border-line bg-white pr-8 pl-3 text-sm focus:border-ink focus:outline-none"
       >
         <option value="new">Más recientes</option>
         <option value="price_asc">Precio: menor a mayor</option>
@@ -186,7 +186,7 @@ function FilterForm({
 
       {categories.length > 0 && (
         <fieldset>
-          <legend className="mb-3 text-sm font-medium">Categoría</legend>
+          <legend className="font-display mb-3 text-lg">Categoría</legend>
           <div className="flex flex-col">
             <RadioRow name="categoria" value="" label="Todas" defaultChecked={!query.category} onChange={submit} />
             {categories.map((c) => (
@@ -205,7 +205,7 @@ function FilterForm({
 
       {sizes.length > 0 && (
         <fieldset>
-          <legend className="mb-3 text-sm font-medium">Talla</legend>
+          <legend className="font-display mb-3 text-lg">Talla</legend>
           <div className="flex flex-wrap gap-2">
             {sizes.map((s) => (
               <label key={s.id} className="cursor-pointer">
@@ -220,7 +220,7 @@ function FilterForm({
                 <span
                   className={cn(
                     'inline-flex h-11 min-w-11 items-center justify-center rounded-md border border-line bg-white px-3 text-sm',
-                    'transition-colors duration-150 peer-checked:border-olive peer-checked:bg-olive peer-checked:text-white',
+                    'transition-colors duration-150 peer-checked:border-forest peer-checked:bg-forest peer-checked:text-white',
                     'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink',
                   )}
                 >
@@ -234,7 +234,7 @@ function FilterForm({
 
       {colors.length > 0 && (
         <fieldset>
-          <legend className="mb-3 text-sm font-medium">Color</legend>
+          <legend className="font-display mb-3 text-lg">Color</legend>
           <div className="flex flex-col">
             {colors.map((c) => (
               <label key={c.id} className="flex min-h-11 cursor-pointer items-center gap-3 text-[0.9375rem]">
@@ -244,7 +244,7 @@ function FilterForm({
                   value={c.id}
                   defaultChecked={query.colorIds?.includes(c.id)}
                   onChange={submit}
-                  className="size-[18px] accent-olive"
+                  className="size-[18px] accent-forest"
                 />
                 <span className="size-5 rounded-full border border-line" style={{ backgroundColor: c.hex }} aria-hidden />
                 {c.name}
@@ -255,7 +255,7 @@ function FilterForm({
       )}
 
       <fieldset>
-        <legend className="mb-3 text-sm font-medium">Precio</legend>
+        <legend className="font-display mb-3 text-lg">Precio</legend>
         <div className="flex items-center gap-2">
           <PriceInput name="min" label="Desde" defaultValue={query.priceMin} onCommit={submit} />
           <span className="text-muted" aria-hidden>
@@ -272,7 +272,7 @@ function FilterForm({
           value="1"
           defaultChecked={query.onlyAvailable}
           onChange={submit}
-          className="size-[18px] accent-olive"
+          className="size-[18px] accent-forest"
         />
         Solo disponibles
       </label>
@@ -351,7 +351,7 @@ function RadioRow({
 }) {
   return (
     <label className="flex min-h-10 cursor-pointer items-center gap-3 text-[0.9375rem]">
-      <input type="radio" name={name} value={value} defaultChecked={defaultChecked} onChange={onChange} className="size-[18px] accent-olive" />
+      <input type="radio" name={name} value={value} defaultChecked={defaultChecked} onChange={onChange} className="size-[18px] accent-forest" />
       {label}
     </label>
   );

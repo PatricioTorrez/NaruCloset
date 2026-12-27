@@ -85,6 +85,7 @@ Debe sentirse como una boutique contemporánea, no como una plantilla genérica 
 
 ### Paleta de colores
 
+> **Vigente desde 2026-12-26: identidad D-042** (marfil, salvia, bosque, pistache, dorado y terracota); ver `docs/DESIGN_SYSTEM.md`. Lo que sigue es histórico.
 > Actualizada el 2026-11-29 a petición del dueño (D-034). La paleta original (Warm Ivory, Deep Espresso, Soft Sand, Muted Mocha, Dusty Rose) quedó reemplazada. Detalle y reglas de contraste: `docs/DESIGN_SYSTEM.md` §1.
 
 | Color | Código | Uso |

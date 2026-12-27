@@ -4,6 +4,20 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). F
 
 ## [No publicado]
 
+### Cambiado — 2026-12-26 · Nueva identidad visual
+- Rediseño completo del sitio y del panel: fondo marfil, verdes salvia, pistache y bosque, detalles dorados y terracota, curvas orgánicas, estrellas, ramas y silueta de gato.
+- Portada editorial con marco curvo; sin fotografías muestra un perchero ilustrado. Colecciones con foto de su prenda más reciente. Regalos enlaza directo a cada rango de precio.
+- Nueva franja «Cómo comprar» y pie verde bosque.
+- Etiquetas más claras: agotado en negro y cancelado en rojo.
+- Botón para pausar la portada.
+- Logotipo completo, con «CLOSET», en el encabezado.
+
+### Datos — 2026-12-26
+- 20 productos de prueba con ilustraciones para ver el diseño; no son mercancía real.
+
+### Corregido — 2026-12-26
+- El catálogo y el Resumen del panel ya no se desbordan en teléfono.
+
 ### Datos — 2026-11-30
 - Se borraron todos los productos de prueba con sus fotos e historial; el catálogo queda vacío y listo para productos reales.
 

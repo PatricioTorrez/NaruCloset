@@ -179,7 +179,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
                     <span
                       className={cn(
                         'flex h-full flex-col overflow-hidden rounded-md border border-line bg-white transition-shadow duration-150',
-                        'peer-checked:border-ink peer-checked:shadow-[0_0_0_1px_var(--color-ink)]',
+                        'peer-checked:border-forest peer-checked:shadow-[0_0_0_1px_var(--color-forest)]',
                         'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink',
                       )}
                     >
@@ -240,7 +240,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
                     <span
                       className={cn(
                         'inline-flex h-11 min-w-12 items-center justify-center rounded-md border px-3 text-sm transition-colors duration-150',
-                        'peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white',
+                        'peer-checked:border-forest peer-checked:bg-forest peer-checked:text-white',
                         'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink',
                         out ? 'border-line bg-transparent text-muted line-through' : 'border-line bg-white',
                         !exists && 'cursor-not-allowed opacity-40',
@@ -248,7 +248,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
                     >
                       {s.name}
                     </span>
-                    {low && <span className="text-[0.6875rem] leading-none text-gold-ink">{low}</span>}
+                    {low && <span className="text-[0.6875rem] leading-none text-terra-ink">{low}</span>}
                   </label>
                 );
               })}
@@ -274,7 +274,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
             className={cn(
               'size-2 rounded-full',
               status.tone === 'ok' && 'bg-success',
-              status.tone === 'low' && 'bg-gold',
+              status.tone === 'low' && 'bg-terra',
               status.tone === 'out' && 'bg-danger',
               status.tone === 'idle' && 'bg-line',
             )}
@@ -288,7 +288,7 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
               href={whatsappLink(whatsapp, message)}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-12 items-center justify-center gap-2 rounded-md bg-olive px-6 font-medium text-white transition-colors duration-200 hover:bg-olive-hover active:scale-[0.98] md:inline-flex"
+              className="hidden h-12 items-center justify-center gap-2 rounded-md bg-forest px-6 font-medium text-white transition-colors duration-200 hover:bg-forest-hover active:scale-[0.98] md:inline-flex"
             >
               <MessageCircle className="size-5" />
               Pedir por WhatsApp

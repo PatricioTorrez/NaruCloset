@@ -133,7 +133,7 @@ export function SizeGuideEditor({
               onClick={() => toggleSize(name)}
               className={cn(
                 'inline-flex h-10 min-w-11 items-center justify-center rounded-md border px-3 text-sm transition-colors duration-150',
-                selected.includes(name) ? 'border-olive bg-olive text-white' : 'border-line hover:border-stone',
+                selected.includes(name) ? 'border-forest bg-forest text-white' : 'border-line hover:border-stone',
               )}
             >
               {name}

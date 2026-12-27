@@ -11,9 +11,9 @@ const base =
   'active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-olive text-white hover:bg-olive-hover',
-  secondary: 'border border-ink bg-white text-ink hover:bg-subtle',
-  ghost: 'text-ink hover:bg-subtle',
+  primary: 'bg-forest text-white hover:bg-forest-hover',
+  secondary: 'border border-forest bg-transparent text-forest hover:bg-sage-soft',
+  ghost: 'text-ink hover:bg-sage-soft',
   danger: 'bg-danger text-white hover:bg-[#912018]',
 };
 

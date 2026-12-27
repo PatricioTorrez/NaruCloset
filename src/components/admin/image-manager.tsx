@@ -103,7 +103,7 @@ export function ImageManager({
         />
         <label
           htmlFor={inputId}
-          className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-md bg-olive px-5 text-[0.9375rem] font-medium text-white hover:bg-olive-hover"
+          className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-md bg-forest px-5 text-[0.9375rem] font-medium text-white hover:bg-forest-hover"
         >
           <ImagePlus className="size-4" aria-hidden />
           {uploadLabel}

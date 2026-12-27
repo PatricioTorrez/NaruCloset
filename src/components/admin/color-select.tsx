@@ -172,7 +172,7 @@ export function ColorSelect({
             >
               {o.hex ? <Swatch hex={o.hex} /> : <span className="size-5 shrink-0" aria-hidden />}
               <span className="min-w-0 flex-1 truncate">{o.label}</span>
-              {o.value === value && <Check className="size-4 shrink-0 text-olive" aria-hidden />}
+              {o.value === value && <Check className="size-4 shrink-0 text-forest" aria-hidden />}
             </li>
           ))}
         </ul>

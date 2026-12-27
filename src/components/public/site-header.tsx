@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Search, Sparkles, X } from 'lucide-react';
-import { Logo } from '@/components/brand/logo';
+import { LogoStacked } from '@/components/brand/logo';
 import { AUDIENCES } from '@/lib/icons';
 import { cn } from '@/lib/cn';
 import { HeaderListLink } from './list-count';
@@ -52,11 +52,11 @@ function HeaderView({ storeName, pathname }: { storeName: string; pathname: stri
     pathname !== null && (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas/92 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas/95 backdrop-blur-md">
       <div className="container-page">
-        <div className="flex h-16 items-center gap-3 md:grid md:h-[68px] md:grid-cols-[1fr_auto_1fr] md:gap-6">
-          <Link href="/" className="mr-auto py-2" aria-label={`${storeName}, inicio`}>
-            <Logo name={storeName} priority className="h-11 md:h-[3.25rem]" />
+        <div className="flex h-[72px] items-center gap-3 md:grid md:h-[88px] md:grid-cols-[1fr_auto_1fr] md:gap-6">
+          <Link href="/" className="mr-auto py-1" aria-label={`${storeName}, inicio`}>
+            <LogoStacked name={storeName} priority className="max-md:h-14 md:h-[4.25rem]" />
           </Link>
 
           <nav aria-label="Principal" className="hidden md:block">
@@ -70,7 +70,7 @@ function HeaderView({ storeName, pathname }: { storeName: string; pathname: stri
                       aria-current={active ? 'page' : undefined}
                       className={cn(
                         'inline-block border-b-[1.5px] py-2 transition-colors duration-150',
-                        active ? 'border-ink text-ink' : 'border-transparent text-muted hover:border-ink hover:text-ink',
+                        active ? 'border-forest font-medium text-forest' : 'border-transparent text-ink/80 hover:border-gold hover:text-ink',
                       )}
                     >
                       {label}
@@ -88,7 +88,7 @@ function HeaderView({ storeName, pathname }: { storeName: string; pathname: stri
               aria-expanded={searchOpen}
               aria-controls="header-search-panel"
               aria-label={searchOpen ? 'Cerrar búsqueda' : 'Buscar prendas'}
-              className="inline-flex size-11 items-center justify-center rounded-full hover:bg-subtle"
+              className="inline-flex size-11 items-center justify-center rounded-full hover:bg-sage-soft"
             >
               {searchOpen ? <X className="size-5" aria-hidden /> : <Search className="size-5" strokeWidth={1.75} aria-hidden />}
             </button>
@@ -109,7 +109,7 @@ function HeaderView({ storeName, pathname }: { storeName: string; pathname: stri
             <label htmlFor="header-search" className="sr-only">
               Buscar prendas
             </label>
-            <div className="mx-auto flex h-11 max-w-xl items-center gap-2 rounded-full border border-ink bg-white px-4 text-muted">
+            <div className="mx-auto flex h-11 max-w-xl items-center gap-2 rounded-md border border-forest bg-white px-4 text-muted">
               <Search className="size-4 shrink-0" aria-hidden />
               <input
                 ref={inputRef}
@@ -123,7 +123,7 @@ function HeaderView({ storeName, pathname }: { storeName: string; pathname: stri
           </form>
         )}
 
-        <nav aria-label="Secciones" className="-mx-4 overflow-x-auto px-4 pb-3 [scrollbar-width:none] md:hidden">
+        <nav aria-label="Secciones" className="-mx-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:hidden">
           <ul className="flex gap-1.5">
             {pills.map(({ href, label, Icon }) => {
               const active = isActive(href);
@@ -133,8 +133,8 @@ function HeaderView({ storeName, pathname }: { storeName: string; pathname: stri
                     href={href}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[0.9375rem] transition-colors duration-200',
-                      active ? 'font-medium text-ink underline decoration-olive decoration-2 underline-offset-[10px]' : 'text-muted hover:bg-subtle hover:text-ink',
+                      'inline-flex h-11 items-center gap-1.5 rounded-md px-3.5 text-[0.9375rem] transition-colors duration-200',
+                      active ? 'bg-sage-soft font-medium text-forest' : 'text-muted hover:text-ink',
                     )}
                   >
                     {Icon && <Icon className="size-4" aria-hidden strokeWidth={1.5} />}

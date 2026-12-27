@@ -5,7 +5,7 @@ import { openListSheet } from '@/lib/saved-lists';
 import { useSavedList } from './use-saved-lists';
 import { cn } from '@/lib/cn';
 
-/** Contador de «Mi lista» (pastilla oliva); no aparece si la lista está vacía y salta al cambiar. */
+/** Contador de «Mi lista» (verde bosque); no aparece si la lista está vacía y salta al cambiar. */
 export function ListCountBadge({ className }: { className?: string }) {
   const { items } = useSavedList();
   if (items.length === 0) return null;
@@ -14,7 +14,7 @@ export function ListCountBadge({ className }: { className?: string }) {
       // La clave nueva vuelve a montar la pastilla y repite la animación con cada cambio.
       key={items.length}
       className={cn(
-        'inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-olive px-1 text-[0.6875rem] font-medium text-white tabular-nums motion-safe:animate-pop',
+        'inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-forest px-1 text-[0.6875rem] font-medium text-white tabular-nums motion-safe:animate-pop',
         className,
       )}
       aria-hidden
@@ -31,7 +31,7 @@ export function HeaderListLink() {
     <button
       type="button"
       onClick={openListSheet}
-      className="relative hidden size-11 items-center justify-center rounded-full hover:bg-subtle md:inline-flex"
+      className="relative hidden size-11 items-center justify-center rounded-full hover:bg-sage-soft md:inline-flex"
       aria-label={items.length ? `Mi lista, ${items.length} prendas` : 'Mi lista'}
     >
       <Heart className="size-5" strokeWidth={1.75} aria-hidden />

@@ -8,7 +8,7 @@ import type { Day } from '@/lib/chart-days';
 /**
  * Ingresos por día (una serie). Barras finas con extremo redondeado de 4 px anclado a la base,
  * separación de 2 px, tooltip al pasar el cursor o enfocar, y tabla equivalente para lectores de pantalla.
- * Color: Dusty Rose (validado: banda de luminosidad y contraste ≥ 3:1 sobre blanco).
+ * Color: verde bosque (10.8:1 sobre blanco).
  */
 export function SalesChart({ series, days }: { series: Day[]; days: number }) {
   const [hover, setHover] = useState<number | null>(null);
@@ -39,7 +39,7 @@ export function SalesChart({ series, days }: { series: Day[]; days: number }) {
               tabIndex={-1}
             >
               <div
-                className="w-full rounded-t-[4px] bg-gold transition-opacity duration-150"
+                className="w-full rounded-t-[4px] bg-forest transition-opacity duration-150"
                 style={{
                   height: d.revenue > 0 ? `max(${(d.revenue / max) * 100}%, 3px)` : '0px',
                   opacity: hover === null || hover === i ? 1 : 0.45,
