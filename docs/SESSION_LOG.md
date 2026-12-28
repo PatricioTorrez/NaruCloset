@@ -13,7 +13,7 @@
 - Mensaje de WhatsApp por producto según color y talla, con su enlace (D-048). El dueño autorizó el push y la publicación.
 
 **Pendiente**
-- SEC-01 y RED-01. Ventas reales en la columna «Vendidas»: se revisó con datos simulados.
+- RED-01 (SEC-01 quedó activo y comprobado en vivo). Ventas reales en la columna «Vendidas»: se revisó con datos simulados.
 
 **Notas**
 - Safari no codifica WebP desde canvas: ahí las fotos se guardan en JPEG comprimido. Para WebP siempre haría falta convertir en el servidor (dependencia nueva, sin aprobar).
