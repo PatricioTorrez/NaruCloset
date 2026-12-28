@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { effectivePrice, formatBytes, formatPrice, freeSlug, slugify, whatsappLink } from '@/lib/format';
+import { effectivePrice, formatBytes, formatPrice, freeSlug, productMessage, slugify, whatsappLink } from '@/lib/format';
 import { friendlyError } from '@/lib/errors';
 
 describe('formatPrice', () => {
@@ -47,6 +47,22 @@ describe('whatsappLink', () => {
       'https://wa.me/525512345678?text=Hola%2C%20%C2%BFtienen%20talla%20M%3F',
     );
   });
+});
+
+describe('productMessage', () => {
+  const p = { name: 'Blusa', url: 'https://x.mx/producto/blusa', price: 100, color: 'Negro', hasSizes: true, soldOut: false };
+  it('con talla pregunta si está disponible e incluye el enlace', () => {
+    expect(productMessage({ ...p, size: 'M' })).toBe(
+      ['Hola, ¿está disponible esta prenda?', 'Blusa', 'Color: Negro', 'Talla: M', `Precio: ${formatPrice(100)}`, p.url].join('\n'),
+    );
+  });
+  it('sin talla pregunta por las tallas', () => {
+    const m = productMessage(p);
+    expect(m).toContain('¿Qué tallas tienen disponibles?');
+    expect(m).not.toContain('Talla:');
+    expect(m).toContain(p.url);
+  });
+  it('agotado pregunta si volverá', () => expect(productMessage({ ...p, size: 'M', soldOut: true })).toContain('¿volverán a tener'));
 });
 
 describe('friendlyError', () => {

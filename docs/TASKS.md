@@ -29,6 +29,7 @@ _(ninguna)_
 
 ## Finalizadas
 
+- [x] WEB-02 — Mensaje de WhatsApp por producto según color y talla (D-048) (2026-12-28)
 - [x] WEB-01 — Texto verde en la franja «Cómo comprar», WhatsApp activo, botones de contacto, sin Nosotros ni Regalos, guía de tallas y adornos visibles en teléfono (D-044, D-045). Migración 12 (`messenger_username`) aplicada con autorización (2026-12-28)
 - [x] ADM-02 — Productos e inventario en una lista con Total/Vendidas/Disponibles, sin Entradas ni slug, fotos a WebP con aviso de peso, enlace secreto (D-046, D-047). Probado en local con sesión y escrituras simuladas (2026-12-28)
 

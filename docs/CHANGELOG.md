@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). F
 
 ### Agregado — 2026-12-28
 - Botones de WhatsApp, Instagram y Messenger; el mensaje de WhatsApp ya va escrito.
+- En cada producto, preguntar por WhatsApp con su enlace; la pregunta cambia según el color y la talla elegidos.
 - Guía de tallas para mujer y hombre, con cómo medirse.
 - Panel: total y vendidas junto a disponibles; aviso de cuánto se comprimió cada foto; enlace secreto opcional de acceso.
 

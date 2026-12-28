@@ -60,6 +60,27 @@ test.describe('sitio público', () => {
     }
   });
 
+  test('producto: el mensaje de WhatsApp lleva el enlace y cambia al elegir talla', async ({ page }) => {
+    await page.goto('/catalogo');
+    const first = page.locator('a[href^="/producto/"]').first();
+    test.skip((await first.count()) === 0, 'No hay productos visibles para probar.');
+    const path = (await first.getAttribute('href'))!.split('?')[0];
+    await page.goto(path);
+    const ask = page.locator('a[href*="wa.me"][href*="Precio"]:visible');
+    const shown = await ask.first().waitFor({ timeout: 8_000 }).then(() => true, () => false);
+    test.skip(!shown, 'WhatsApp no está activado.');
+    const text = async () => new URL((await ask.first().getAttribute('href'))!).searchParams.get('text')!;
+    expect(await text()).toContain(path);
+    const size = page.locator('input[name="size"]:not(:disabled)').first();
+    test.skip((await size.count()) === 0 || (await size.isChecked()), 'La prenda no tiene tallas por elegir.');
+    expect(await text()).toContain('¿Qué tallas tienen disponibles?');
+    // La página puede no estar hidratada todavía: se reintenta como lo haría una persona.
+    await expect(async () => {
+      await page.locator('label:has(input[name="size"]:not(:disabled))').first().click();
+      expect(await text()).toContain('Talla: ');
+    }).toPass({ timeout: 10_000 });
+  });
+
   test('en el catálogo del teléfono siguen las pestañas', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'movil', 'Solo teléfono.');
     await page.goto('/catalogo');

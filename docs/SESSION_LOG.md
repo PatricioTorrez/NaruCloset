@@ -10,6 +10,8 @@
 - Sitio (D-044, D-045) y panel (D-046, D-047) a pedido del dueño. Migración 12 y número de WhatsApp aplicados en la base con su autorización.
 - Los adornos no se veían en teléfono porque tenían `hidden … md/lg/xl:block`; ahora tienen posición propia en móvil.
 
+- Mensaje de WhatsApp por producto según color y talla, con su enlace (D-048). El dueño autorizó el push y la publicación.
+
 **Pendiente**
 - SEC-01 y RED-01. Ventas reales en la columna «Vendidas»: se revisó con datos simulados.
 

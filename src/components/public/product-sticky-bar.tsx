@@ -1,13 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { MessageCircle } from 'lucide-react';
+import { ChannelIcon } from '@/components/brand/channel-icon';
 import { formatPrice } from '@/lib/format';
 
 export type StickyState =
-  | { kind: 'order'; href: string }
-  | { kind: 'choose'; label: string }
-  | { kind: 'soldout' }
+  | { kind: 'ask'; href: string }
+  | { kind: 'choose'; label: string; href: string }
   | { kind: 'contact' };
 
 const action = 'inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-md px-5 font-medium transition-colors duration-200';
@@ -40,21 +39,27 @@ export function ProductStickyBar({
             <span className="text-xs text-muted tabular-nums line-through">{formatPrice(regularPrice)}</span>
           )}
         </p>
-        {state.kind === 'order' && (
+        {state.kind === 'ask' && (
           <a href={state.href} target="_blank" rel="noopener noreferrer" className={`${action} bg-forest text-white active:scale-[0.98]`}>
-            <MessageCircle className="size-5" aria-hidden />
-            Pedir por WhatsApp
+            <ChannelIcon channel="whatsapp" className="size-5 shrink-0" />
+            Preguntar
           </a>
         )}
         {state.kind === 'choose' && (
+          <>
           <button type="button" onClick={onChoose} className={`${action} border border-forest text-forest active:scale-[0.98]`}>
             {state.label}
           </button>
-        )}
-        {state.kind === 'soldout' && (
-          <button type="button" disabled className={`${action} bg-subtle text-muted`}>
-            Sin existencias
-          </button>
+          <a
+            href={state.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Preguntar por WhatsApp"
+            className="inline-flex size-12 shrink-0 items-center justify-center rounded-md bg-forest text-white active:scale-[0.98]"
+          >
+            <ChannelIcon channel="whatsapp" className="size-6" />
+          </a>
+          </>
         )}
         {state.kind === 'contact' && (
           <Link href="/contacto" className={`${action} bg-forest text-white active:scale-[0.98]`}>

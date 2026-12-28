@@ -4,10 +4,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { MessageCircle, Ruler } from 'lucide-react';
+import { Ruler } from 'lucide-react';
+import { ChannelIcon } from '@/components/brand/channel-icon';
 import { cn } from '@/lib/cn';
 import { publicImageUrl } from '@/lib/env';
-import { formatPrice, lowStockLabel, whatsappLink } from '@/lib/format';
+import { formatPrice, lowStockLabel, productMessage, whatsappLink } from '@/lib/format';
 import { ProductPrice } from './product-card';
 import type { ProductDetail } from '@/lib/queries/catalog';
 import { FIT_LABEL } from '@/lib/size-guide';
@@ -88,23 +89,27 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
     status = { text: available === 1 ? 'Última pieza disponible' : `Últimas ${available} piezas`, tone: 'low' };
   else status = { text: 'Disponible', tone: 'ok' };
 
-  const message = [
-    `Hola, me interesa este producto de Naru Closet:`,
-    `${product.name}`,
-    selectedColor ? `Color: ${selectedColor.name}` : null,
-    selectedSize ? `Talla: ${selectedSize.name}` : null,
-    `Precio: ${formatPrice(price)}`,
-    productUrl,
-  ]
-    .filter(Boolean)
-    .join('\n');
+  const soldOut = totalAvailable === 0 || (variant !== null && available === 0);
+  const askHref = whatsapp
+    ? whatsappLink(
+        whatsapp,
+        productMessage({
+          name: product.name,
+          url: productUrl,
+          price,
+          color: selectedColor?.name,
+          size: selectedSize?.name,
+          hasSizes: sizes.length > 0,
+          soldOut,
+        }),
+      )
+    : null;
 
-  // Barra fija del teléfono: misma lógica que el botón principal.
+  // Barra fija del teléfono: sin talla elegida invita a elegirla, pero siempre se puede preguntar.
   let sticky: StickyState;
-  if (!whatsapp) sticky = { kind: 'contact' };
-  else if (totalAvailable === 0) sticky = { kind: 'soldout' };
-  else if (variant && available > 0) sticky = { kind: 'order', href: whatsappLink(whatsapp, message) };
-  else sticky = { kind: 'choose', label: variant ? 'Elige otra talla' : 'Elige tu talla' };
+  if (!askHref) sticky = { kind: 'contact' };
+  else if (soldOut || variant) sticky = { kind: 'ask', href: askHref };
+  else sticky = { kind: 'choose', label: 'Elige tu talla', href: askHref };
 
   const goToSizes = () => {
     const fieldset = document.getElementById('talla');
@@ -289,27 +294,17 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
           {status.text}
         </p>
 
-        {whatsapp ? (
-          available > 0 && variant ? (
-            <a
-              href={whatsappLink(whatsapp, message)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden h-12 items-center justify-center gap-2 rounded-md bg-forest px-6 font-medium text-white transition-colors duration-200 hover:bg-forest-hover active:scale-[0.98] md:inline-flex"
-            >
-              <MessageCircle className="size-5" />
-              Pedir por WhatsApp
-            </a>
-          ) : (
-            <button
-              type="button"
-              disabled
-              className="hidden h-12 items-center justify-center rounded-md bg-subtle px-6 font-medium text-muted md:inline-flex"
-            >
-              {totalAvailable === 0 || (variant && available === 0) ? 'Sin existencias' : 'Elige color y talla'}
-            </button>
-          )
-        ) : null}
+        {askHref && (
+          <a
+            href={askHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden h-12 items-center justify-center gap-2 rounded-md bg-forest px-6 font-medium text-white transition-colors duration-200 hover:bg-forest-hover active:scale-[0.98] md:inline-flex"
+          >
+            <ChannelIcon channel="whatsapp" className="size-5" />
+            Preguntar por WhatsApp
+          </a>
+        )}
         {details}
       </div>
     </div>

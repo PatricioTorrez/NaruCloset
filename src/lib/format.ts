@@ -60,6 +60,19 @@ export function whatsappLink(number: string, message: string): string {
   return `https://wa.me/${number.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
 }
 
+/**
+ * Mensaje de WhatsApp desde la ficha: pregunta por lo que la persona eligió e incluye el enlace del producto.
+ * Sin talla elegida pregunta por las tallas; si lo elegido está agotado, pregunta si volverá.
+ */
+export function productMessage(p: { name: string; url: string; price: number; color?: string | null; size?: string | null; hasSizes: boolean; soldOut: boolean }): string {
+  const question = p.soldOut
+    ? 'Hola, ¿volverán a tener disponible esta prenda?'
+    : p.size || !p.hasSizes
+      ? 'Hola, ¿está disponible esta prenda?'
+      : 'Hola, me interesa esta prenda. ¿Qué tallas tienen disponibles?';
+  return [question, p.name, p.color && `Color: ${p.color}`, p.size && `Talla: ${p.size}`, `Precio: ${formatPrice(p.price)}`, p.url].filter(Boolean).join('\n');
+}
+
 export const AUDIENCE_LABEL = { women: 'Mujer', men: 'Hombre', unisex: 'Unisex' } as const;
 
 export const PAYMENT_LABEL = {

@@ -62,6 +62,7 @@ El dueño aprobó el 2026-11-26 todas las recomendaciones de la auditoría ("Tú
 | D-045 | Medidas de referencia por talla, mujer y hombre, tomadas de guías publicadas (fuentes en `src/lib/size-guide-templates.ts`): plantillas del editor, página `/guia-de-tallas` y respaldo en la ficha cuando el producto no tiene guía propia ni de categoría. Siempre se avisa que son de referencia. Ajusta D-032 | 2026-12-28 |
 | D-046 | Enlace secreto del panel: con `ADMIN_ACCESS_KEY`, `/admin` responde 404 a quien no tenga sesión o no haya entrado con `/admin/login?llave=…` (cookie httpOnly de 90 días). Es una capa extra; contraseña, rol en servidor y RLS siguen siendo la barrera | 2026-12-28 |
 | D-047 | Panel: «Productos» e «Inventario» son una sola lista con Total, Vendidas y Disponibles; se elimina «Entradas» (las piezas se agregan por color y siguen registrándose como entrada en Movimientos; proveedor y costo ya no se capturan). El slug se genera solo al crear y no cambia al renombrar. Reemplaza en parte a D-025 | 2026-12-28 |
+| D-048 | En cada producto siempre se puede escribir por WhatsApp: el mensaje lleva nombre, color, precio y enlace, y la pregunta cambia (¿está disponible?, ¿qué tallas tienen?, ¿volverán a tener?). Ajusta la barra fija de D-033 | 2026-12-28 |
 | D-013 | Mantener los archivos MD de contexto (`PROJECT_CONTEXT`, `TASKS`, `DECISIONS`, `SESSION_LOG`) actualizados en cada sesión | 2026-11-26 |
 
 ## Decisiones técnicas de arquitectura
