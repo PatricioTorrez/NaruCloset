@@ -16,7 +16,18 @@ import {
   variantsCreateSchema,
 } from '@/lib/validations/schemas';
 import { STORAGE_BUCKET } from '@/lib/env';
+import { freeSlug } from '@/lib/format';
 import { sizeGuideSchema, type SizeGuide } from '@/lib/size-guide';
+
+/**
+ * La dirección pública se genera del nombre al crear y no cambia al renombrar: los enlaces compartidos siguen sirviendo (D-047).
+ */
+async function newSlug(supabase: Awaited<ReturnType<typeof createClient>>, table: 'products' | 'categories', name: string): Promise<string> {
+  const fallback = table === 'products' ? 'producto' : 'categoria';
+  const base = freeSlug(name, [], fallback);
+  const { data } = await supabase.from(table).select('slug').like('slug', `${base}%`).limit(1000);
+  return freeSlug(name, (data ?? []).map((r) => r.slug), fallback);
+}
 
 const formObject = (fd: FormData) => Object.fromEntries(fd.entries());
 
@@ -31,7 +42,7 @@ export async function saveCategory(_prev: ActionResult | null, fd: FormData): Pr
   const { error } =
     typeof id === 'string' && id
       ? await supabase.from('categories').update(parsed.data).eq('id', uuid.parse(id))
-      : await supabase.from('categories').insert(parsed.data);
+      : await supabase.from('categories').insert({ ...parsed.data, slug: await newSlug(supabase, 'categories', parsed.data.name) });
   if (error) return { ok: false, error: friendlyError(error) };
   refreshCatalog();
   return { ok: true, message: id ? 'Categoría actualizada.' : 'Categoría creada.' };
@@ -154,29 +165,21 @@ export async function saveProduct(
   const id = typeof rawId === 'string' && rawId ? uuid.parse(rawId) : null;
 
   if (id) {
-    const { data: before } = await supabase.from('products').select('slug').eq('id', id).single();
-    const { error } = await supabase.from('products').update(parsed.data).eq('id', id);
-    if (error) {
-      return error.code === '23505'
-        ? { ok: false, error: 'Ese slug ya lo usa otro producto.', fieldErrors: { slug: ['Ya está en uso.'] } }
-        : { ok: false, error: friendlyError(error) };
-    }
-    refreshCatalog(before?.slug, parsed.data.slug);
+    const { data: saved, error } = await supabase.from('products').update(parsed.data).eq('id', id).select('slug').single();
+    if (error) return { ok: false, error: friendlyError(error) };
+    refreshCatalog(saved.slug);
     return { ok: true, data: { id }, message: 'Producto guardado.' };
   }
 
-  // Un producto nuevo nace oculto; se muestra desde Inventario (ojo).
-  const { data, error } = await supabase.from('products').insert({ ...parsed.data, is_active: false }).select('id').single();
-  if (error) {
-    return error.code === '23505'
-      ? { ok: false, error: 'Ese slug ya lo usa otro producto.', fieldErrors: { slug: ['Ya está en uso.'] } }
-      : { ok: false, error: friendlyError(error) };
-  }
+  // Un producto nuevo nace oculto; se muestra con el ojo de la lista de productos.
+  const slug = await newSlug(supabase, 'products', parsed.data.name);
+  const { data, error } = await supabase.from('products').insert({ ...parsed.data, slug, is_active: false }).select('id').single();
+  if (error) return { ok: false, error: friendlyError(error) };
   refreshCatalog();
   return { ok: true, data: { id: data.id }, message: 'Producto creado.' };
 }
 
-/** Muestra u oculta un producto en la tienda (ojo de Inventario). */
+/** Muestra u oculta un producto en la tienda (ojo de la lista de productos). */
 export async function setProductVisibility(id: string, visible: boolean): Promise<ActionResult> {
   if (!(await actionAdmin())) return NOT_AUTHORIZED;
   const supabase = await createClient();

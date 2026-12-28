@@ -20,7 +20,7 @@ export default async function NewProductPage() {
       <PageHeader
         title="Nuevo producto"
         back={{ href: '/admin/productos', label: 'Productos' }}
-        description="Datos del modelo, sus colores y fotografías. Las tallas y cantidades se capturan después en Inventario; ahí también decide cuándo se muestra en la tienda."
+        description="Datos del modelo, sus colores y fotografías. Al guardar, captura las tallas y piezas en la lista de productos; ahí también decide cuándo se muestra en la tienda."
       />
       <Panel>
         <ProductForm categories={categories ?? []} colors={colors ?? []} />

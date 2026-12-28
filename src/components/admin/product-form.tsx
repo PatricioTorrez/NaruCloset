@@ -9,13 +9,11 @@ import { FIT_LABEL, type ProductFit } from '@/lib/size-guide';
 import { ColorRowsEditor, emptyColorRow, type ColorRow } from '@/components/admin/color-rows-editor';
 import { AUDIENCES, CategoryIcon, type AudienceKey } from '@/lib/icons';
 import { uploadProductImage } from '@/lib/images/upload';
-import { slugify } from '@/lib/format';
 import { cn } from '@/lib/cn';
 
 type Product = {
   id: string;
   name: string;
-  slug: string;
   description: string | null;
   category_id: string;
   audience: AudienceKey;
@@ -32,7 +30,7 @@ type FieldErrors = Record<string, string[] | undefined>;
 /**
  * Formulario del producto. Al crear incluye la sección de colores (cada color con su precio
  * opcional y sus fotos); al editar, los colores se gestionan en su propio panel.
- * La visibilidad en la tienda se decide en Inventario.
+ * La visibilidad en la tienda se decide en la lista de productos (ojo).
  */
 export function ProductForm({
   product,
@@ -45,8 +43,6 @@ export function ProductForm({
 }) {
   const router = useRouter();
   const [name, setName] = useState(product?.name ?? '');
-  const [slug, setSlug] = useState(product?.slug ?? '');
-  const [slugTouched, setSlugTouched] = useState(Boolean(product));
   const [rows, setRows] = useState<ColorRow[]>(() => (product ? [] : [emptyColorRow()]));
   const [fe, setFe] = useState<FieldErrors | undefined>();
   const [message, setMessage] = useState<{ tone: 'error' | 'success'; text: string } | null>(null);
@@ -129,7 +125,7 @@ export function ProductForm({
       router.push(
         failures.length
           ? `/admin/productos/${productId}?creado=1&aviso=fotos`
-          : `/admin/inventario?producto=${productId}&creado=1`,
+          : `/admin/productos?producto=${productId}&creado=1`,
       );
     });
   }
@@ -143,29 +139,11 @@ export function ProductForm({
             id="name"
             name="name"
             value={name}
-            onChange={(e) => {
-              setName(e.target.value);
-              if (!slugTouched) setSlug(slugify(e.target.value));
-            }}
+            onChange={(e) => setName(e.target.value)}
             maxLength={120}
             required
             aria-invalid={Boolean(err('name'))}
             aria-describedby={described('name')}
-          />
-        </Field>
-        <Field label="Slug (URL pública)" htmlFor="slug" error={err('slug')} hint={`/producto/${slug || 'slug'}`} className="md:col-span-2">
-          <Input
-            id="slug"
-            name="slug"
-            value={slug}
-            onChange={(e) => {
-              setSlugTouched(true);
-              setSlug(e.target.value.toLowerCase());
-            }}
-            maxLength={80}
-            required
-            aria-invalid={Boolean(err('slug'))}
-            aria-describedby={described('slug') ?? 'slug-hint'}
           />
         </Field>
       </div>

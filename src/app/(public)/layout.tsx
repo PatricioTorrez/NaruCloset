@@ -4,6 +4,8 @@ import { SiteFooter } from '@/components/public/site-footer';
 import { MobileTabBar } from '@/components/public/mobile-tab-bar';
 import { ListSheet } from '@/components/public/list-sheet';
 import { Toaster } from '@/components/public/toaster';
+import { ContactDock } from '@/components/public/contact-dock';
+import { contactChannels } from '@/lib/contact';
 import { getSettings } from '@/lib/queries/catalog';
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -28,6 +30,7 @@ export default async function PublicLayout({ children }: { children: React.React
       </div>
       <Suspense>
         <MobileTabBar />
+        <ContactDock channels={contactChannels(settings)} />
       </Suspense>
       <ListSheet whatsapp={whatsapp} storeName={settings.store_name} />
       <Toaster />

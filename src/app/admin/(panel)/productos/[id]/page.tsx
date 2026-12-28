@@ -70,7 +70,7 @@ export default async function EditProductPage(props: PageProps<'/admin/productos
             )}
           </span>
         }
-        actions={<ButtonLink href={`/admin/inventario?producto=${p.id}`} variant="secondary">Tallas e inventario</ButtonLink>}
+        actions={<ButtonLink href={`/admin/productos?producto=${p.id}`} variant="secondary">Tallas y piezas</ButtonLink>}
       />
       {sp.creado && (
         <div className="mb-6">

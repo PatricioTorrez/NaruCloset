@@ -16,6 +16,8 @@ export type ProcessedImage = {
 const MAIN_BOX = { width: 1200, height: 1500 };
 const THUMB_BOX = { width: 480, height: 600 };
 const TARGET_BYTES = 250 * 1024;
+/** Formatos que se aceptan al elegir fotos. Sin HEIC: así el iPhone la entrega ya convertida a JPG. */
+export const ACCEPTED_IMAGES = 'image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp';
 export const MAX_INPUT_BYTES = 25 * 1024 * 1024;
 
 function fit(w: number, h: number, box: { width: number; height: number }) {
@@ -46,7 +48,12 @@ export async function processImage(file: File): Promise<ProcessedImage> {
   if (file.size > MAX_INPUT_BYTES) throw new Error('La imagen supera 25 MB.');
 
   // imageOrientation respeta la rotación EXIF de fotos tomadas con el teléfono.
-  const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  } catch {
+    throw new Error('Este navegador no puede abrir ese formato. Pruebe con JPG o PNG.');
+  }
   try {
     const mainSize = fit(bitmap.width, bitmap.height, MAIN_BOX);
     const thumbSize = fit(bitmap.width, bitmap.height, THUMB_BOX);
@@ -58,7 +65,7 @@ export async function processImage(file: File): Promise<ProcessedImage> {
       main = await encode(bitmap, mainSize, type, 0.82);
     }
     // Reduce calidad gradualmente hasta acercarse al objetivo de peso.
-    for (const q of [0.74, 0.66, 0.58]) {
+    for (const q of [0.74, 0.66, 0.58, 0.5]) {
       if (main.size <= TARGET_BYTES) break;
       main = await encode(bitmap, mainSize, type, q);
     }

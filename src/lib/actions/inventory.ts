@@ -11,7 +11,6 @@ import {
   reasonSchema,
   reservationSchema,
   saleSchema,
-  stockEntrySchema,
   uuid,
   paymentMethods,
 } from '@/lib/validations/schemas';
@@ -25,23 +24,6 @@ function toIso(local: string | undefined | null): string | undefined {
   if (!local) return undefined;
   const d = new Date(local);
   return Number.isNaN(d.getTime()) ? undefined : d.toISOString();
-}
-
-export async function registerStockEntry(input: z.input<typeof stockEntrySchema>): Promise<ActionResult<{ id: string }>> {
-  if (!(await actionAdmin())) return NOT_AUTHORIZED;
-  const parsed = stockEntrySchema.safeParse(input);
-  if (!parsed.success) return { ok: false, error: 'Revise los datos de la entrada.', fieldErrors: fieldErrors(parsed.error) };
-
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc('register_stock_entry', {
-    p_items: parsed.data.items,
-    p_received_at: toIso(parsed.data.received_at),
-    p_supplier: parsed.data.supplier ?? undefined,
-    p_notes: parsed.data.notes ?? undefined,
-  });
-  if (error) return { ok: false, error: friendlyError(error) };
-  refreshCatalog();
-  return { ok: true, data: { id: data }, message: 'Entrada registrada. Las existencias se actualizaron.' };
 }
 
 /**

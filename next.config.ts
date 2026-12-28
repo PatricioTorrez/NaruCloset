@@ -22,6 +22,15 @@ const nextConfig: NextConfig = {
     // así no dependemos de la cuota de optimización del proveedor.
     unoptimized: true,
   },
+  // Páginas retiradas (D-044): los enlaces ya compartidos siguen llevando a algo útil.
+  async redirects() {
+    return [
+      { source: '/regalos', destination: '/catalogo', permanent: false },
+      { source: '/nosotros', destination: '/', permanent: false },
+      { source: '/admin/inventario', destination: '/admin/productos', permanent: false },
+      { source: '/admin/entradas/:path*', destination: '/admin/productos', permanent: false },
+    ];
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

@@ -5,6 +5,12 @@ export function formatPrice(value: number | string | null | undefined): string {
   return mxn.format(typeof value === 'string' ? Number(value) : value);
 }
 
+/** Peso de un archivo: «840 KB», «3.2 MB». */
+export function formatBytes(bytes: number): string {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
+
 export const DEFAULT_TIMEZONE = 'America/Mexico_City';
 
 export function formatDateTime(value: string | Date, timeZone = DEFAULT_TIMEZONE): string {
@@ -28,6 +34,16 @@ export function slugify(input: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 80);
+}
+
+/** Dirección de un producto o categoría a partir de su nombre; si ya está ocupada, agrega -2, -3… */
+export function freeSlug(name: string, taken: Iterable<string>, fallback: string): string {
+  const used = new Set(taken);
+  const base = slugify(name).slice(0, 74).replace(/-+$/, '') || fallback;
+  if (!used.has(base)) return base;
+  let n = 2;
+  while (used.has(`${base}-${n}`)) n += 1;
+  return `${base}-${n}`;
 }
 
 /** true si la fecha ya pasó. */

@@ -13,14 +13,12 @@ import { Checkbox, Field, FormMessage, Input, Textarea } from '@/components/ui/f
 import { Badge, EmptyState } from '@/components/ui/misc';
 import { ConfirmAction } from '@/components/ui/confirm';
 import { Cell, DataTable, Panel, Row } from '@/components/admin/page-header';
-import { slugify } from '@/lib/format';
 import { CATEGORY_ICONS, CATEGORY_ICON_KEYS, CategoryIcon } from '@/lib/icons';
 import { cn } from '@/lib/cn';
 
 type Category = {
   id: string;
   name: string;
-  slug: string;
   description: string | null;
   icon: string | null;
   sort_order: number;
@@ -39,7 +37,7 @@ export function CategoryManager({ categories, sizes }: { categories: Category[];
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
       <DataTable
-        head={['Nombre', 'Slug', 'Productos', 'Estado', '']}
+        head={['Nombre', 'Productos', 'Estado', '']}
         empty={categories.length === 0 && <EmptyState title="Sin categorías" description="Cree la primera con el formulario." />}
       >
         {categories.map((c) => (
@@ -52,7 +50,6 @@ export function CategoryManager({ categories, sizes }: { categories: Category[];
                 {c.name}
               </span>
             </Cell>
-            <Cell label="Slug" className="text-muted">{c.slug}</Cell>
             <Cell label="Productos" className="tabular-nums">{c.product_count}</Cell>
             <Cell label="Estado">
               {c.is_active ? <Badge tone="success">Activa</Badge> : <Badge>Oculta</Badge>}
@@ -140,8 +137,6 @@ function CategoryForm({
     return result;
   });
   const [name, setName] = useState(category?.name ?? '');
-  const [slug, setSlug] = useState(category?.slug ?? '');
-  const [slugTouched, setSlugTouched] = useState(Boolean(category));
   const [icon, setIcon] = useState(category?.icon ?? '');
   const fe = state && !state.ok ? state.fieldErrors : undefined;
 
@@ -153,27 +148,10 @@ function CategoryForm({
           id="cat-name"
           name="name"
           value={name}
-          onChange={(e) => {
-            setName(e.target.value);
-            if (!slugTouched) setSlug(slugify(e.target.value));
-          }}
+          onChange={(e) => setName(e.target.value)}
           required
           maxLength={60}
           aria-invalid={Boolean(fe?.name)}
-        />
-      </Field>
-      <Field label="Slug (URL)" htmlFor="cat-slug" error={fe?.slug?.[0]} hint="Se usa en el filtro: /catalogo?categoria=slug">
-        <Input
-          id="cat-slug"
-          name="slug"
-          value={slug}
-          onChange={(e) => {
-            setSlugTouched(true);
-            setSlug(e.target.value);
-          }}
-          required
-          maxLength={80}
-          aria-invalid={Boolean(fe?.slug)}
         />
       </Field>
       <fieldset className="flex flex-col gap-2">

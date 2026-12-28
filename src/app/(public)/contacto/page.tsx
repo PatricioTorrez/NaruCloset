@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import { AtSign, Mail, MessageCircle, Phone } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import { EmptyState } from '@/components/ui/misc';
 import { getSettings } from '@/lib/queries/catalog';
-import { whatsappLink } from '@/lib/format';
+import { ChannelIcon } from '@/components/brand/channel-icon';
+import { contactChannels } from '@/lib/contact';
 import { PageHeading } from '@/components/public/page-heading';
 
 export const metadata: Metadata = {
@@ -14,20 +15,9 @@ export const metadata: Metadata = {
 export default async function ContactPage() {
   const s = await getSettings();
   const channels = [
-    s.whatsapp_enabled && s.whatsapp_number
-      ? {
-          icon: MessageCircle,
-          label: 'WhatsApp',
-          value: s.whatsapp_number,
-          href: whatsappLink(s.whatsapp_number, `Hola ${s.store_name}, tengo una pregunta.`),
-          external: true,
-        }
-      : null,
-    s.instagram_handle
-      ? { icon: AtSign, label: 'Instagram', value: `@${s.instagram_handle}`, href: `https://instagram.com/${s.instagram_handle}`, external: true }
-      : null,
-    s.contact_email ? { icon: Mail, label: 'Correo', value: s.contact_email, href: `mailto:${s.contact_email}`, external: false } : null,
-    s.contact_phone ? { icon: Phone, label: 'Teléfono', value: s.contact_phone, href: `tel:${s.contact_phone.replace(/[^+0-9]/g, '')}`, external: false } : null,
+    ...contactChannels(s).map((c) => ({ ...c, icon: <ChannelIcon channel={c.key} className="size-6" />, external: true })),
+    s.contact_email ? { icon: <Mail className="size-6" strokeWidth={1.5} aria-hidden />, label: 'Correo', value: s.contact_email, href: `mailto:${s.contact_email}`, external: false } : null,
+    s.contact_phone ? { icon: <Phone className="size-6" strokeWidth={1.5} aria-hidden />, label: 'Teléfono', value: s.contact_phone, href: `tel:${s.contact_phone.replace(/[^+0-9]/g, '')}`, external: false } : null,
   ].filter((c) => c !== null);
 
   return (
@@ -46,7 +36,7 @@ export default async function ContactPage() {
                 className="flex items-center gap-4 rounded-lg border border-line bg-white p-5 transition-colors duration-200 hover:border-sage hover:bg-sage-soft"
               >
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-sage-soft text-forest">
-                  <c.icon className="size-6" strokeWidth={1.5} aria-hidden />
+                  {c.icon}
                 </span>
                 <span className="flex min-w-0 flex-col">
                   <span className="text-sm text-muted">{c.label}</span>

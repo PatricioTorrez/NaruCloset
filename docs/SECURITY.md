@@ -20,6 +20,10 @@
 | Funciones RPC | Verifican `private.current_role()` antes de tocar datos |
 | RLS | Última barrera: aunque alguien llame la API con la clave publishable, solo ve y modifica lo que su rol permite |
 
+### Enlace secreto (D-046)
+
+Con `ADMIN_ACCESS_KEY` (mínimo 24 caracteres, `npm run access-key`), `src/proxy.ts` responde 404 en `/admin/*` a quien no tenga sesión ni la cookie `naru_panel`, y `signIn` vuelve a exigirla. La cookie guarda una huella SHA-256, no la llave; cambiar la llave invalida los accesos. Oculta el panel, no sustituye a las capas de arriba. Sin la variable, `/admin` lleva al login como antes.
+
 ## 3. Roles (D-004)
 
 | Acción | Visitante | staff | owner |

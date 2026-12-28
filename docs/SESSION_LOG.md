@@ -4,6 +4,21 @@
 
 ---
 
+## 2026-12-28 — Sesión 6: contacto, tallas y panel
+
+**Hecho**
+- Sitio (D-044, D-045) y panel (D-046, D-047) a pedido del dueño. Migración 12 y número de WhatsApp aplicados en la base con su autorización.
+- Los adornos no se veían en teléfono porque tenían `hidden … md/lg/xl:block`; ahora tienen posición propia en móvil.
+
+**Pendiente**
+- SEC-01 y RED-01. Ventas reales en la columna «Vendidas»: se revisó con datos simulados.
+
+**Notas**
+- Safari no codifica WebP desde canvas: ahí las fotos se guardan en JPEG comprimido. Para WebP siempre haría falta convertir en el servidor (dependencia nueva, sin aprobar).
+- `forest` sobre `sage` da 3.5:1; para texto usar `forest-deep` (4.6:1).
+
+---
+
 ## 2026-12-26 — Sesión 5 (2.ª parte): rediseño integral D-042
 
 **Hecho**
@@ -11,6 +26,7 @@
 - `/regalos` carga sus prendas dentro de `<Suspense>` (Next avisaba en desarrollo). Desbordes en teléfono corregidos (RD-04).
 - Sin cambios en esquema, rutas, reglas de negocio ni dependencias.
 - A pedido del dueño: logotipo completo en el encabezado, 20 productos de prueba con 51 ilustraciones en la base compartida con producción (D-043), commit y push a `main`.
+- Ilustraciones propias en el inicio (`illustrations.tsx`, RD-05). Sin commit ni push todavía.
 
 **Pendiente**
 - Retirar los datos de prueba (DEMO-02). Imagen de referencia (RD-03). Teléfono real y Safari.

@@ -2,6 +2,7 @@ import 'server-only';
 import { cacheLife, cacheTag } from 'next/cache';
 import { createPublicClient } from '@/lib/supabase/public';
 import type { Database } from '@/types/database';
+import { isSizedClothing, referenceGuide } from '@/lib/size-guide-templates';
 import { resolveSizeGuide, type ProductFit, type SizeGuide } from '@/lib/size-guide';
 
 /**
@@ -20,10 +21,10 @@ export type PublicSettings = Pick<
   | 'store_name'
   | 'slogan'
   | 'description'
-  | 'about_text'
   | 'instagram_handle'
   | 'whatsapp_enabled'
   | 'whatsapp_number'
+  | 'messenger_username'
   | 'contact_email'
   | 'contact_phone'
   | 'show_sold_out_products'
@@ -41,7 +42,7 @@ export async function getSettings(): Promise<PublicSettings> {
   const { data, error } = await createPublicClient()
     .from('store_settings')
     .select(
-      'store_name, slogan, description, about_text, instagram_handle, whatsapp_enabled, whatsapp_number, contact_email, contact_phone, show_sold_out_products, low_stock_threshold, delivery_info, pickup_info, currency',
+      'store_name, slogan, description, instagram_handle, whatsapp_enabled, whatsapp_number, messenger_username, contact_email, contact_phone, show_sold_out_products, low_stock_threshold, delivery_info, pickup_info, currency',
     )
     .single();
   if (error) throw new Error(`settings: ${error.message}`);
@@ -148,8 +149,10 @@ export type ProductDetail = {
   sale_price: number | null;
   is_new: boolean;
   fit: ProductFit | null;
-  /** Guía de tallas vigente: la del producto o, si no tiene, la de su categoría. */
+  /** Guía de tallas vigente: la del producto, la de su categoría o la de referencia (D-045). */
   sizeGuide: SizeGuide | null;
+  /** Sin guía aplicable (p. ej. prenda unisex), enlazar a la guía general /guia-de-tallas. */
+  linkSizeGuidePage: boolean;
   category: CategoryOption;
   /** Colores del producto en orden, con su precio vigente (propio, promoción o regular). */
   colors: (ColorOption & { price: number; hasOwnPrice: boolean })[];
@@ -193,6 +196,9 @@ export async function getProductBySlug(slug: string): Promise<ProductDetail | nu
     .sort((a, b) => a.color.sort_order - b.color.sort_order || a.size.sort_order - b.size.sort_order);
 
   const base = Number(data.sale_price ?? data.price);
+  const sizeNames = [...new Set(variants.map((v) => v.size.name))];
+  const sizeGuide =
+    resolveSizeGuide(data.size_guide, data.category.size_guide) ?? referenceGuide(data.audience, data.category.slug, sizeNames);
   const colors = [...data.colors]
     .sort((a, b) => a.sort_order - b.sort_order || a.color.sort_order - b.color.sort_order)
     .map((c) => ({
@@ -216,7 +222,8 @@ export async function getProductBySlug(slug: string): Promise<ProductDetail | nu
     sale_price: data.sale_price === null ? null : Number(data.sale_price),
     is_new: data.is_new,
     fit: data.fit,
-    sizeGuide: resolveSizeGuide(data.size_guide, data.category.size_guide),
+    sizeGuide,
+    linkSizeGuidePage: !sizeGuide && isSizedClothing(data.category.slug) && sizeNames.some((n) => n !== 'Unitalla'),
     category: { id: data.category.id, name: data.category.name, slug: data.category.slug, icon: data.category.icon },
     images,
     variants,

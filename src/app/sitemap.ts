@@ -4,7 +4,7 @@ import { getAllProductSlugs } from '@/lib/queries/catalog';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = env.siteUrl;
-  const staticRoutes = ['', '/catalogo', '/mujer', '/hombre', '/novedades', '/nosotros', '/contacto'].map((path) => ({
+  const staticRoutes = ['', '/catalogo', '/mujer', '/hombre', '/novedades', '/guia-de-tallas', '/contacto'].map((path) => ({
     url: `${base}${path}`,
     changeFrequency: 'daily' as const,
     priority: path === '' ? 1 : 0.8,

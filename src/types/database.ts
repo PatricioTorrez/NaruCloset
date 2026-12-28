@@ -28,6 +28,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -63,6 +64,7 @@ export type Database = {
           name: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hex: string
@@ -100,6 +102,7 @@ export type Database = {
           stock_entry_id: string | null
           variant_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -189,6 +192,7 @@ export type Database = {
           product_id: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           color_id: string
           created_at?: string
@@ -234,6 +238,7 @@ export type Database = {
           thumb_path: string
           width: number
         }
+        ComputedFields: never
         Insert: {
           alt_text?: string | null
           color_id?: string | null
@@ -291,6 +296,7 @@ export type Database = {
           stock_reserved: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           color_id: string
           created_at?: string
@@ -299,7 +305,7 @@ export type Database = {
           product_id: string
           size_id: string
           sku?: string | null
-          stock_available?: number | null
+          stock_available?: never
           stock_on_hand?: number
           stock_reserved?: number
           updated_at?: string
@@ -312,7 +318,7 @@ export type Database = {
           product_id?: string
           size_id?: string
           sku?: string | null
-          stock_available?: number | null
+          stock_available?: never
           stock_on_hand?: number
           stock_reserved?: number
           updated_at?: string
@@ -363,6 +369,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           audience: Database["public"]["Enums"]["product_audience"]
@@ -431,6 +438,7 @@ export type Database = {
           role: Database["public"]["Enums"]["user_role"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name: string
@@ -457,6 +465,7 @@ export type Database = {
           unit_price: number
           variant_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           quantity: number
@@ -504,6 +513,7 @@ export type Database = {
           status: Database["public"]["Enums"]["reservation_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           closed_reason?: string | null
           created_at?: string
@@ -564,10 +574,11 @@ export type Database = {
           unit_price: number
           variant_id: string
         }
+        ComputedFields: never
         Insert: {
           color_name: string
           id?: string
-          line_total?: number | null
+          line_total?: never
           product_name: string
           quantity: number
           returned_quantity?: number
@@ -579,7 +590,7 @@ export type Database = {
         Update: {
           color_name?: string
           id?: string
-          line_total?: number | null
+          line_total?: never
           product_name?: string
           quantity?: number
           returned_quantity?: number
@@ -612,6 +623,7 @@ export type Database = {
           sale_item_id: string
           sale_return_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           quantity: number
@@ -650,6 +662,7 @@ export type Database = {
           returned_at: string
           sale_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -700,6 +713,7 @@ export type Database = {
           status: Database["public"]["Enums"]["sale_status"]
           total: number
         }
+        ComputedFields: never
         Insert: {
           cancel_reason?: string | null
           cancelled_at?: string | null
@@ -764,6 +778,7 @@ export type Database = {
           name: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -789,6 +804,7 @@ export type Database = {
           received_at: string
           supplier: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -820,6 +836,7 @@ export type Database = {
           stock_entry_item_id: string
           unit_cost: number
         }
+        ComputedFields: never
         Insert: {
           stock_entry_item_id: string
           unit_cost: number
@@ -845,6 +862,7 @@ export type Database = {
           stock_entry_id: string
           variant_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           quantity: number
@@ -886,6 +904,7 @@ export type Database = {
           instagram_handle: string | null
           logo_path: string | null
           low_stock_threshold: number
+          messenger_username: string | null
           pickup_info: string | null
           reservation_default_days: number | null
           reservations_hold_stock: boolean
@@ -898,6 +917,7 @@ export type Database = {
           whatsapp_enabled: boolean
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           about_text?: string | null
           contact_email?: string | null
@@ -909,6 +929,7 @@ export type Database = {
           instagram_handle?: string | null
           logo_path?: string | null
           low_stock_threshold?: number
+          messenger_username?: string | null
           pickup_info?: string | null
           reservation_default_days?: number | null
           reservations_hold_stock?: boolean
@@ -932,6 +953,7 @@ export type Database = {
           instagram_handle?: string | null
           logo_path?: string | null
           low_stock_threshold?: number
+          messenger_username?: string | null
           pickup_info?: string | null
           reservation_default_days?: number | null
           reservations_hold_stock?: boolean
@@ -1049,7 +1071,7 @@ export type Database = {
         Returns: string
       }
       current_admin: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           full_name: string
           id: string

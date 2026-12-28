@@ -378,8 +378,8 @@ export function RemoveProductButton({ productId, productName }: { productId: str
                 <strong className="font-medium">{productName}</strong> no tiene existencias. Saldrá de la tienda y del inventario.
               </p>
               <p className="text-sm text-muted">
-                Si nunca tuvo entradas ni ventas se elimina por completo, con sus fotos. Si ya tuvo movimientos, se archiva para
-                conservar el historial; puede restaurarlo desde Productos.
+                Si nunca tuvo piezas ni ventas se elimina por completo, con sus fotos. Si ya tuvo movimientos, se archiva para
+                conservar el historial; puede restaurarlo desde el filtro «Archivados».
               </p>
             </div>
           </div>
@@ -409,7 +409,7 @@ export function RemoveProductButton({ productId, productName }: { productId: str
   );
 }
 
-/** Agregar colores a un producto desde Inventario (con precio propio y fotos opcionales). */
+/** Agregar colores a un producto desde la lista (con precio propio y fotos opcionales). */
 export function AddColorsButton({
   productId,
   productName,

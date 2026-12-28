@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { colorStockSchema, productColorsSchema, productSchema, saleSchema, settingsSchema, stockEntrySchema } from '@/lib/validations/schemas';
+import { colorStockSchema, productColorsSchema, productSchema, saleSchema, settingsSchema } from '@/lib/validations/schemas';
 
 const base = {
   name: 'Sudadera básica',
-  slug: 'sudadera-basica',
   description: '',
   category_id: 'e95ad6ec-1b35-40b5-b811-8713fc66be51',
   audience: 'unisex',
@@ -44,21 +43,18 @@ describe('productSchema (datos tal como llegan del FormData)', () => {
     expect(productSchema.safeParse({ ...base, material: 'x'.repeat(201) }).success).toBe(false);
   });
 
-  it('rechaza slugs con mayúsculas o espacios y precios en cero', () => {
-    expect(productSchema.safeParse({ ...base, slug: 'Sudadera Básica' }).success).toBe(false);
+  it('rechaza precios en cero', () => {
     expect(productSchema.safeParse({ ...base, price: '0' }).success).toBe(false);
   });
 });
 
 describe('operaciones', () => {
   const v = '0b0f7d2e-3c1a-4c55-9d9e-2f4b6a7c8d90';
-  it('venta sin método de pago y entrada sin costo son válidas', () => {
+  it('venta sin método de pago es válida', () => {
     expect(saleSchema.safeParse({ items: [{ variant_id: v, quantity: 1, unit_price: 100 }] }).success).toBe(true);
-    expect(stockEntrySchema.safeParse({ items: [{ variant_id: v, quantity: 3 }] }).success).toBe(true);
   });
   it('rechaza cantidades no enteras o en cero', () => {
     expect(saleSchema.safeParse({ items: [{ variant_id: v, quantity: 0, unit_price: 1 }] }).success).toBe(false);
-    expect(stockEntrySchema.safeParse({ items: [{ variant_id: v, quantity: 1.5 }] }).success).toBe(false);
   });
 });
 
@@ -67,6 +63,7 @@ describe('settingsSchema', () => {
     store_name: 'Naru Closet',
     instagram_handle: '@naru.closet',
     whatsapp_number: '',
+    messenger_username: '',
     contact_email: '',
     low_stock_threshold: '2',
     reservation_default_days: '',
@@ -75,6 +72,14 @@ describe('settingsSchema', () => {
     const r = settingsSchema.safeParse(s);
     expect(r.success).toBe(true);
     if (r.success) expect(r.data).toMatchObject({ instagram_handle: 'naru.closet', whatsapp_enabled: false, show_sold_out_products: false });
+  });
+  it('acepta el enlace completo de Instagram y Messenger y guarda el usuario', () => {
+    const r = settingsSchema.safeParse({ ...s, instagram_handle: 'https://www.instagram.com/naru.closet/?hl=es', messenger_username: 'https://m.me/naru.closet' });
+    expect(r.success).toBe(true);
+    if (r.success) expect(r.data).toMatchObject({ instagram_handle: 'naru.closet', messenger_username: 'naru.closet' });
+    const fb = settingsSchema.safeParse({ ...s, messenger_username: 'facebook.com/naru.closet/' });
+    expect(fb.success && fb.data.messenger_username).toBe('naru.closet');
+    expect(settingsSchema.safeParse({ ...s, messenger_username: 'con espacios' }).success).toBe(false);
   });
   it('exige número para activar WhatsApp', () => {
     const r = settingsSchema.safeParse({ ...s, whatsapp_enabled: 'on' });

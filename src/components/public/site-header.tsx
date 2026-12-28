@@ -15,7 +15,6 @@ const pills = [
   { href: '/mujer', label: 'Mujer', Icon: AUDIENCES.women.Icon },
   { href: '/hombre', label: 'Hombre', Icon: AUDIENCES.men.Icon },
   { href: '/novedades', label: 'Novedades', Icon: null },
-  { href: '/regalos', label: 'Regalos', Icon: null },
 ] as const;
 
 /** Enlaces centrales de escritorio. */
@@ -23,7 +22,6 @@ const links = [
   { href: '/novedades', label: 'Novedades' },
   { href: '/mujer', label: 'Mujer' },
   { href: '/hombre', label: 'Hombre' },
-  { href: '/regalos', label: 'Regalos' },
   { href: '/catalogo', label: 'Catálogo' },
 ] as const;
 

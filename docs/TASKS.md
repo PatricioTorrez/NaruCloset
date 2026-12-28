@@ -6,7 +6,6 @@
 
 ## En curso
 
-- [ ] RD-02 — Rediseño D-042: commit y push a `main` autorizados por el dueño (2026-12-26). Revisar el despliegue y el sitio en vivo.
 - [ ] DEMO-02 — Retirar los 20 productos de prueba (SKU `DEMO-`, 137 variantes, 51 fotos, 2 entradas) antes de promocionar el sitio. `scripts/reset-catalog.mjs` borra **todos** los productos: si ya hay reales, no usarlo. Requiere autorización.
 - [ ] RD-03 — El dueño mencionó una imagen de referencia que no llegó a la sesión: comparar con ella cuando la comparta.
 - [ ] R1-V — Rediseño 2026-11-27: verificado en Chrome (escritorio) de punta a punta con un producto de prueba (archivado después). **Falta revisarlo en teléfono y tablet**: Chrome no permitió angostar la ventana.
@@ -20,6 +19,9 @@ _(ninguna)_
 
 ## Pendientes
 
+- [ ] SEC-01 — El dueño: `npm run access-key`, poner `ADMIN_ACCESS_KEY` en Vercel (Production), volver a desplegar y abrir el enlace una vez por dispositivo.
+- [ ] RED-01 — El dueño comparte Instagram y Messenger; se capturan en Configuración → Contacto.
+
 - [ ] F5-01…F5-05 (verificación de interfaz) — Ver "En curso". Implementado y cubierto por pgTAP.
 - [ ] F6-02 — Rendimiento (Lighthouse).
 - [ ] MWG-04 — Opcional: `[...x].sort()` → `toSorted()` en 5 lugares (solo limpieza).
@@ -27,6 +29,11 @@ _(ninguna)_
 
 ## Finalizadas
 
+- [x] WEB-01 — Texto verde en la franja «Cómo comprar», WhatsApp activo, botones de contacto, sin Nosotros ni Regalos, guía de tallas y adornos visibles en teléfono (D-044, D-045). Migración 12 (`messenger_username`) aplicada con autorización (2026-12-28)
+- [x] ADM-02 — Productos e inventario en una lista con Total/Vendidas/Disponibles, sin Entradas ni slug, fotos a WebP con aviso de peso, enlace secreto (D-046, D-047). Probado en local con sesión y escrituras simuladas (2026-12-28)
+
+- [x] RD-05 — Ilustraciones del inicio (clóset con gato, regalos, «Cómo comprar») a pedido del dueño. Check OK, E2E 61 ok, 2 omitidas, 3 de QA-01; sin desbordes de 320 a 1920 px. Sin publicar (2026-12-26)
+- [x] RD-02 — Rediseño publicado en `main` (b655e5a) con autorización; despliegue correcto y sitio en vivo sin desbordes ni errores de consola a 1440, 820, 390 y 320 px (2026-12-26)
 - [x] DATA-02 — Productos de prueba cargados de nuevo a pedido del dueño (D-043) con `seed-demo.mjs` y `seed-demo-images.mjs`; logotipo completo en el encabezado. Check OK, E2E 61 ok, 2 omitidas, 3 de QA-01; sin desbordes a 1440, 820, 390 y 320 px (2026-12-26)
 
 - [x] RD-01 — Rediseño integral D-042 en sitio y panel: tokens, encabezado, portada (con y sin fotos), categorías, tarjetas, colecciones, regalos, franja de beneficios, pie, catálogo, ficha, Mi lista, Nosotros, Contacto y panel. Check OK (unit 46/46), E2E 55 ok, 8 omitidas, 3 de QA-01; pantallas públicas sin desbordes a 1440, 820, 390 y 320 px y panel a 1440 y 390 px con datos simulados locales; mensajes de WhatsApp de ficha y lista correctos (2026-12-26)

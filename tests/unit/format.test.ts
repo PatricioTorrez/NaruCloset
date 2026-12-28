@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { effectivePrice, formatPrice, slugify, whatsappLink } from '@/lib/format';
+import { effectivePrice, formatBytes, formatPrice, freeSlug, slugify, whatsappLink } from '@/lib/format';
 import { friendlyError } from '@/lib/errors';
 
 describe('formatPrice', () => {
@@ -8,6 +8,22 @@ describe('formatPrice', () => {
     expect(formatPrice('450')).toBe('$450.00');
     expect(formatPrice(null)).toBe('');
   });
+});
+
+describe('freeSlug', () => {
+  it('usa el nombre y numera si ya está ocupado', () => {
+    expect(freeSlug('Blusa de Lino', [], 'producto')).toBe('blusa-de-lino');
+    expect(freeSlug('Blusa de Lino', ['blusa-de-lino', 'blusa-de-lino-2'], 'producto')).toBe('blusa-de-lino-3');
+  });
+  it('un nombre sin letras usa el respaldo y nunca pasa de 80', () => {
+    expect(freeSlug('¡¡!!', [], 'producto')).toBe('producto');
+    expect(freeSlug('a'.repeat(120), ['a'.repeat(74)], 'producto').length).toBeLessThanOrEqual(80);
+  });
+});
+
+it('formatBytes', () => {
+  expect(formatBytes(860_160)).toBe('840 KB');
+  expect(formatBytes(3_355_443)).toBe('3.2 MB');
 });
 
 describe('slugify', () => {

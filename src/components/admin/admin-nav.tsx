@@ -4,9 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import {
-  ArrowDownToLine,
   BookmarkCheck,
-  Boxes,
   History,
   LayoutDashboard,
   LogOut,
@@ -27,7 +25,7 @@ const groups = [
     label: 'Catálogo',
     items: [
       { href: '/admin', label: 'Resumen', icon: LayoutDashboard, exact: true },
-      { href: '/admin/productos', label: 'Productos', icon: Shirt },
+      { href: '/admin/productos', label: 'Productos e inventario', icon: Shirt },
       { href: '/admin/categorias', label: 'Categorías', icon: Tags },
       { href: '/admin/atributos', label: 'Colores y tallas', icon: Palette },
     ],
@@ -35,8 +33,6 @@ const groups = [
   {
     label: 'Operación',
     items: [
-      { href: '/admin/inventario', label: 'Inventario', icon: Boxes },
-      { href: '/admin/entradas', label: 'Entradas', icon: ArrowDownToLine },
       { href: '/admin/ventas', label: 'Ventas', icon: Receipt },
       { href: '/admin/apartados', label: 'Apartados', icon: BookmarkCheck },
       { href: '/admin/movimientos', label: 'Movimientos', icon: History },

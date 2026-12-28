@@ -55,8 +55,8 @@ export default async function DashboardPage() {
         actions={
           <>
             <ButtonLink href="/admin/ventas/nueva">Registrar venta</ButtonLink>
-            <ButtonLink href="/admin/entradas/nueva" variant="secondary">
-              Registrar entrada
+            <ButtonLink href="/admin/productos" variant="secondary">
+              Agregar piezas
             </ButtonLink>
           </>
         }
@@ -68,8 +68,8 @@ export default async function DashboardPage() {
         <Stat label="Unidades disponibles" value={d.units_available} sub={`${d.units_on_hand} en tienda`} />
         <Stat label="Productos activos" value={d.active_products} sub={`de ${d.total_products} en catálogo`} />
         <Stat label="Apartados abiertos" value={d.open_reservations} href="/admin/apartados" />
-        <Stat label="Agotados" value={d.sold_out_products} href="/admin/inventario?filtro=bajo" alert={d.sold_out_products > 0} />
-        <Stat label="Pocas existencias" value={d.low_stock_products} href="/admin/inventario?filtro=bajo" alert={d.low_stock_products > 0} />
+        <Stat label="Agotados" value={d.sold_out_products} href="/admin/productos?filtro=bajo" alert={d.sold_out_products > 0} />
+        <Stat label="Pocas existencias" value={d.low_stock_products} href="/admin/productos?filtro=bajo" alert={d.low_stock_products > 0} />
         <Stat label="Ventas registradas" value={d.sales_count} href="/admin/ventas" />
         <Stat label="Ingresos totales" value={formatPrice(d.revenue)} sub="neto de devoluciones" />
       </dl>

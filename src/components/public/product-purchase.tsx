@@ -1,9 +1,10 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Ruler } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { publicImageUrl } from '@/lib/env';
 import { formatPrice, lowStockLabel, whatsappLink } from '@/lib/format';
@@ -218,6 +219,12 @@ export function ProductPurchase({ product, productUrl, whatsapp, lowStockThresho
               <div className="float-right mb-3">
                 <SizeGuideDialog guide={product.sizeGuide} highlight={selectedSize?.name ?? null} />
               </div>
+            )}
+            {product.linkSizeGuidePage && (
+              <Link href="/guia-de-tallas" className="float-right mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm underline underline-offset-4 hover:text-stone">
+                <Ruler className="size-4" aria-hidden />
+                Guía de tallas
+              </Link>
             )}
             <div className="clear-both flex flex-wrap items-start gap-2">
               {sizes.map((s) => {

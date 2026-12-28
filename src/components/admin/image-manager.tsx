@@ -11,6 +11,8 @@ import {
   updateProductImage,
 } from '@/lib/actions/catalog';
 import { uploadProductImage } from '@/lib/images/upload';
+import { ACCEPTED_IMAGES } from '@/lib/images/process';
+import { formatBytes } from '@/lib/format';
 import { publicImageUrl } from '@/lib/env';
 import { FormMessage } from '@/components/ui/form';
 import { ColorSelect } from '@/components/admin/color-select';
@@ -56,17 +58,25 @@ export function ImageManager({
   async function upload(files: FileList) {
     setMsg(null);
     let done = 0;
+    let before = 0;
+    let after = 0;
+    const formats = new Set<string>();
     for (const file of Array.from(files).slice(0, 10)) {
       try {
-        await uploadProductImage(file, { productId, alt: productName, colorId: uploadColorId, onProgress: setProgress });
+        const r = await uploadProductImage(file, { productId, alt: productName, colorId: uploadColorId, onProgress: setProgress });
         done += 1;
+        before += r.before;
+        after += r.after;
+        formats.add(r.format);
       } catch (e) {
         setMsg({ tone: 'error', text: `${file.name}: ${e instanceof Error ? e.message : 'error desconocido'}` });
       }
     }
     setProgress(null);
     if (done > 0) {
-      setMsg((m) => m ?? { tone: 'success', text: done === 1 ? 'Fotografía agregada.' : `${done} fotografías agregadas.` });
+      const saved = after < before ? ` (${Math.round((1 - after / before) * 100)} % menos)` : '';
+      const text = `${done === 1 ? 'Fotografía agregada' : `${done} fotografías agregadas`} en ${[...formats].join(' y ')}: ${formatBytes(before)} → ${formatBytes(after)}${saved}.`;
+      setMsg((m) => m ?? { tone: 'success', text });
       router.refresh();
     }
     if (inputRef.current) inputRef.current.value = '';
@@ -94,7 +104,7 @@ export function ImageManager({
         <input
           ref={inputRef}
           type="file"
-          accept="image/jpeg,image/png,image/webp"
+          accept={ACCEPTED_IMAGES}
           multiple
           className="sr-only"
           id={inputId}
@@ -108,7 +118,7 @@ export function ImageManager({
           <ImagePlus className="size-4" aria-hidden />
           {uploadLabel}
         </label>
-        <p className="text-sm text-muted">Se optimizan a WebP (~250 KB) sin recortar. Se muestran en marco 4:5.</p>
+        <p className="text-sm text-muted">JPG, PNG, AVIF, GIF o WebP: se comprimen solas a WebP (alrededor de 250 KB o menos), sin recortar.</p>
       </div>
       {progress && <p role="status" className="text-sm text-muted">{progress}</p>}
       {msg && <FormMessage tone={msg.tone}>{msg.text}</FormMessage>}

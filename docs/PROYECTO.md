@@ -44,7 +44,7 @@ Definidos en `src/app/globals.css`.
 | **Verde bosque** | `#294333` | Botones principales, sección activa, pie de página |
 | **Verde pistache** | `#C3CDA5` | Fondos secundarios, curvas |
 | **Negro suave** | `#20221E` | Textos, íconos, etiqueta «Agotado» |
-| **Dorado champán** | `#C5A15A` | Estrellas, líneas, bordes de regalos |
+| **Dorado champán** | `#C5A15A` | Estrellas, líneas, detalles |
 | **Terracota suave** | `#C98268` | Corazón guardado, descuentos, últimas piezas |
 
 **De apoyo:** blanco cálido `#FFFDF8` (tarjetas y campos), beige `#EFE8D9`, salvia claro `#E6EADC`, gris de texto `#5D5F54`, líneas `#E0D8C6` y rojo `#B42318` (errores y cancelado).
@@ -74,7 +74,7 @@ Definidos en `src/app/globals.css`.
 | Etiquetas | 6 px | Novedad, Agotado, descuento |
 | Botones y campos | 10 px | Botones, buscador, tallas, filtros |
 | Tarjetas | 14 px | Fotos de producto, paneles, ventanas |
-| Bloques | 20 px | Encabezados de página, Regalos, colecciones |
+| Bloques | 20 px | Encabezados de página, colecciones |
 | Círculo | redondo | Categorías, muestras de color, corazón |
 
 - **Curvas orgánicas** detrás de la portada y dentro de los bloques; borde ondulado sobre el pie.
@@ -89,7 +89,7 @@ Gato de trazo continuo cuya línea forma la N de «Naru», con una estrella de c
 | Versión | Dónde |
 |---|---|
 | Gato + «Naru» | Panel |
-| Gato + «Naru» + «CLOSET» | Encabezado, pie, Nosotros, acceso al panel |
+| Gato + «Naru» + «CLOSET» | Encabezado, pie, acceso al panel |
 | Gato con la N | Ícono del navegador y prendas sin foto |
 
 Todos los originales son de trazo negro. En el pie verde el logo va sobre una placa marfil, porque no hay una versión para fondo oscuro.
@@ -106,10 +106,11 @@ Todos los originales son de trazo negro. En el pie verde el logo va sobre una pl
 ## 8. Sitio público, pantalla por pantalla
 
 ### Elementos fijos
-- **Encabezado:** logo a la izquierda, menú al centro (Novedades, Mujer, Hombre, Regalos, Catálogo), búsqueda y Mi lista a la derecha. Se queda arriba al bajar.
-- **Teléfono:** secciones deslizables bajo el logo (Todo, Mujer, Hombre, Novedades, Regalos) y barra inferior con Inicio, Catálogo, Novedades, Mi lista y Contacto.
+- **Encabezado:** logo a la izquierda, menú al centro (Novedades, Mujer, Hombre, Catálogo), búsqueda y Mi lista a la derecha. Se queda arriba al bajar.
+- **Teléfono:** secciones deslizables bajo el logo (Todo, Mujer, Hombre, Novedades) y barra inferior con Inicio, Catálogo, Novedades, Mi lista y Contacto.
 - **Franja de beneficios:** entrega acordada, atención personal y pedido por mensaje.
 - **Pie:** verde bosque con borde ondulado, logo sobre placa marfil, eslogan, enlaces y contacto.
+- **Botón de contacto** flotante: WhatsApp, Instagram y Messenger (solo los configurados).
 - **Avisos:** franja verde abajo, por ejemplo «Guardaste “Vestido”», con enlace a la lista.
 
 ### Inicio `/`
@@ -117,9 +118,8 @@ Todos los originales son de trazo negro. En el pie verde el logo va sobre una pl
 2. **Categorías** en círculos con ícono.
 3. **Recién llegado:** fila deslizable de prendas.
 4. **Colecciones:** Mujer, Hombre y Unisex, con la foto de su prenda más reciente.
-5. **Regalos por precio**, en un bloque beige con tres rangos.
-6. **Vistos recientemente.**
-7. **Presentación** breve y botón a Instagram.
+5. **Vistos recientemente.**
+6. **Presentación** breve y botón a Instagram.
 
 ### Catálogo `/catalogo`, `/mujer`, `/hombre`, `/novedades`
 - **Buscar** por nombre y **ordenar** por recientes o por precio.
@@ -135,7 +135,7 @@ Foto 4:5; etiqueta arriba a la izquierda (Novedad, −% o Agotado); corazón arr
 - **Fotos:** en escritorio, una grande y las demás en dos columnas; en teléfono se deslizan. Se abren en pantalla completa con zoom.
 - **Color:** miniatura con foto, nombre y precio. Cada color puede tener su propio precio.
 - **Talla:** botones; las agotadas van tachadas. Muestra «Quedan N» cuando hay pocas.
-- **Guía de tallas:** en ventana, solo si hay medidas reales cargadas.
+- **Guía de tallas:** en ventana, con las medidas del producto o de su categoría; si no hay, una tabla de referencia que lo aclara.
 - **Disponibilidad:** punto verde, terracota o rojo, con texto.
 - **Acciones:** Pedir por WhatsApp (con el mensaje ya escrito), guardar y compartir.
 - **Detalles:** descripción, ajuste, material, cuidado y entrega.
@@ -145,11 +145,11 @@ Foto 4:5; etiqueta arriba a la izquierda (Novedad, −% o Agotado); corazón arr
 ### Mi lista `/mi-lista`
 En escritorio también se abre como panel lateral. Guarda hasta 30 prendas **solo en ese dispositivo**. Muestra foto, color, talla editable, precio y total. El botón envía todo en un mensaje de WhatsApp. **Guardar o enviar no aparta la prenda.**
 
-### Regalos `/regalos`
-Tres rangos: hasta $300, de $300 a $600 y más de $600. Solo prendas con existencias.
+### Guía de tallas `/guia-de-tallas`
+Cómo medirse y tablas de referencia para mujer y hombre.
 
-### Nosotros y Contacto
-Texto de la tienda, y tarjetas con WhatsApp, Instagram, correo y teléfono. Solo aparece lo que esté configurado.
+### Contacto
+Tarjetas con WhatsApp, Instagram, Messenger, correo y teléfono. Solo aparece lo que esté configurado.
 
 ## 9. Panel privado `/admin`
 
@@ -158,11 +158,9 @@ Texto de la tienda, y tarjetas con WhatsApp, Instagram, correo y teléfono. Solo
 | Sección | Qué hace |
 |---|---|
 | **Resumen** | Ingresos, existencias, agotados, apartados, gráfica de 30 días, más vendidos y movimientos recientes |
-| **Productos** | Crear y editar: colores, precios, promoción, fotos, tallas, material y cuidado |
+| **Productos e inventario** | Crear y editar; piezas por color y talla; total, vendidas y disponibles; un ojo muestra u oculta la prenda |
 | **Categorías** | Nombre, ícono y guía de tallas |
 | **Colores y tallas** | Opciones disponibles para los productos |
-| **Inventario** | Piezas por color y talla; un ojo muestra u oculta la prenda en la tienda |
-| **Entradas** | Mercancía recibida; suma existencias |
 | **Ventas** | Registro, cancelaciones y devoluciones |
 | **Apartados** | Reservas para clientes con fecha límite; al vencer se liberan solas |
 | **Movimientos** | Historial de cada cambio de existencias; no se puede editar |

@@ -54,13 +54,13 @@ NaruCloset/
 │  │  │  ├─ page.tsx                    → /
 │  │  │  ├─ catalogo/ · mujer/ · hombre/ · novedades/
 │  │  │  ├─ producto/[slug]/
-│  │  │  └─ nosotros/ · contacto/
+│  │  │  └─ guia-de-tallas/ · contacto/
 │  │  ├─ admin/
 │  │  │  ├─ login/
 │  │  │  └─ (panel)/          # layout protegido
 │  │  │     ├─ page.tsx                 → dashboard
 │  │  │     ├─ productos/ · categorias/ · atributos/ (colores y tallas)
-│  │  │     ├─ inventario/ · entradas/ · ventas/ · apartados/ · movimientos/
+│  │  │     ├─ ventas/ · apartados/ · movimientos/
 │  │  │     └─ configuracion/
 │  │  ├─ sitemap.ts · robots.ts · layout.tsx · not-found.tsx
 │  ├─ components/

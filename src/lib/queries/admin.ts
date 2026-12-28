@@ -16,7 +16,7 @@ export type VariantOption = {
   active: boolean;
 };
 
-/** Todas las variantes (para formularios de entradas, ventas y apartados). Panel únicamente. */
+/** Todas las variantes (para formularios de ventas y apartados). Panel únicamente. */
 export async function getVariantOptions(): Promise<VariantOption[]> {
   const supabase = await createClient();
   const { data, error } = await supabase

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const ROUTES = ['/', '/catalogo', '/mujer', '/hombre', '/novedades', '/nosotros', '/contacto', '/regalos', '/mi-lista'];
+const ROUTES = ['/', '/catalogo', '/mujer', '/hombre', '/novedades', '/contacto', '/guia-de-tallas', '/mi-lista'];
 
 test.describe('sitio público', () => {
   for (const route of ROUTES) {

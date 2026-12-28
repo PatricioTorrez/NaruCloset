@@ -13,6 +13,7 @@
   --color-stone: #8c8878;       /* bordes en hover y punteados */
   --color-forest: #294333;      /* verde bosque: acción principal, pie (10.8:1 con blanco) */
   --color-forest-hover: #1e3326;
+  --color-forest-deep: #122f1f; /* texto verde sobre salvia (4.6:1); forest ahí no alcanza contraste */
   --color-sage: #87977a;        /* salvia: superficies; encima solo texto ink (5.1:1) */
   --color-sage-soft: #e6eadc;   /* salvia claro: bloques y estados activos */
   --color-pistachio: #c3cda5;   /* fondos secundarios y formas orgánicas */

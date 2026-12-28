@@ -25,7 +25,7 @@ export function UsersManager({ users, currentUserId }: { users: User[]; currentU
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted">
         Los usuarios se invitan desde el panel de Supabase (Authentication → Users → Invite). Aparecen aquí inactivos hasta
-        que los active. Staff opera catálogo, ventas, entradas y apartados; solo owner ve costos, ajusta inventario y cambia
+        que los active. Staff opera productos, piezas, ventas y apartados; solo owner ve costos, ajusta inventario y cambia
         la configuración.
       </p>
       {error && <FormMessage tone="error">{error}</FormMessage>}

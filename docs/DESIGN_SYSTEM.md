@@ -11,14 +11,14 @@ Reparto orientativo: marfil y claros 45 %, salvia y pistache 20 %, negro suave 1
 |---|---|---|
 | `canvas` | #F7F3E9 | Marfil: fondo de página en sitio y panel |
 | `white` | #FFFDF8 | Blanco cálido: tarjetas, campos, diálogos, menú del panel, texto sobre bosque |
-| `subtle` | #EFE8D9 | Beige: superficies secundarias, bloque de Regalos |
+| `subtle` | #EFE8D9 | Beige: superficies secundarias |
 | `ink` | #20221E | Texto, íconos, «Agotado» |
 | `muted` | #5D5F54 | Texto secundario |
 | `line` / `stone` | #E0D8C6 / #8C8878 | Divisores / bordes en hover |
 | `forest` / `forest-hover` | #294333 / #1E3326 | Botón principal, navegación y selección activas, pie, disponible (`success`) |
 | `sage` / `sage-soft` | #87977A / #E6EADC | Franja de beneficios y formas / bloques claros, estados activos |
 | `pistachio` | #C3CDA5 | Fondos secundarios y formas orgánicas |
-| `gold` / `gold-soft` / `gold-ink` | #C5A15A / #F6EDD8 / #76591F | Estrellas, líneas y bordes de regalos / fondo / texto dorado legible |
+| `gold` / `gold-soft` / `gold-ink` | #C5A15A / #F6EDD8 / #76591F | Estrellas, líneas y detalles / fondo / texto dorado legible |
 | `terra` / `terra-soft` / `terra-ink` | #C98268 / #F7E6DD / #8A4630 | Corazón guardado y últimas piezas / promociones y avisos no críticos / su texto |
 | `danger` / `danger-soft` | #B42318 / #FCEBE8 | Error, cancelado |
 
@@ -32,7 +32,7 @@ Reparto orientativo: marfil y claros 45 %, salvia y pistache 20 %, negro suave 1
 | forest sobre sage-soft / pistachio | 8.8 / 6.5 | Texto e íconos |
 | terra-ink sobre terra-soft | 5.8 | Etiquetas y avisos |
 | gold-ink sobre gold-soft | 5.6 | Texto dorado |
-| **blanco sobre sage** | **3.1 ✗** | **Nunca texto**: sobre salvia va ink |
+| **blanco sobre sage** | **3.1 ✗** | **Nunca texto**: sobre salvia va ink o `forest-deep` #122F1F (4.6:1) |
 | **gold, sage o terra sobre canvas** | **≤ 3.1 ✗** | **Nunca texto**: solo formas, líneas y detalles |
 
 ## 2. Tienda (cliente)
@@ -90,6 +90,7 @@ Fuentes autoalojadas con `next/font/google`: **Playfair Display** (títulos y me
 - **Formas orgánicas:** óvalos irregulares con `rounded-[a_b_c_d/…]`, recortados por su bloque.
 - Sombra: solo `--shadow-float` en elementos flotantes y el marco de la portada.
 - **Adornos** (`src/components/brand/decor.tsx`): `Star`, `Sprig`, `CatLine`, `Wave`. `CatLine` es decoración: nunca sustituye al logotipo.
+- **Ilustraciones** (`src/components/brand/illustrations.tsx`): `ClosetScene` (inicio), `MeasureFigure` (guía de tallas) y `SpotIllustration` (franja «Cómo comprar»). Formas planas con contorno bosque de 2 px y solo colores de la paleta. Los adornos no pasan detrás de texto.
 
 ## 7. Componentes base
 
@@ -112,7 +113,7 @@ Fuentes autoalojadas con `next/font/google`: **Playfair Display** (títulos y me
 
 Archivos oficiales entregados por el dueño (2026-11-30) en `public/images/` (PNG y SVG, con fondo crema y transparentes). El sitio usa copias recortadas al contorno en `public/brand/` (componentes en `src/components/brand/logo.tsx`):
 - `Logo` — gato + «Naru» (`naru-wordmark.svg`): panel.
-- `LogoStacked` — gato + «Naru» + «CLOSET» (`naru-logo.svg`): encabezado (56 px en teléfono, 68 px en escritorio), pie, Nosotros, acceso al panel, 404.
+- `LogoStacked` — gato + «Naru» + «CLOSET» (`naru-logo.svg`): encabezado (56 px en teléfono, 68 px en escritorio), pie, acceso al panel, 404.
 - `LogoMark` — gato con la N (`naru-mark.svg`): `src/app/icon.svg`, marcador de fotos faltantes; `apple-icon` y la imagen para redes se generan desde los PNG transparentes.
 - Los originales son de trazo negro: solo sobre fondos claros. En el pie verde va sobre una placa marfil porque no existe un original para fondo oscuro. No recolorear, redibujar, deformar ni bajar su opacidad.
 

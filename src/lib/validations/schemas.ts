@@ -8,13 +8,6 @@ const optionalText = (max: number) =>
     .optional()
     .transform((v) => (v ? v : null));
 
-export const slugSchema = z
-  .string()
-  .trim()
-  .min(1, 'Escriba el slug.')
-  .max(80)
-  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Solo minúsculas, números y guiones (ej. sudadera-basica).');
-
 const money = z.coerce
   .number({ error: 'Escriba un número.' })
   .finite()
@@ -33,7 +26,6 @@ export const uuid = z.uuid('Identificador inválido.');
 
 export const categorySchema = z.object({
   name: trimmed(60).min(1, 'Escriba el nombre.'),
-  slug: slugSchema,
   description: optionalText(500),
   icon: z
     .string()
@@ -60,7 +52,6 @@ export const sizeSchema = z.object({
 export const productSchema = z
   .object({
     name: trimmed(120).min(1, 'Escriba el nombre.'),
-    slug: slugSchema,
     description: optionalText(5000),
     category_id: uuid,
     audience: z.enum(['women', 'men', 'unisex'], { error: 'Elija la colección.' }),
@@ -123,25 +114,6 @@ export const variantsCreateSchema = z.object({
 
 const qty = z.coerce.number().int('Use números enteros.').min(1, 'Mínimo 1.').max(10000);
 
-export const stockEntrySchema = z.object({
-  received_at: z.string().optional(),
-  supplier: optionalText(120),
-  notes: optionalText(1000),
-  items: z
-    .array(
-      z.object({
-        variant_id: uuid,
-        quantity: qty,
-        unit_cost: z
-          .union([z.literal(''), z.null(), money])
-          .optional()
-          .transform((v) => (v === '' || v === undefined || v === null ? null : v)),
-      }),
-    )
-    .min(1, 'Agregue al menos una variante.')
-    .max(100),
-});
-
 export const paymentMethods = ['cash', 'transfer', 'card', 'other'] as const;
 
 export const saleSchema = z.object({
@@ -181,16 +153,23 @@ export const adjustSchema = z.object({
   type: z.enum(['manual_adjustment', 'admin_correction']),
 });
 
+/** Acepta el usuario, @usuario o el enlace completo del perfil, y deja solo el usuario. */
+function handleFrom(value: string, host: string): string {
+  return value
+    .replace(new RegExp(`^(?:https?://)?(?:www\\.|m\\.)?${host}/`, 'i'), '')
+    .replace(/^@/, '')
+    .replace(/\/?(?:\?.*)?$/, '');
+}
+
 export const settingsSchema = z
   .object({
     store_name: trimmed(80).min(1, 'Escriba el nombre de la tienda.'),
     slogan: optionalText(160),
     description: optionalText(500),
-    about_text: optionalText(5000),
     instagram_handle: z
       .string()
       .trim()
-      .transform((v) => v.replace(/^@/, ''))
+      .transform((v) => handleFrom(v, 'instagram.com'))
       .refine((v) => v === '' || /^[A-Za-z0-9._]{1,30}$/.test(v), 'Usuario de Instagram inválido.')
       .transform((v) => (v ? v : null)),
     whatsapp_enabled: checkbox,
@@ -199,6 +178,12 @@ export const settingsSchema = z
       .trim()
       .transform((v) => v.replace(/[\s()-]/g, ''))
       .refine((v) => v === '' || /^\+[1-9][0-9]{7,14}$/.test(v), 'Use formato internacional, ej. +5215512345678.')
+      .transform((v) => (v ? v : null)),
+    messenger_username: z
+      .string()
+      .trim()
+      .transform((v) => handleFrom(v, '(?:m\\.me|messenger\\.com/t|facebook\\.com)'))
+      .refine((v) => v === '' || /^[A-Za-z0-9.]{5,50}$/.test(v), 'Usuario de Messenger inválido. Copie el que aparece en su enlace m.me.')
       .transform((v) => (v ? v : null)),
     contact_email: z
       .string()

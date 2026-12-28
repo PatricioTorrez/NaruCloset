@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { sizeGuideSchema } from '@/lib/size-guide';
-import { SIZE_GUIDE_TEMPLATES } from '@/lib/size-guide-templates';
+import { SIZE_GUIDE_TEMPLATES, isSizedClothing, referenceGuide } from '@/lib/size-guide-templates';
 import { discountPercent } from '@/lib/discount';
 import { formatPrice } from '@/lib/format';
 import {
@@ -32,6 +32,24 @@ describe('plantillas de guía', () => {
     const rings = SIZE_GUIDE_TEMPLATES.find((t) => t.id === 'anillos')!;
     expect(rings.guide.unit).toBe('mm');
     expect(rings.guide.sizes).toEqual(['5', '6', '7', '8', '9', '10']);
+  });
+});
+
+describe('guía de referencia por producto', () => {
+  const byId = (id: string) => SIZE_GUIDE_TEMPLATES.find((t) => t.id === id)!.guide;
+  it('elige según público, categoría y tipo de talla', () => {
+    expect(referenceGuide('women', 'blusas', ['S', 'M'])).toBe(byId('mujer-arriba'));
+    expect(referenceGuide('women', 'vestidos', ['M'])).toBe(byId('mujer-vestidos'));
+    expect(referenceGuide('women', 'pantalones', ['7', '9'])).toBe(byId('mujer-jeans'));
+    expect(referenceGuide('men', 'camisas', ['L'])).toBe(byId('hombre-arriba'));
+    expect(referenceGuide('men', 'pantalones', ['M'])).toBe(byId('hombre-abajo'));
+    expect(referenceGuide('men', 'pantalones', ['32'])).toBe(byId('hombre-pantalones'));
+  });
+  it('no inventa guía para unisex, unitalla ni categorías sin talla de cuerpo', () => {
+    expect(referenceGuide('unisex', 'playeras', ['M'])).toBeNull();
+    expect(referenceGuide('women', 'sueteres', ['Unitalla'])).toBeNull();
+    expect(referenceGuide('women', 'calzado', ['5'])).toBeNull();
+    expect(isSizedClothing('joyeria')).toBe(false);
   });
 });
 

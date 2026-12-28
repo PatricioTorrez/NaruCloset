@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { CatLine, Sprig, Star } from '@/components/brand/decor';
+import { Sprig, Star } from '@/components/brand/decor';
+import { ClosetScene } from '@/components/brand/illustrations';
 import { ButtonLink } from '@/components/ui/button';
 import { RecentlyViewed } from '@/components/public/recently-viewed';
 import { Suspense } from 'react';
@@ -37,10 +38,9 @@ function HomeSkeleton() {
 }
 
 async function HomeContent() {
-  const [settings, latest, gifts, { categories }, women, men, unisex] = await Promise.all([
+  const [settings, latest, { categories }, women, men, unisex] = await Promise.all([
     getSettings(),
     searchCatalog({ sort: 'new', pageSize: 12 }),
-    searchCatalog({ priceMax: 600, onlyAvailable: true, sort: 'price_asc', pageSize: 10 }),
     getFilterOptions(),
     searchCatalog({ audience: 'women', pageSize: 6 }),
     searchCatalog({ audience: 'men', pageSize: 6 }),
@@ -98,8 +98,12 @@ async function HomeContent() {
               )}
             </div>
             <Star className="absolute top-2 left-3 size-6 md:top-6 md:left-4 md:size-8" />
+            <Sprig className="absolute -bottom-9 -left-14 hidden h-52 -rotate-[14deg] text-forest lg:block" />
+            <Star className="absolute -right-6 bottom-24 hidden size-5 lg:block" />
           </div>
           <div className="relative md:order-1">
+            {/* En teléfono la rama va junto al título; en escritorio, junto a la foto. */}
+            <Sprig className="absolute -top-2 right-2 h-24 rotate-12 text-forest md:hidden" />
             {/* Una letra suelta («a», «y») no se queda sola al final del renglón. */}
             <h1 className="font-display max-w-[13ch] text-[clamp(2.5rem,5.4vw,4.25rem)] leading-[1.05] tracking-[-0.02em] text-balance motion-safe:animate-rise">
               {(settings.slogan || settings.store_name).replace(/(^|\s)(\p{L})\s/gu, '$1$2\u00a0')}
@@ -109,8 +113,8 @@ async function HomeContent() {
             )}
             <div className="mt-7 flex flex-wrap gap-3 motion-safe:animate-rise motion-safe:[animation-delay:120ms]">
               <ButtonLink href="/novedades">Ver novedades</ButtonLink>
-              <ButtonLink href="/regalos" variant="secondary">
-                Joyería y regalos
+              <ButtonLink href="/catalogo" variant="secondary">
+                Ver catálogo
               </ButtonLink>
             </div>
           </div>
@@ -198,51 +202,12 @@ async function HomeContent() {
         </div>
       </Reveal>
 
-      {/* Regalos por precio */}
-      <Reveal as="section" className="container-page mt-16 md:mt-24">
-        <div className="relative isolate overflow-hidden rounded-2xl bg-subtle px-5 py-9 md:px-12 md:py-12">
-          <Sprig className="absolute -right-3 -bottom-8 -z-10 hidden h-48 -rotate-12 text-gold md:block" />
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:pr-24">
-            <div>
-              <h2 className="font-display flex items-start gap-2 text-[1.75rem] leading-tight md:text-4xl">
-                Regalos por precio
-                <Star className="mt-1 size-4 shrink-0" />
-              </h2>
-              <p className="mt-2 text-muted">Ideas para quedar bien, según tu presupuesto.</p>
-            </div>
-            <ul className="flex flex-wrap gap-2.5">
-              {[
-                ['hasta-300', 'Hasta $300'],
-                ['300-600', '$300 a $600'],
-                ['mas-600', 'Más de $600'],
-              ].map(([id, label]) => (
-                <li key={id}>
-                  <Link
-                    href={`/regalos#${id}`}
-                    className="inline-flex h-12 items-center rounded-md border border-gold bg-white px-4 font-medium tabular-nums transition-colors duration-200 hover:bg-gold-soft md:px-5"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        {gifts.items.length > 0 && (
-          <div className="mt-6">
-            {/* Puede repetir prendas de «Recién llegado»: sin transición compartida. */}
-            <ProductCarousel products={gifts.items} label="Ideas para regalar hasta $600" sharedTransition={false} />
-          </div>
-        )}
-      </Reveal>
-
       <RecentlyViewed className="container-page mt-16 md:mt-24" />
 
       {/* Presentación */}
       <Reveal as="section" className="container-page mt-16 md:mt-24">
-        <div className="relative isolate grid gap-6 overflow-hidden rounded-2xl bg-pistachio px-5 py-10 md:grid-cols-[13rem_1fr] md:items-center md:gap-12 md:px-12 md:py-14">
-          <span className="absolute -bottom-24 -left-20 -z-10 h-72 w-96 rounded-[54%_46%_38%_62%/50%_58%_42%_50%] bg-sage-soft" aria-hidden />
-          <CatLine className="hidden h-44 justify-self-center text-forest md:block" />
+        <div className="relative isolate grid gap-8 overflow-hidden rounded-2xl bg-pistachio px-5 pt-10 pb-5 md:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-6 lg:py-10 lg:pr-8 lg:pl-14">
+          <Sprig className="absolute -z-10 text-forest/30 max-lg:-top-8 max-lg:right-1 max-lg:h-24 max-lg:rotate-[200deg] lg:-bottom-10 lg:-left-4 lg:h-44 lg:rotate-[28deg]" />
           <div className="flex flex-col items-start gap-4">
             <h2 className="font-display max-w-[20ch] text-[1.75rem] leading-tight text-balance md:text-4xl">Ropa para el día a día, con personalidad propia.</h2>
             <p className="max-w-[52ch] text-ink/85">
@@ -254,6 +219,7 @@ async function HomeContent() {
               </ButtonLink>
             )}
           </div>
+          <ClosetScene className="mx-auto max-w-[44rem]" />
         </div>
       </Reveal>
     </>

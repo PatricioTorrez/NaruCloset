@@ -2,30 +2,30 @@ import Link from 'next/link';
 import { Sprig, Star, Wave } from '@/components/brand/decor';
 import { LogoStacked } from '@/components/brand/logo';
 import { BenefitsStrip } from './benefits-strip';
-import { whatsappLink } from '@/lib/format';
+import { ChannelIcon } from '@/components/brand/channel-icon';
+import { contactChannels } from '@/lib/contact';
 import type { PublicSettings } from '@/lib/queries/catalog';
 
 const shop = [
   { href: '/novedades', label: 'Novedades' },
   { href: '/mujer', label: 'Mujer' },
   { href: '/hombre', label: 'Hombre' },
-  { href: '/regalos', label: 'Regalos' },
   { href: '/catalogo', label: 'Catálogo' },
 ];
 
 const help = [
   { href: '/mi-lista', label: 'Mi lista' },
-  { href: '/nosotros', label: 'Nosotros' },
+  { href: '/guia-de-tallas', label: 'Guía de tallas' },
   { href: '/contacto', label: 'Contacto' },
 ];
 
 const linkClass = 'block py-2 underline-offset-4 decoration-gold hover:underline';
 
 export function SiteFooter({ settings }: { settings: PublicSettings }) {
-  const whatsapp = settings.whatsapp_enabled && settings.whatsapp_number ? settings.whatsapp_number : null;
+  const channels = contactChannels(settings);
   return (
     <div>
-      <BenefitsStrip whatsapp={whatsapp !== null} />
+      <BenefitsStrip whatsappHref={channels.find((c) => c.key === 'whatsapp')?.href ?? null} />
       <div className="bg-sage">
         <Wave className="-mb-px text-forest" />
       </div>
@@ -61,18 +61,16 @@ export function SiteFooter({ settings }: { settings: PublicSettings }) {
             ))}
           </FooterColumn>
 
-          {(whatsapp || settings.instagram_handle || settings.contact_email || settings.contact_phone) && (
+          {(channels.length > 0 || settings.contact_email || settings.contact_phone) && (
             <FooterColumn title="Escríbenos" className="col-span-2 md:col-span-1">
-              {whatsapp && (
-                <a href={whatsappLink(whatsapp, '')} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  WhatsApp
+              {channels.map((c) => (
+                <a key={c.key} href={c.href} target="_blank" rel="noopener noreferrer" className={`${linkClass} flex! items-center gap-2.5`}>
+                  <ChannelIcon channel={c.key} className="size-5 shrink-0 text-pistachio" />
+                  <span>
+                    {c.label} <span className="text-pistachio">{c.value}</span>
+                  </span>
                 </a>
-              )}
-              {settings.instagram_handle && (
-                <a href={`https://instagram.com/${settings.instagram_handle}`} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  Instagram @{settings.instagram_handle}
-                </a>
-              )}
+              ))}
               {settings.contact_email && (
                 <a href={`mailto:${settings.contact_email}`} className={`${linkClass} break-all`}>
                   {settings.contact_email}

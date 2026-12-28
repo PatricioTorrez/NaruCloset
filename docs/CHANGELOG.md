@@ -4,6 +4,18 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). F
 
 ## [No publicado]
 
+### Agregado — 2026-12-28
+- Botones de WhatsApp, Instagram y Messenger; el mensaje de WhatsApp ya va escrito.
+- Guía de tallas para mujer y hombre, con cómo medirse.
+- Panel: total y vendidas junto a disponibles; aviso de cuánto se comprimió cada foto; enlace secreto opcional de acceso.
+
+### Cambiado — 2026-12-28
+- Texto verde en la franja «Cómo comprar» y adornos visibles también en teléfono.
+- Panel: Productos e Inventario en una sola lista. La dirección web de cada producto se genera sola.
+
+### Quitado — 2026-12-28
+- Nosotros, Regalos y la sección Entradas del panel.
+
 ### Cambiado — 2026-12-26 · Nueva identidad visual
 - Rediseño completo del sitio y del panel: fondo marfil, verdes salvia, pistache y bosque, detalles dorados y terracota, curvas orgánicas, estrellas, ramas y silueta de gato.
 - Portada editorial con marco curvo; sin fotografías muestra un perchero ilustrado. Colecciones con foto de su prenda más reciente. Regalos enlaza directo a cada rango de precio.
@@ -11,6 +23,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). F
 - Etiquetas más claras: agotado en negro y cancelado en rojo.
 - Botón para pausar la portada.
 - Logotipo completo, con «CLOSET», en el encabezado.
+- Inicio con ilustraciones propias: escena de clóset con gato, regalos y joyería, y dibujos en «Cómo comprar».
 
 ### Datos — 2026-12-26
 - 20 productos de prueba con ilustraciones para ver el diseño; no son mercancía real.

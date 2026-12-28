@@ -28,16 +28,16 @@ export function SettingsForm({ settings: s, readOnly }: { settings: Settings; re
             <Field label="Descripción breve" htmlFor="description" optional error={e('description')} className="md:col-span-2">
               <Textarea id="description" name="description" defaultValue={s.description ?? ''} maxLength={500} />
             </Field>
-            <Field label="Texto de «Nosotros»" htmlFor="about_text" optional error={e('about_text')} className="md:col-span-2">
-              <Textarea id="about_text" name="about_text" defaultValue={s.about_text ?? ''} maxLength={5000} rows={6} />
-            </Field>
           </div>
         </Panel>
 
         <Panel title="Contacto">
           <div className="grid gap-5 md:grid-cols-2">
-            <Field label="Instagram" htmlFor="instagram_handle" optional error={e('instagram_handle')} hint="Solo el usuario, sin @.">
-              <Input id="instagram_handle" name="instagram_handle" defaultValue={s.instagram_handle ?? ''} maxLength={31} />
+            <Field label="Instagram" htmlFor="instagram_handle" optional error={e('instagram_handle')} hint="Usuario o enlace del perfil. Al guardarlo aparece el botón en el sitio.">
+              <Input id="instagram_handle" name="instagram_handle" defaultValue={s.instagram_handle ?? ''} maxLength={200} />
+            </Field>
+            <Field label="Messenger" htmlFor="messenger_username" optional error={e('messenger_username')} hint="Usuario de la página de Facebook o enlace m.me. Al guardarlo aparece el botón.">
+              <Input id="messenger_username" name="messenger_username" defaultValue={s.messenger_username ?? ''} maxLength={200} />
             </Field>
             <Field label="Correo" htmlFor="contact_email" optional error={e('contact_email')}>
               <Input id="contact_email" name="contact_email" type="email" defaultValue={s.contact_email ?? ''} />
@@ -45,10 +45,10 @@ export function SettingsForm({ settings: s, readOnly }: { settings: Settings; re
             <Field label="Teléfono" htmlFor="contact_phone" optional error={e('contact_phone')}>
               <Input id="contact_phone" name="contact_phone" defaultValue={s.contact_phone ?? ''} maxLength={30} />
             </Field>
-            <Field label="Número de WhatsApp" htmlFor="whatsapp_number" optional error={e('whatsapp_number')} hint="Formato internacional, ej. +5215512345678.">
+            <Field label="Número de WhatsApp" htmlFor="whatsapp_number" optional error={e('whatsapp_number')} hint="Formato internacional, ej. +527221234567.">
               <Input id="whatsapp_number" name="whatsapp_number" defaultValue={s.whatsapp_number ?? ''} inputMode="tel" />
             </Field>
-            <Checkbox name="whatsapp_enabled" defaultChecked={s.whatsapp_enabled} label="Mostrar botón «Pedir por WhatsApp» en los productos" className="md:col-span-2" />
+            <Checkbox name="whatsapp_enabled" defaultChecked={s.whatsapp_enabled} label="Mostrar los botones de WhatsApp en el sitio" className="md:col-span-2" />
           </div>
         </Panel>
 

@@ -5,6 +5,7 @@ import type { Dispatch, SetStateAction } from 'react';
 import { ImagePlus, Plus, Trash2, X } from 'lucide-react';
 import { Input } from '@/components/ui/form';
 import { ColorSelect } from '@/components/admin/color-select';
+import { ACCEPTED_IMAGES } from '@/lib/images/process';
 import { Button } from '@/components/ui/button';
 
 export type ColorRow = {
@@ -159,7 +160,7 @@ export function ColorRowsEditor({
                 Fotos
                 <input
                   type="file"
-                  accept="image/jpeg,image/png,image/webp"
+                  accept={ACCEPTED_IMAGES}
                   multiple
                   className="sr-only"
                   disabled={disabled}
@@ -170,6 +171,7 @@ export function ColorRowsEditor({
                   }}
                 />
               </label>
+              <p className="max-w-48 text-xs text-muted">JPG, PNG o WebP: se comprimen solas a WebP al guardar.</p>
             </div>
           </div>
         );
